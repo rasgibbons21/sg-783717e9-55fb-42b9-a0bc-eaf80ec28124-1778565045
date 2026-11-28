@@ -60,7 +60,7 @@ function BrokerEntry({ broker, notice }: { broker: BrokerConfig; notice: BrokerN
           >
             Visit {broker.name} <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
-          {broker.disclosureRequired && <p className="mt-2 text-xs text-muted-foreground">Bloom may earn a commission if you open an account through this link.</p>}
+          {broker.disclosureRequired && <p className="mt-2 text-xs text-muted-foreground">She Blooms Wealth may earn a commission if you sign up through this link.</p>}
         </>
       ) : (
         notice === "general" && <p className="mt-3 text-sm text-muted-foreground">For information only, so there&apos;s no link here for now.</p>

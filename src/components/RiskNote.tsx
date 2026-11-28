@@ -3,7 +3,7 @@ import { BloomMark } from "@/components/brand/BloomMark";
 import { cinderVaultCapitalUrl } from "@/config/ecosystem";
 
 const COPY =
-  "Bloom is for education only and isn't financial advice. Trading stocks involves risk, and you can lose money. Practice trades use simulated money, and practice results don't predict real results.";
+  "She Blooms Wealth is educational only, not financial, options, tax or business advice. Investing and options involve risk of loss; side-hustle income is uncertain. Practice uses simulated money and results don't predict real results.";
 
 /** The standing risk reminder. `footer` closes a page, `inline` sits inside a card or lesson. */
 export function RiskNote({ variant = "inline" }: { variant?: "footer" | "inline" }) {

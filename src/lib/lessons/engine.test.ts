@@ -112,7 +112,7 @@ describe("lesson stages in the player", () => {
   });
 
   it("names every stage", () => {
-    expect(STAGE_LABEL).toEqual({ lesson: "Lesson", strategy: "Strategy", test: "Test", practice: "Practice" });
+    expect(STAGE_LABEL).toEqual({ lesson: "Learn", strategy: "Strategy", test: "Drill", practice: "Practice" });
     expect(STAGE_INTRO.strategy).toBe("Strategy: how to trade it");
   });
 });

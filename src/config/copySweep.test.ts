@@ -68,7 +68,7 @@ describe("copy sweep", () => {
   it("opens with the blossom welcome", () => {
     const hero = fs.readFileSync("src/components/home/SignedOutHero.tsx", "utf8");
     expect(hero).toContain("Start Blooming");
-    expect(hero).toContain("grow your savings with Pansy");
+    expect(hero).toContain("Learn a side hustle");
     expect(hero).toContain('from "@/components/brand/Botanical"');
   });
 

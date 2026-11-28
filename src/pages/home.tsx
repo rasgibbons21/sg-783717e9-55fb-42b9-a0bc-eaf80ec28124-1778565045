@@ -16,7 +16,7 @@ export default function HomePage() {
 
   return (
     <>
-      <SEO title="Home - Bloom" description="Pick up your stock lessons where you left off." />
+      <SEO title="Your journey - She Blooms Wealth" description="Pick up your learning, savings or investing journey with Pansy." />
       <Layout>
         {isLoggedIn ? (
           <SignedInHome />

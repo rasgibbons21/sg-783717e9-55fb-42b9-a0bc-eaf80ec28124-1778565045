@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ProgressLine } from "@/components/ProgressLine";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Flower2 } from "lucide-react";
+import { ArrowRight, Flower2, Lightbulb, Sparkles } from "lucide-react";
 import { HomeBudgetCard } from "@/components/budget/HomeBudgetCard";
 import { useSubscription } from "@/contexts/SubscriptionContext";
 import { ALL_LESSONS, firstIncomplete } from "@/data/lessons-stocks";
@@ -58,7 +58,7 @@ export function SignedInHome() {
       <div className="relative overflow-hidden rounded-3xl bg-secondary p-6">
         <p className="text-base text-muted-foreground">{greeting()}{userName ? `, ${userName}` : ""}</p>
         <h1 className="mt-1 max-w-[80%] text-3xl font-semibold leading-tight text-foreground">
-          {finishedCount === 0 ? "Let's start with how to read a chart" : "Your skills are building"}
+          {finishedCount === 0 ? "You can begin from right here" : "Your skills are building"}
         </h1>
         <div className="mt-4">
           <ProgressLine done={finishedCount} total={ALL_LESSONS.length} label="Lessons finished" />
@@ -66,6 +66,16 @@ export function SignedInHome() {
       </div>
 
       <HomeBudgetCard />
+
+      <section className="rounded-3xl border border-[var(--bloom-rule)] bg-card p-5 shadow-[var(--bloom-shadow)]">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Your next step, your pace</p>
+        <h2 className="mt-2 font-serif text-2xl text-foreground">What would help you most today?</h2>
+        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">There is no single right starting point. Pick the path that fits this season of your life.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Link href="/side-hustles" className="rounded-2xl bg-[var(--bloom-paper)] p-4 transition-colors hover:bg-secondary"><Lightbulb className="h-5 w-5 text-primary" /><span className="mt-2 block font-semibold text-foreground">I want to earn extra</span><span className="mt-1 block text-sm text-muted-foreground">Explore a side hustle idea, one practical step at a time.</span></Link>
+          <Link href="/options" className="rounded-2xl bg-[var(--bloom-paper)] p-4 transition-colors hover:bg-secondary"><Sparkles className="h-5 w-5 text-primary" /><span className="mt-2 block font-semibold text-foreground">I want options explained</span><span className="mt-1 block text-sm text-muted-foreground">Learn calls, puts and the risks in plain English.</span></Link>
+        </div>
+      </section>
 
       {!loading &&
         (nextUp ? (

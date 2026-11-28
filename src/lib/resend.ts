@@ -2,28 +2,28 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM = "Bloom <hello@shebloomswealth.app>";
+const FROM = "She Blooms Wealth <hello@shebloomswealth.app>";
 
 export async function sendWelcomeEmail(to: string, name: string) {
   const firstName = name.trim().split(" ")[0] || "there";
   return resend.emails.send({
     from: FROM,
     to,
-    subject: "Welcome to Bloom — let's get started",
+    subject: "Welcome to She Blooms Wealth — start where you are",
     html: `
-      <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:520px;margin:0 auto;padding:32px 20px;color:#C8C2B8;background:#07080C;border-radius:12px">
-        <h1 style="color:#27B7C8;font-size:24px;margin:0 0 16px">Hey ${firstName}!</h1>
-        <p style="line-height:1.6;margin:0 0 16px">Welcome to <strong style="color:#27B7C8">Bloom</strong> — your stock screener is live.</p>
-        <p style="line-height:1.6;margin:0 0 16px">Your <strong style="color:#27B7C8">Bloom account</strong> is ready. Full access to:</p>
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:520px;margin:0 auto;padding:32px 24px;color:#2E2B28;background:#FBF8F2;border:1px solid rgba(26,24,20,.08);border-radius:20px">
+        <h1 style="color:#3F4F3E;font-family:Georgia,serif;font-size:28px;margin:0 0 16px">Welcome, ${firstName}.</h1>
+        <p style="line-height:1.6;margin:0 0 16px">Your journey can start wherever you are today. Pansy is here to help you take one clear step at a time.</p>
+        <p style="line-height:1.6;margin:0 0 12px"><strong>Explore what fits you:</strong></p>
         <ul style="line-height:1.8;margin:0 0 16px;padding-left:20px">
-          <li>Stock screener — scored and ranked using trading strategies</li>
-          <li>Price alerts — screen matches and level notifications</li>
-          <li>Pansy AI analyst — entries, stops, and targets</li>
-          <li>Paper trading simulator — practice risk-free</li>
+          <li>Side-hustle lessons: digital products, print on demand and Kindle publishing</li>
+          <li>A budget and savings plan with Pansy</li>
+          <li>Interactive stock-analysis lessons and simulated practice</li>
+          <li>Plain-language options basics, including the risks</li>
         </ul>
-        <p style="line-height:1.6;margin:0 0 24px">Explore everything Bloom has to offer. Dive in!</p>
-        <a href="https://shebloomswealth.app" style="display:inline-block;background:#27B7C8;color:#07080C;font-weight:600;padding:12px 28px;border-radius:8px;text-decoration:none">Open Bloom</a>
-        <p style="margin:32px 0 0;font-size:13px;color:#8F8A7E">Questions? Just reply to this email.</p>
+        <p style="line-height:1.6;margin:0 0 24px">Everything is free. Take your time; there is no pressure to invest.</p>
+        <a href="https://shebloomswealth.app" style="display:inline-block;background:#3F4F3E;color:#fff;font-weight:600;padding:12px 28px;border-radius:999px;text-decoration:none">Choose my next step</a>
+        <p style="margin:32px 0 0;font-size:13px;color:#6F6860">Educational content only. Investing and options involve risk of loss; side-hustle income is uncertain. Questions? Reply to this email.</p>
       </div>
     `,
   });

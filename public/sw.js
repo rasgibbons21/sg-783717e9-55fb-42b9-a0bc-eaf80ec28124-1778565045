@@ -3,7 +3,7 @@
 // v1: only caches the offline fallback page and immutable Next.js
 // static assets (/_next/static/*). Everything else is network-first.
 
-const CACHE_VERSION = 'bloom-v4';
+const CACHE_VERSION = 'bloom-v5';
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {
@@ -65,7 +65,7 @@ self.addEventListener('fetch', (event) => {
 
 // ── Push notifications ───────────────────────────────────────────────
 self.addEventListener('push', (event) => {
-  let data = { title: 'Radar', body: '', url: '/home' };
+  let data = { title: 'She Blooms Wealth', body: '', url: '/home' };
   try {
     data = Object.assign(data, event.data?.json());
   } catch {}

@@ -17,12 +17,12 @@ interface Message {
 }
 
 const SUGGESTED = [
+  "I need extra income. What could I try first?",
+  "How do I start making a simple digital product?",
+  "Can you explain calls and puts without jargon?",
   "What exactly is a fair value gap?",
-  "How is an order block different from a breaker block?",
-  "How do I use the 1H and 5m charts together?",
   "Which lesson should I do next?",
   "How does pay yourself first work?",
-  "How big should an emergency fund be?",
 ];
 
 const TROUBLE = "I'm having a little trouble answering just now. Please try again in a moment.";
@@ -74,7 +74,7 @@ export default function AskPansyPage() {
 
   return (
     <>
-      <SEO title="Ask Pansy - Bloom" description="Ask Pansy about stock analysis, fair value gaps, structure, your lessons or what to learn next, in your own words." />
+      <SEO title="Ask Pansy - She Blooms Wealth" description="Ask Pansy about side hustles, budgeting, stock analysis, options basics or what to learn next." />
       <Layout>
         <div className="mx-auto flex max-w-2xl flex-col px-4 py-6">
           <header className="flex items-center gap-3">
@@ -99,7 +99,7 @@ export default function AskPansyPage() {
                 {messages.length === 0 && (
                   <div className="rounded-3xl bg-accent/60 p-5">
                     <p className="text-base leading-relaxed text-foreground">
-                      Hello, I&apos;m Pansy. Ask me about reading stock charts, fair value gaps, structure, your lessons or what to learn next. I&apos;ll explain things in plain language. I don&apos;t give trade calls, but I&apos;ll happily teach you how to think things through.
+                      Hello, I&apos;m Pansy. Wherever you are starting—looking for extra income, making a money plan, learning stocks or curious about options—I can help you understand the next step in plain language. I don&apos;t give trade calls or promise business earnings, but I&apos;ll help you learn at your own pace.
                     </p>
                     <div className="mt-4 flex flex-col gap-2">
                       {SUGGESTED.map((suggestion) => (

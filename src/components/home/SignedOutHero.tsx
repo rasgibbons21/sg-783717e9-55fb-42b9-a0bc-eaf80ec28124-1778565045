@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, BookOpen, LineChart, MessageCircleHeart, Trophy, Wallet } from "lucide-react";
+import { ArrowUpRight, BookOpen, LineChart, MessageCircleHeart, Trophy, Wallet, Lightbulb, Sparkles } from "lucide-react";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { Botanical } from "@/components/brand/Botanical";
 import { RiskNote } from "@/components/RiskNote";
@@ -14,6 +14,8 @@ const PROMISES = [
   { icon: Trophy, title: "A community of progress", body: "Learning and practice leaderboards that celebrate steady skill, not lucky wins." },
   { icon: Wallet, title: "Budget & savings with Pansy", body: "Pay yourself first, see the maths clearly, and log your daily spending in seconds." },
   { icon: MessageCircleHeart, title: "Pansy, your companion", body: "Ask about any concept, in your own words, whenever you need it." },
+  { icon: Lightbulb, title: "Build income your way", body: "Explore beginner-friendly paths like digital downloads, print on demand and self-publishing." },
+  { icon: Sparkles, title: "Options, explained simply", body: "Learn what calls and puts mean, how they work, and why their risks deserve care." },
 ];
 
 const PATH = ["Lesson: what it is", "Strategy: how to trade it", "Test: your turn", "Practice: try it with pretend money"];
@@ -67,10 +69,10 @@ export function SignedOutHero() {
             She Blooms Wealth
           </p>
           <h1 className="bloom-rise-soft mt-4 text-5xl leading-[1.05] text-foreground md:text-7xl" style={{ animationDelay: "140ms" }}>
-            Learn to read stocks with skill. Free.
+            Your money journey starts where you are.
           </h1>
           <p className="bloom-rise mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "300ms" }}>
-            Structure, liquidity and fair value gaps, taught precisely and practised safely, and grow your savings with Pansy along the way. Build a real skill instead of following tips.
+            Learn a side hustle, make a plan for the money you earn, and build stock-market skills with Pansy—one small, understandable step at a time.
           </p>
           <div className="bloom-rise mt-8" style={{ animationDelay: "450ms" }}>
             <motion.span whileTap={{ scale: 0.97 }} whileHover={{ y: -1 }} className="inline-block">
@@ -90,6 +92,30 @@ export function SignedOutHero() {
         <div className="bloom-rise relative" style={{ animationDelay: "650ms" }}>
           <HeroPreview />
           <SavingsPreview />
+        </div>
+      </section>
+
+      <section className="border-y border-[var(--bloom-rule)] bg-card/70 px-4 py-14">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">Wherever you are today</p>
+          <h2 className="mt-3 text-center text-4xl text-foreground">There&apos;s a next step that fits your life</h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-base leading-relaxed text-muted-foreground">No one starts in the same place. Choose what feels closest, and Pansy will help you find a practical place to begin.</p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {[
+              { href: "/side-hustles", eyebrow: "I need more breathing room", title: "I want to earn a little extra", body: "Explore digital products, print on demand and a Kindle publishing path—without promises of quick money.", icon: Lightbulb },
+              { href: "/budget", eyebrow: "I want to feel more in control", title: "I want a plan for my money", body: "Start with what comes in, what needs to go out, and a savings goal that feels possible.", icon: Wallet },
+              { href: "/lessons", eyebrow: "I’m ready to learn investing", title: "Teach me how stocks work", body: "Start from the beginning with real chart skills, interactive practice and plain English.", icon: LineChart },
+              { href: "/options", eyebrow: "I keep hearing about options", title: "Explain calls and puts", body: "Get the basics and understand the risks before deciding whether options belong in your learning journey.", icon: BookOpen },
+            ].map(({ href, eyebrow, title, body, icon: Icon }) => (
+              <Link key={href} href={href} className="group rounded-3xl border border-[var(--bloom-rule)] bg-[var(--bloom-paper)] p-6 shadow-[var(--bloom-shadow)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{eyebrow}</p>
+                <h3 className="mt-2 font-serif text-2xl text-foreground">{title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{body}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">Take this step <ArrowUpRight className="h-4 w-4" /></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

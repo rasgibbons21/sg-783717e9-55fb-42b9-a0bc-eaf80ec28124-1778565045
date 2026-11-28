@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { Clock3, Sparkles } from "lucide-react";
 import type { Lesson, LessonBlock } from "@/data/lessons-stocks/types";
-import { canAdvance, isInteractive, resumeAt, saveResume, stagesOf, testCount } from "@/lib/lessons/engine";
+import { canAdvance, isInteractive, resumeAt, saveResume, stagesOf, STAGE_LABEL, testCount } from "@/lib/lessons/engine";
 import { screensFor } from "@/lib/lessons/screens";
 import { clearCompletion, completeLesson, queueCompletion } from "@/lib/lessons/saveProgress";
 import { useSubscription } from "@/contexts/SubscriptionContext";
@@ -135,16 +136,37 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   if (!screen) return null;
 
   const ready = block ? canAdvance(block, answered) : true;
-  const label = !ready && block && isInteractive(block) ? "Choose an answer to continue" : position + 1 >= screens.length ? "Finish lesson" : "Continue";
+  const lastDrillQuestion = currentStage === "test" && screens[position + 1]?.kind === "summary";
+  const label = !ready && block && isInteractive(block)
+    ? "Choose an answer to continue"
+    : lastDrillQuestion
+      ? "See my drill score"
+      : currentStage === "test"
+        ? "Next drill"
+        : position + 1 >= screens.length
+          ? "Finish lesson"
+          : "Continue";
 
   return (
-    <div className="mx-auto max-w-xl px-4 pb-6 pt-5">
-      <StageBar stages={stages} current={currentStage} progress={progress} />
-      <p className="mt-4 text-sm font-medium text-muted-foreground">{lesson.title}</p>
+    <div className="mx-auto max-w-2xl px-4 pb-8 pt-5 sm:pt-8">
+      <header className="rounded-[1.75rem] border border-[var(--bloom-rule)] bg-card p-5 shadow-[var(--bloom-shadow)] sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">She Blooms Wealth · Learning path</p>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground"><Clock3 className="h-3.5 w-3.5" />{lesson.minutes} min</span>
+        </div>
+        <h1 className="mt-3 font-serif text-3xl leading-tight text-foreground sm:text-4xl">{lesson.title}</h1>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{lesson.subtitle}</p>
+        <div className="mt-6"><StageBar stages={stages} current={currentStage} progress={progress} /></div>
+      </header>
+
+      <div className="mt-5 flex items-center justify-between px-1 text-xs font-medium text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5 text-[var(--bloom-gold)]" />{STAGE_LABEL[currentStage]} · at your pace</span>
+        <span>Step {position + 1} of {screens.length}</span>
+      </div>
 
       <div
         key={position}
-        className="bloom-rise mt-4 min-h-[320px] rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]"
+        className="bloom-rise mt-3 min-h-[360px] rounded-[1.75rem] border border-[var(--bloom-rule)] bg-card p-5 shadow-[var(--bloom-shadow)] sm:p-8"
         style={{ animationDuration: "250ms" }}
       >
         {screen.kind === "intro" && <StageIntro stage={screen.stage} />}
@@ -156,7 +178,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
         whileTap={ready ? { scale: 0.97 } : undefined}
         onClick={advance}
         disabled={!ready}
-        className="mt-6 h-12 w-full rounded-full bg-primary text-base font-semibold text-primary-foreground transition-opacity disabled:opacity-40"
+        className="mt-5 h-14 w-full rounded-full bg-primary text-base font-semibold text-primary-foreground shadow-[var(--bloom-shadow)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--bloom-shadow-lift)] disabled:translate-y-0 disabled:opacity-40"
       >
         {label}
       </motion.button>

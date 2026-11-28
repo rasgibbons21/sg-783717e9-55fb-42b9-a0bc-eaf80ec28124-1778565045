@@ -99,13 +99,13 @@ export default function SignUpPage() {
 
   return (
     <>
-      <SEO title="Start free - Bloom" description="Join Bloom free and start your first interactive stock lesson. No card, nothing to pay." />
+      <SEO title="Start free - She Blooms Wealth" description="Join free and choose a learning path for your life stage: extra income, budgeting, stocks or options basics." />
       <div className="relative min-h-screen overflow-hidden bg-background px-4 py-8">
 
         <main className="relative mx-auto flex max-w-md flex-col">
           <Link href="/" className="mb-8 flex items-center gap-2 self-start">
             <BloomMark size={36} />
-            <span className="font-serif text-2xl font-semibold text-foreground">Bloom</span>
+            <span className="font-serif text-2xl font-semibold text-foreground">She Blooms Wealth</span>
           </Link>
 
           {checkEmail ? (
@@ -113,7 +113,7 @@ export default function SignUpPage() {
               <MailCheck className="mx-auto mb-3 h-8 w-8 text-primary" />
               <h1 className="text-3xl font-semibold text-foreground">Check your email</h1>
               <p className="mt-3 text-base text-muted-foreground">
-                We sent a link to <strong className="text-foreground">{email}</strong>. Tap it and your first gold lesson will be waiting.
+                We sent a link to <strong className="text-foreground">{email}</strong>. Tap it to continue with the learning path you chose.
               </p>
             </section>
           ) : (
@@ -123,7 +123,7 @@ export default function SignUpPage() {
               </h1>
               <p className="mt-2 text-base text-muted-foreground">
                 {mode === "signup"
-                  ? "No card and nothing to pay. Your first lesson starts right after this."
+                ? "No card and nothing to pay. Start with the step that fits your life today."
                   : "Sign in and pick up where you left off."}
               </p>
 

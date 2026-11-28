@@ -131,7 +131,7 @@ export function InstallPrompt() {
                 <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center animate-pulse">
                   <img
                     src="/icon-192.png"
-                    alt="Bloom"
+                    alt="She Blooms Wealth"
                     className="w-10 h-10 rounded-full object-cover"
                   />
                 </div>
@@ -139,10 +139,10 @@ export function InstallPrompt() {
 
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-foreground text-lg mb-1">
-                  Add Bloom to your home screen
+                  Add She Blooms Wealth to your home screen
                 </h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Quick access to your lessons, practice and budget
+                  Quick access to lessons, side hustles, your budget and Pansy
                 </p>
 
                 <div className="flex gap-2">
@@ -182,14 +182,14 @@ export function InstallPrompt() {
                 <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
                   <img
                     src="/icon-192.png"
-                    alt="Bloom"
+                    alt="She Blooms Wealth"
                     className="w-12 h-12 rounded-full object-cover"
                   />
                 </div>
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-foreground mb-2">
-                  Add Bloom to Your Home Screen
+                  Add She Blooms Wealth to Your Home Screen
                 </h2>
                 <p className="text-sm text-muted-foreground">
                   Follow these 3 quick steps in Safari

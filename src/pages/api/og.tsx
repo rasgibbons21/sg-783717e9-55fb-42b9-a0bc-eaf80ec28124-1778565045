@@ -5,8 +5,8 @@ export const config = { runtime: "edge" };
 
 export default async function handler(req: NextRequest) {
   const { searchParams } = new URL(req.url);
-  const title = searchParams.get("title") || "Bloom";
-  const subtitle = searchParams.get("subtitle") || "Stock Screener & Trade Alerts";
+  const title = searchParams.get("title") || "She Blooms Wealth";
+  const subtitle = searchParams.get("subtitle") || "Learn, earn and invest with Pansy";
 
   return new ImageResponse(
     (
@@ -109,7 +109,7 @@ export default async function handler(req: NextRequest) {
               letterSpacing: "0.05em",
             }}
           >
-            Bloom
+            She Blooms Wealth
           </div>
           <div
             style={{

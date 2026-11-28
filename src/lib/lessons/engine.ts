@@ -2,13 +2,13 @@ import type { BaseBlock as LessonBlock, Lesson, Stage } from "@/data/lessons-sto
 
 const READING_BLOCKS: LessonBlock["type"][] = ["text", "pansy", "workedExample", "strategy", "practiceCta"];
 
-export const STAGE_LABEL: Record<Stage, string> = { lesson: "Lesson", strategy: "Strategy", test: "Test", practice: "Practice" };
+export const STAGE_LABEL: Record<Stage, string> = { lesson: "Learn", strategy: "Strategy", test: "Drill", practice: "Practice" };
 
 export const STAGE_INTRO: Record<Stage, string> = {
   lesson: "Lesson: what it is",
   strategy: "Strategy: how to trade it",
-  test: "Test: your turn",
-  practice: "Practice: try it for real, with pretend money",
+  test: "Drill: your turn",
+  practice: "Practice: try it with pretend money",
 };
 
 /** The stages a lesson moves through, in order. */

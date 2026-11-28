@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, LineChart, MessageCircleHeart, Trophy, Wallet } from "lucide-react";
+import { BookOpen, LineChart, MessageCircleHeart, Trophy, Wallet, Lightbulb, Sparkles } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { RiskNote } from "@/components/RiskNote";
@@ -11,23 +11,25 @@ const OFFERS = [
   { icon: Trophy, title: "Leaderboards", body: "One for learning and one for practice gains, so progress is visible and shared." },
   { icon: Wallet, title: "Budget & savings with Pansy", body: "Pay yourself first, see the maths of your plan, log daily spending, and celebrate savings milestones." },
   { icon: MessageCircleHeart, title: "Pansy", body: "Your AI learning companion, who explains any concept precisely, whenever you ask." },
+  { icon: Lightbulb, title: "Side-hustle learning", body: "Explore digital products, print on demand, Kindle publishing and small services, with costs and expectations explained." },
+  { icon: Sparkles, title: "Options basics", body: "Learn calls, puts and key risks in plain language before you decide what you want to study next." },
 ];
 
 const FAQS = [
-  { q: "What is Bloom?", a: "Bloom is a free education platform that helps women learn to analyse US stocks, starting with fair value gaps, structure and liquidity." },
-  { q: "Is it really free?", a: "Yes. There's no card, no paywall and nothing to pay. Bloom earns a commission if you open an account through some of our broker links, which never costs you extra." },
-  { q: "Who is Pansy?", a: "Pansy is Bloom's AI learning companion. Pansy explains concepts and suggests what to learn next, but never analyses live charts or gives trade calls." },
-  { q: "Does Bloom tell me what to trade?", a: "No. Bloom teaches you how to read a chart, plan a trade and manage risk. It doesn't give tips, alerts or recommendations." },
+  { q: "What is She Blooms Wealth?", a: "A free learning space for women at different money stages: side-hustle basics, budgeting, stock analysis and options education." },
+  { q: "Is it really free?", a: "Yes. There's no card, no paywall and nothing to pay. We may earn a commission if you sign up through some broker or platform links, at no extra cost to you." },
+  { q: "Who is Pansy?", a: "Pansy is the AI learning companion. She explains money and market concepts in plain language, but doesn't give personal advice or trade calls." },
+  { q: "Does the app tell me what to trade or what business to start?", a: "No. The lessons teach concepts and ways to evaluate choices. They don't provide personal investment or business advice, or promise results." },
   { q: "Is practice money real?", a: "No. Practice and its leaderboard use simulated money, and practice results don't predict real results." },
-  { q: "Can I use Bloom anywhere?", a: "Yes. Lessons, Practice and Pansy work everywhere. The brokers we list depend on where you live." },
+  { q: "Can I use it anywhere?", a: "Learning is available broadly. Broker and platform availability depends on where you live." },
 ];
 
 export default function AboutPage() {
   return (
     <>
       <SEO
-        title="About Bloom"
-        description="Bloom is a free, premium place for women to learn stock analysis: fair value gaps, structure and liquidity, through interactive lessons and safe practice."
+        title="About She Blooms Wealth"
+        description="A free learning journey for women: side-hustle skills, budgeting, stock analysis and options basics with Pansy."
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -40,9 +42,9 @@ export default function AboutPage() {
             <div className="mx-auto w-fit">
               <BloomMark size={52} />
             </div>
-            <h1 className="mt-5 text-5xl leading-tight text-foreground">Skill, not shortcuts</h1>
+            <h1 className="mt-5 text-5xl leading-tight text-foreground">Start from where you are</h1>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Bloom exists so women can learn to read a stock chart with real understanding: precise lessons, careful practice, and no pressure.
+              She Blooms Wealth is for the woman figuring out her next step. Maybe she wants extra income, a steadier money plan, or a clear way to learn investing. Pansy meets her there and helps her move forward without pressure.
             </p>
           </header>
 
@@ -75,7 +77,7 @@ export default function AboutPage() {
           </div>
 
           <RiskNote />
-          <p className="text-center text-sm text-muted-foreground">Bloom is operated by Cinder Vault Enterprises LLC.</p>
+          <p className="text-center text-sm text-muted-foreground">She Blooms Wealth is operated by Cinder Vault Enterprises LLC.</p>
         </div>
       </Layout>
     </>

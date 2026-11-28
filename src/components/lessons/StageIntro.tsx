@@ -5,7 +5,7 @@ import { STAGE_INTRO } from "@/lib/lessons/engine";
 const STAGE_LINE: Record<Stage, string> = {
   lesson: "Take your time with this part.",
   strategy: "Here's how a careful trader would use what you just learned, step by step.",
-  test: "Now it's your turn. Wrong answers are fine: you can always try again.",
+  test: "Time for a quick skill drill. Try it, learn from it, and have another go whenever you need.",
   practice: "Try it on a real stock chart, with pretend money.",
 };
 

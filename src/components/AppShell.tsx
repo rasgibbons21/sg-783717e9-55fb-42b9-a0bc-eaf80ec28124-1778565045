@@ -45,7 +45,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <Link href="/home" className="flex items-center gap-2">
             <BloomMark size={32} />
-            <span className="font-serif text-xl font-semibold text-foreground">Bloom</span>
+            <span className="font-serif text-xl font-semibold text-foreground"><span className="sm:hidden">She Blooms</span><span className="hidden sm:inline">She Blooms Wealth</span></span>
           </Link>
 
           <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Main">
@@ -65,6 +65,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <Link href="/side-hustles" className="hidden rounded-full px-2.5 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary lg:inline-flex">
+              Side hustles
+            </Link>
+            <Link href="/options" className="hidden rounded-full px-2.5 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary lg:inline-flex">
+              Options basics
+            </Link>
             <Link href="/leaderboard" className="rounded-full px-2.5 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary sm:px-3">
               Leaderboard
             </Link>

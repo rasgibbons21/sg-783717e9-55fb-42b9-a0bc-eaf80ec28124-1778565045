@@ -127,15 +127,25 @@ export function strategyFrom(parts: SetupParts): Block<"strategy"> {
 }
 
 /**
- * Concept lessons: the reading up to the first question is the lesson. From the first question on,
- * everything is the test, including short explanations between questions, so the lesson reads Lesson then Test.
+ * Concept lessons: the reading up to the first question is the lesson. Every concept has a drill;
+ * if no interactive question was authored, append a short context check.
  */
 export function stageConcept(lesson: RawLesson): Lesson {
   const reading = new Set<BaseBlock["type"]>(["text", "pansy", "workedExample"]);
   const firstQuestion = lesson.blocks.findIndex((block) => !reading.has(block.type));
+  const blocks = lesson.blocks.map((block, index) => staged(firstQuestion >= 0 && index >= firstQuestion ? "test" : "lesson")(block));
+  if (firstQuestion < 0) {
+    blocks.push(staged("test")({
+      type: "quiz",
+      q: `Which is the most thoughtful way to use what you learned about ${lesson.title.toLowerCase()}?`,
+      options: ["Use it as one piece of evidence, then check the wider context.", "Assume it guarantees what the price will do next."],
+      correct: 0,
+      explanation: "Exactly. One idea is never a guarantee. Check the context, define what would prove the idea wrong, and be comfortable skipping it.",
+    }));
+  }
   return {
     ...lesson,
-    blocks: lesson.blocks.map((block, index) => staged(firstQuestion >= 0 && index >= firstQuestion ? "test" : "lesson")(block)),
+    blocks,
   };
 }
 
