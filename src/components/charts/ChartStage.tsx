@@ -45,9 +45,9 @@ const HIT = 44;
 const PAD_X = 8;
 const PRICE_PAD = 14;
 const LEVEL_STYLE: Record<keyof Levels, { label: string; colour: string }> = {
-  entry: { label: "Planned entry", colour: "var(--bloom-gold)" },
-  stop: { label: "Stop", colour: "var(--bloom-blush)" },
-  target: { label: "Target", colour: "var(--bloom-sage)" },
+  entry: { label: "Planned entry", colour: "#B48743" },
+  stop: { label: "Stop", colour: "#C4525A" },
+  target: { label: "Target", colour: "#43845D" },
 };
 
 function useWidth(ref: React.RefObject<HTMLDivElement | null>) {
@@ -199,7 +199,7 @@ export function ChartStage({
   const zoneBottom = zone ? Math.min(zone.top, zone.bottom) : 0;
 
   return (
-    <div className="rounded-3xl bg-[var(--bloom-paper)] p-3 text-[var(--bloom-ink)] shadow-[var(--bloom-shadow)]">
+    <div className="rounded-3xl border border-[var(--bloom-rule)] bg-[var(--bloom-paper)] p-3 text-[var(--bloom-ink)] shadow-[var(--bloom-shadow)]">
       {timeframes.length > 1 && (
         <div className="mb-3 grid grid-flow-col gap-1 rounded-full bg-secondary p-1" role="tablist" aria-label="Timeframe">
           {timeframes.map(({ label }) => (
@@ -214,7 +214,7 @@ export function ChartStage({
               }}
               className={cn(
                 "h-9 rounded-full text-sm font-medium transition-colors",
-                timeframe === label ? "bg-[var(--bloom-gold)] text-[var(--bloom-ink)]" : "text-[var(--bloom-muted)]",
+                timeframe === label ? "bg-primary text-primary-foreground shadow-sm" : "text-[var(--bloom-muted)] hover:bg-[var(--bloom-blush-soft)]",
                 timeframe === label && emphasis === "timeframe" && "bloom-pulse",
               )}
             >
@@ -237,6 +237,7 @@ export function ChartStage({
           }}
           style={{ maxWidth: "100%", touchAction: mode === "markZone" || mode === "placeLevels" ? "none" : undefined }}
         >
+          <rect x={0} y={0} width={width} height={height} rx={12} fill="#FFFCF8" />
           {[0.25, 0.5, 0.75].map((f) => (
             <line key={f} x1={0} x2={width} y1={priceHeight * f} y2={priceHeight * f} stroke="var(--bloom-rule)" strokeWidth={0.5} />
           ))}
@@ -291,7 +292,7 @@ export function ChartStage({
           {candles.map((candle, index) => {
             const x = PAD_X + slot * index + slot / 2;
             const rising = candle.close >= candle.open;
-            const colour = rising ? "var(--bloom-sage)" : "var(--bloom-blush)";
+            const colour = rising ? "#43845D" : "#C4525A";
             const priceOpacity = emphasis === "volume" ? 0.5 : 1;
             const highlighted = highlight?.kind === "candles" && highlight.indexes.includes(index);
             const top = scale.toY(Math.max(candle.open, candle.close));

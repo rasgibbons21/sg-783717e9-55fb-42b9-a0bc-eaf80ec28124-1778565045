@@ -56,13 +56,13 @@ export function SignedOutHero() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(60% 45% at 50% 8%, rgba(217,184,174,0.32), transparent 72%)" }}
+          style={{ background: "radial-gradient(56% 42% at 50% 10%, rgba(215,101,131,0.28), transparent 74%), radial-gradient(36% 28% at 84% 34%, rgba(88,132,104,0.13), transparent 78%)" }}
         />
         <Botanical variant="corner" className="pointer-events-none absolute -right-10 -top-4 h-64 w-52 opacity-60" />
         <Botanical variant="corner" className="pointer-events-none absolute -left-14 top-48 h-64 w-52 rotate-180 opacity-40" />
         <Botanical variant="bloom" className="pointer-events-none absolute right-6 top-60 hidden h-24 w-20 opacity-50 md:block" />
         <div className="relative mx-auto max-w-2xl text-center">
-          <div className="bloom-grow mx-auto w-fit rounded-full bg-[var(--bloom-paper)] p-4 shadow-[var(--bloom-shadow)]">
+          <div className="bloom-grow mx-auto w-fit rounded-full bg-white p-4 shadow-[0_12px_40px_-12px_rgba(171,73,105,0.3)] ring-1 ring-[var(--bloom-blush-soft)]">
             <BloomMark size={84} />
           </div>
           <p className="bloom-rise mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground" style={{ animationDelay: "80ms" }}>
@@ -106,9 +106,14 @@ export function SignedOutHero() {
               { href: "/budget", eyebrow: "I want to feel more in control", title: "I want a plan for my money", body: "Start with what comes in, what needs to go out, and a savings goal that feels possible.", icon: Wallet },
               { href: "/lessons", eyebrow: "I’m ready to learn investing", title: "Teach me how stocks work", body: "Start from the beginning with real chart skills, interactive practice and plain English.", icon: LineChart },
               { href: "/options", eyebrow: "I keep hearing about options", title: "Explain calls and puts", body: "Get the basics and understand the risks before deciding whether options belong in your learning journey.", icon: BookOpen },
-            ].map(({ href, eyebrow, title, body, icon: Icon }) => (
-              <Link key={href} href={href} className="group rounded-3xl border border-[var(--bloom-rule)] bg-[var(--bloom-paper)] p-6 shadow-[var(--bloom-shadow)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
+            ].map(({ href, eyebrow, title, body, icon: Icon }, index) => (
+              <Link key={href} href={href} className={`group rounded-3xl border p-6 shadow-[var(--bloom-shadow)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${[
+                "border-[#E9B8C7] bg-[#FBEAF0]",
+                "border-[#B7D0BD] bg-[#EDF5EE]",
+                "border-[#E5CBA6] bg-[#FBF1E3]",
+                "border-[#CDBBDD] bg-[#F3EDF8]",
+              ][index]}`}>
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/75 shadow-sm"><Icon className="h-6 w-6 text-primary" aria-hidden="true" /></span>
                 <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{eyebrow}</p>
                 <h3 className="mt-2 font-serif text-2xl text-foreground">{title}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{body}</p>
@@ -123,9 +128,9 @@ export function SignedOutHero() {
         <div className="mx-auto max-w-4xl">
           <h2 className="text-center text-4xl text-foreground">A precise way to learn</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {PROMISES.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="rounded-3xl border border-[var(--bloom-rule)] bg-card p-6">
-                <Icon className="h-5 w-5 text-[var(--bloom-gold)]" />
+            {PROMISES.map(({ icon: Icon, title, body }, index) => (
+              <div key={title} className={`rounded-3xl border p-6 ${index % 3 === 0 ? "border-[#E9B8C7] bg-[#FBEAF0]" : index % 3 === 1 ? "border-[#B7D0BD] bg-[#EDF5EE]" : "border-[#E5CBA6] bg-[#FBF1E3]"}`}>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/80 text-primary shadow-sm"><Icon className="h-5 w-5" /></span>
                 <h3 className="mt-4 text-2xl text-foreground">{title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-muted-foreground">{body}</p>
               </div>

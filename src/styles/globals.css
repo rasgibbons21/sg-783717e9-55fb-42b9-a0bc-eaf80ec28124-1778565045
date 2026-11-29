@@ -16,60 +16,60 @@
 
     /* She Blooms Wealth palette: cream and ivory surfaces, deep charcoal text, blush accents,
        sage for savings and gains, muted terracotta for alerts, gold kept rare. */
-    --bloom-ivory: #F6F1E8;
-    --bloom-paper: #FBF8F2;
-    --bloom-paper-raised: #FFFDF9;
-    --bloom-ink: #2E2B28;
-    --bloom-muted: #6F6860;
-    --bloom-rule: rgba(26, 24, 20, 0.08);
-    --bloom-sage: #7F9277;
-    --bloom-sage-text: #56684F;
-    --bloom-sage-soft: rgba(127, 146, 119, 0.14);
-    --bloom-blush: #D9B8AE;
-    --bloom-alert: #A0522D;
-    --bloom-alert-soft: rgba(160, 82, 45, 0.10);
+    --bloom-ivory: #FBF5EC;
+    --bloom-paper: #FFFDF9;
+    --bloom-paper-raised: #FFFFFF;
+    --bloom-ink: #302326;
+    --bloom-muted: #71616A;
+    --bloom-rule: rgba(91, 49, 67, 0.14);
+    --bloom-sage: #588468;
+    --bloom-sage-text: #35624A;
+    --bloom-sage-soft: rgba(88, 132, 104, 0.18);
+    --bloom-blush: #D76583;
+    --bloom-alert: #B64D47;
+    --bloom-alert-soft: rgba(182, 77, 71, 0.12);
     --bloom-blush-text: var(--bloom-alert);
-    --bloom-blush-soft: rgba(217, 184, 174, 0.22);
-    --bloom-gold: #C4A574;
-    --bloom-shadow: 0 1px 2px rgba(26, 24, 20, 0.04), 0 8px 24px -8px rgba(26, 24, 20, 0.10);
-    --bloom-shadow-lift: 0 2px 4px rgba(26, 24, 20, 0.05), 0 18px 40px -12px rgba(26, 24, 20, 0.16);
+    --bloom-blush-soft: rgba(215, 101, 131, 0.16);
+    --bloom-gold: #B48743;
+    --bloom-shadow: 0 2px 5px rgba(67, 37, 48, 0.06), 0 12px 30px -10px rgba(110, 53, 73, 0.16);
+    --bloom-shadow-lift: 0 4px 8px rgba(67, 37, 48, 0.08), 0 20px 44px -12px rgba(110, 53, 73, 0.2);
 
-    --background: 39 44% 94%;
-    --foreground: 30 7% 17%;
+    --background: 35 65% 96%;
+    --foreground: 345 18% 17%;
 
-    --card: 40 53% 97%;
-    --card-foreground: 30 7% 17%;
+    --card: 45 100% 99%;
+    --card-foreground: 345 18% 17%;
 
     --popover: 40 100% 99%;
-    --popover-foreground: 30 7% 17%;
+    --popover-foreground: 345 18% 17%;
 
-    --primary: 30 7% 17%;
-    --primary-foreground: 40 53% 97%;
+    --primary: 338 43% 43%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 39 36% 90%;
-    --secondary-foreground: 30 7% 17%;
+    --secondary: 344 53% 92%;
+    --secondary-foreground: 345 24% 25%;
 
-    --muted: 39 36% 90%;
-    --muted-foreground: 32 7% 41%;
+    --muted: 42 48% 91%;
+    --muted-foreground: 329 9% 42%;
 
-    --accent: 14 36% 77% / 0.22;
-    --accent-foreground: 30 7% 17%;
+    --accent: 338 58% 88%;
+    --accent-foreground: 338 43% 32%;
 
-    --rose: 14 36% 77%;
-    --rose-foreground: 30 7% 17%;
+    --rose: 338 62% 67%;
+    --rose-foreground: 345 24% 18%;
 
-    --destructive: 19 56% 40%;
-    --destructive-foreground: 40 53% 97%;
+    --destructive: 5 48% 48%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 40 13% 9% / 0.08;
-    --input: 39 36% 90%;
-    --ring: 37 42% 61%;
+    --border: 338 24% 50% / 0.18;
+    --input: 344 28% 88%;
+    --ring: 338 43% 57%;
 
-    --chart-1: 102 10% 52%;
-    --chart-2: 37 42% 61%;
-    --chart-3: 14 36% 77%;
-    --chart-4: 32 7% 41%;
-    --chart-5: 39 36% 80%;
+    --chart-1: 145 24% 45%;
+    --chart-2: 338 55% 60%;
+    --chart-3: 39 54% 52%;
+    --chart-4: 190 39% 47%;
+    --chart-5: 13 59% 59%;
 
     /* Legacy tokens, remapped by role */
     --r-bg: var(--bloom-ivory);
