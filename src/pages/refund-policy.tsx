@@ -8,7 +8,7 @@ export default function RefundPolicy() {
       <SEO title="Refunds - Bloom" description="Bloom is now free. Here's what that means for anyone who paid for an earlier plan." />
       <div className="mx-auto max-w-2xl px-4 py-10">
         <h1 className="text-4xl font-semibold text-foreground">Refunds</h1>
-        <p className="mt-1 text-muted-foreground">Cinder Vault Enterprises LLC</p>
+        <p className="mt-1 text-muted-foreground">Cinder Vault Enterprise LLC</p>
 
         <div className="mt-6 space-y-6 text-base leading-relaxed text-foreground">
           <section>

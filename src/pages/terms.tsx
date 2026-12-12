@@ -7,12 +7,12 @@ export default function Terms() {
     <Layout>
       <SEO
         title="Terms of Service - Bloom"
-        description="Terms of Service for Bloom by Cinder Vault Enterprises LLC"
+        description="Terms of Service for Bloom by Cinder Vault Enterprise LLC"
       />
       <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
         <div>
           <h1 className="mb-2 font-serif text-4xl font-bold text-primary">Terms of Service</h1>
-          <p className="text-muted-foreground">Cinder Vault Enterprises LLC</p>
+          <p className="text-muted-foreground">Cinder Vault Enterprise LLC</p>
           <p className="text-sm text-muted-foreground">Last updated: May 2026</p>
         </div>
 
@@ -25,7 +25,7 @@ export default function Terms() {
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">The Service</h2>
             <p className="mb-6 text-foreground">
-              Bloom is a free education platform operated by Cinder Vault Enterprises LLC. Bloom provides lessons about analysing US stocks and ETFs, a practice area using simulated money, leaderboards, and Pansy, our AI learning companion. Bloom is NOT a registered investment advisor, broker-dealer, or financial institution, and it does not hold money or place real trades.
+              Bloom is a free education platform operated by Cinder Vault Enterprise LLC. Bloom provides lessons about analysing US stocks and ETFs, a practice area using simulated money, leaderboards, and Pansy, our AI learning companion. Bloom is NOT a registered investment advisor, broker-dealer, or financial institution, and it does not hold money or place real trades.
             </p>
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Educational Purpose Only</h2>
@@ -63,12 +63,12 @@ export default function Terms() {
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Intellectual Property</h2>
             <p className="mb-6 text-foreground">
-              All content, including Pansy's character, the logo, and all app content, is owned by Cinder Vault Enterprises LLC. You may not copy, reproduce, or distribute our content without written permission.
+              All content, including Pansy's character, the logo, and all app content, is owned by Cinder Vault Enterprise LLC. You may not copy, reproduce, or distribute our content without written permission.
             </p>
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Limitation of Liability</h2>
             <p className="mb-6 text-foreground">
-              Cinder Vault Enterprises LLC shall not be liable for any investment losses or damages arising from your use of Bloom or reliance on any content provided through our platform. Your use of Bloom is entirely at your own risk.
+              Cinder Vault Enterprise LLC shall not be liable for any investment losses or damages arising from your use of Bloom or reliance on any content provided through our platform. Your use of Bloom is entirely at your own risk.
             </p>
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Termination</h2>
@@ -88,7 +88,7 @@ export default function Terms() {
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Contact</h2>
             <p className="text-foreground">
-              Cinder Vault Enterprises LLC<br />
+              Cinder Vault Enterprise LLC<br />
               <a href="mailto:cindervaultenterprisesllc@gmail.com" className="text-primary hover:underline">cindervaultenterprisesllc@gmail.com</a><br />
               <a href="https://shebloomswealth.app" className="text-primary hover:underline">shebloomswealth.app</a>
             </p>

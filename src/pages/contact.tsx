@@ -8,7 +8,7 @@ export default function Contact() {
     <Layout>
       <SEO
         title="Contact Us - Bloom"
-        description="Contact Cinder Vault Enterprises LLC for Bloom support and inquiries"
+        description="Contact Cinder Vault Enterprise LLC for Bloom support and inquiries"
       />
       <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
         <div className="text-center">
@@ -24,7 +24,7 @@ export default function Contact() {
               <Building2 className="w-5 h-5 text-accent mt-0.5" shrink-0 />
               <div>
                 <p className="font-medium text-foreground">Company</p>
-                <p className="text-muted-foreground">Cinder Vault Enterprises LLC</p>
+                <p className="text-muted-foreground">Cinder Vault Enterprise LLC</p>
               </div>
             </div>
 

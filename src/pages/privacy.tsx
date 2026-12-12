@@ -7,12 +7,12 @@ export default function Privacy() {
     <Layout>
       <SEO
         title="Privacy Policy - Bloom"
-        description="Privacy Policy for Bloom by Cinder Vault Enterprises LLC"
+        description="Privacy Policy for Bloom by Cinder Vault Enterprise LLC"
       />
       <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
         <div>
           <h1 className="mb-2 font-serif text-4xl font-bold text-primary">Privacy Policy</h1>
-          <p className="text-muted-foreground">Cinder Vault Enterprises LLC</p>
+          <p className="text-muted-foreground">Cinder Vault Enterprise LLC</p>
           <p className="text-sm text-muted-foreground">Last updated: May 2026</p>
         </div>
 
@@ -20,7 +20,7 @@ export default function Privacy() {
           <div className="prose prose-sm max-w-none">
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Introduction</h2>
             <p className="mb-6 text-foreground">
-              Bloom ("we", "our", "us") is operated by Cinder Vault Enterprises LLC. We are committed to protecting your personal information and your right to privacy.
+              Bloom ("we", "our", "us") is operated by Cinder Vault Enterprise LLC. We are committed to protecting your personal information and your right to privacy.
             </p>
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Information We Collect</h2>
@@ -87,7 +87,7 @@ export default function Privacy() {
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Contact</h2>
             <p className="text-foreground">
-              Cinder Vault Enterprises LLC<br />
+              Cinder Vault Enterprise LLC<br />
               <a href="mailto:cindervaultenterprisesllc@gmail.com" className="text-primary hover:underline">cindervaultenterprisesllc@gmail.com</a><br />
               <a href="https://shebloomswealth.app" className="text-primary hover:underline">shebloomswealth.app</a>
             </p>

@@ -75,7 +75,7 @@ export default function AboutPage() {
           </div>
 
           <RiskNote />
-          <p className="text-center text-sm text-muted-foreground">Bloom is operated by Cinder Vault Enterprises LLC.</p>
+          <p className="text-center text-sm text-muted-foreground">Bloom is operated by Cinder Vault Enterprise LLC.</p>
         </div>
       </Layout>
     </>

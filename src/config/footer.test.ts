@@ -5,7 +5,7 @@ import { cinderVaultCapitalUrl } from "./ecosystem";
 describe("corporate footer", () => {
   it("credits the group on every page", () => {
     const footer = fs.readFileSync("src/components/RiskNote.tsx", "utf8");
-    expect(footer).toContain("A product of CinderVault Enterprises Fintech Group");
+    expect(footer).toContain("A product of Cinder Vault Enterprise LLC");
     expect(footer).toContain("CinderVault Capital");
   });
 

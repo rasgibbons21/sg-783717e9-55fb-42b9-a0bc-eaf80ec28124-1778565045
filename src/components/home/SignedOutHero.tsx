@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, BookOpen, LineChart, MessageCircleHeart, Trophy, Wallet } from "lucide-react";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { Botanical } from "@/components/brand/Botanical";
-import { RiskNote } from "@/components/RiskNote";
 import { sampleAllocation, SAMPLE_PLAN } from "@/data/budget/sample";
 import { formatMoney } from "@/lib/budget/money";
 import { HeroPreview } from "./HeroPreview";
@@ -127,9 +126,6 @@ export function SignedOutHero() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-xl px-4 pt-4">
-        <RiskNote />
-      </div>
     </>
   );
 }

@@ -188,7 +188,7 @@ export default function AdminDashboard() {
               </div>
               <div>
                 <CardTitle className="text-xl">Admin</CardTitle>
-                <p className="text-sm text-muted-foreground">Cinder Vault Enterprises LLC</p>
+                <p className="text-sm text-muted-foreground">Cinder Vault Enterprise LLC</p>
               </div>
             </div>
           </CardHeader>

@@ -16,7 +16,6 @@ export function RiskNote({ variant = "inline" }: { variant?: "footer" | "inline"
           <Link href="/disclaimer" className="underline underline-offset-2">Disclaimer</Link>
           <Link href="/terms" className="underline underline-offset-2">Terms</Link>
           <Link href="/privacy" className="underline underline-offset-2">Privacy</Link>
-          <Link href="/refund-policy" className="underline underline-offset-2">Refunds</Link>
           <Link href="/delete-account" className="underline underline-offset-2">Delete account</Link>
           <Link href="/contact" className="underline underline-offset-2">Contact</Link>
         </p>
@@ -25,7 +24,7 @@ export function RiskNote({ variant = "inline" }: { variant?: "footer" | "inline"
             <BloomMark size={20} />
             <span className="font-serif">She Blooms Wealth</span>
           </p>
-          <p className="mt-1">A product of CinderVault Enterprises Fintech Group</p>
+          <p className="mt-1">A product of Cinder Vault Enterprise LLC</p>
           <p className="mt-1">
             Part of the group alongside{" "}
             {capital ? (
@@ -36,7 +35,7 @@ export function RiskNote({ variant = "inline" }: { variant?: "footer" | "inline"
               <span>CinderVault Capital</span>
             )}
           </p>
-          <p className="mt-1">© {new Date().getFullYear()} Cinder Vault Enterprises LLC</p>
+          <p className="mt-1">© {new Date().getFullYear()} Cinder Vault Enterprise LLC</p>
         </div>
       </footer>
     );
