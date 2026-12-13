@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/router";
 import { supabase } from "@/integrations/supabase/client";
 import { BloomMark } from "@/components/brand/BloomMark";
-import { FIRST_LESSON_PATH } from "@/lib/postAuthPath";
+import { JOURNEY_START_PATH } from "@/lib/postAuthPath";
 
 export default function AuthConfirm() {
   const router = useRouter();
@@ -11,7 +11,7 @@ export default function AuthConfirm() {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) router.push(FIRST_LESSON_PATH);
+      if (event === "SIGNED_IN" && session) router.push(JOURNEY_START_PATH);
     });
     return () => subscription.unsubscribe();
   }, [router]);

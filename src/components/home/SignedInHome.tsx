@@ -1,5 +1,6 @@
 import { Sparkle } from "lucide-react";
 import { AskPansyBanner, HomeBlocks } from "@/components/home/HomeBlocks";
+import { JourneyHomeCard } from "@/components/journey/JourneyHomeCard";
 import { useSubscription } from "@/contexts/SubscriptionContext";
 
 function greeting(): string {
@@ -20,6 +21,7 @@ export function SignedInHome() {
         {firstName ? `, ${firstName}` : ""}
         <Sparkle className="mt-1 h-6 w-6 shrink-0 fill-[var(--bloom-gold)] text-[var(--bloom-gold)]" aria-hidden />
       </h1>
+      <JourneyHomeCard />
       <AskPansyBanner />
       <HomeBlocks />
     </div>

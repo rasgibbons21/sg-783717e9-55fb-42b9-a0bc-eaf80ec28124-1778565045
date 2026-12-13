@@ -1,11 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { FIRST_LESSON_PATH, postAuthPath } from "./postAuthPath";
+import { FIRST_LESSON_PATH, JOURNEY_START_PATH, postAuthPath } from "./postAuthPath";
 
 describe("postAuthPath", () => {
-  it("sends a new member to the first lesson", () => {
-    expect(postAuthPath(null)).toBe(FIRST_LESSON_PATH);
-    expect(postAuthPath({ onboarding_complete: false })).toBe(FIRST_LESSON_PATH);
+  it("sends a new member to Pansy's questions", () => {
+    expect(postAuthPath(null)).toBe(JOURNEY_START_PATH);
+    expect(postAuthPath({ onboarding_complete: false })).toBe(JOURNEY_START_PATH);
+    expect(JOURNEY_START_PATH).toBe("/journey/start");
     expect(FIRST_LESSON_PATH).toBe("/lessons/reading-a-stock-chart");
+  });
+
+  it("returns to the journey pages after signing in", () => {
+    expect(postAuthPath({ onboarding_complete: true }, "/journey")).toBe("/journey");
+    expect(postAuthPath({ onboarding_complete: true }, "/journey/start")).toBe("/journey/start");
+    expect(postAuthPath({ onboarding_complete: true }, "/journey/../admin")).toBe("/home");
   });
 
   it("sends a returning member home", () => {

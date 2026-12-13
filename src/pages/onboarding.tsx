@@ -2,10 +2,11 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Loader2, MailCheck } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, MailCheck } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { RiskNote } from "@/components/RiskNote";
+import { PansyAvatar } from "@/components/journey/JourneyBits";
 import { supabase } from "@/integrations/supabase/client";
 import { authService } from "@/services/authService";
 import { trackLogin, trackSignup } from "@/lib/analytics";
@@ -35,6 +36,7 @@ export default function SignUpPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [accepted, setAccepted] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [checkEmail, setCheckEmail] = useState(false);
@@ -57,7 +59,7 @@ export default function SignUpPage() {
     if (submitLock.current) return;
     setError(null);
 
-    if (mode === "signup" && !name.trim()) return setError("Please tell us your name.");
+    if (mode === "signup" && !name.trim()) return setError("Please tell us your first name.");
     if (mode === "signup" && password.length < 8) return setError("Please choose a password with at least 8 characters.");
     if (mode === "signup" && !accepted) return setError("Please accept the Terms and Privacy Policy to continue.");
 
@@ -99,9 +101,11 @@ export default function SignUpPage() {
 
   return (
     <>
-      <SEO title="Start free - She Blooms Wealth" description="Join She Blooms Wealth free and start your first interactive stock lesson. No card, nothing to pay." />
+      <SEO
+        title="Start free - She Blooms Wealth"
+        description="Join She Blooms Wealth free and start your money journey with Pansy, one small step at a time. No card, nothing to pay."
+      />
       <div className="relative min-h-screen overflow-hidden bg-background px-4 py-8">
-
         <main className="relative mx-auto flex max-w-md flex-col">
           <Link href="/" className="mb-8 flex items-center gap-2 self-start">
             <BloomMark size={36} />
@@ -113,105 +117,139 @@ export default function SignUpPage() {
               <MailCheck className="mx-auto mb-3 h-8 w-8 text-primary" />
               <h1 className="text-3xl font-semibold text-foreground">Check your email</h1>
               <p className="mt-3 text-base text-muted-foreground">
-                We sent a link to <strong className="text-foreground">{email}</strong>. Tap it and your first gold lesson will be waiting.
+                We sent a link to <strong className="text-foreground">{email}</strong>. Tap it and Pansy will be waiting to start your
+                journey.
               </p>
             </section>
           ) : (
-            <section className="rounded-3xl bg-card p-6 shadow-[var(--bloom-shadow)]">
-              <h1 className="text-3xl font-semibold leading-tight text-foreground">
-                {mode === "signup" ? "Start learning, free" : "Welcome back"}
-              </h1>
-              <p className="mt-2 text-base text-muted-foreground">
-                {mode === "signup"
-                  ? "No card and nothing to pay. Your first lesson starts right after this."
-                  : "Sign in and pick up where you left off."}
-              </p>
+            <>
+              {mode === "signup" && (
+                <section className="mb-4 flex items-center gap-4 rounded-3xl bg-primary p-5 text-primary-foreground shadow-[var(--bloom-shadow)]">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-serif text-2xl font-semibold leading-tight">Hi, I&apos;m Pansy!</p>
+                    <p className="mt-1 text-sm leading-snug opacity-90">
+                      Wherever you are financially, you&apos;re welcome here. Together, we&apos;ll take small steps towards a more confident
+                      financial future.
+                    </p>
+                  </div>
+                  <PansyAvatar size={76} />
+                </section>
+              )}
+              <section className="rounded-3xl bg-card p-6 shadow-[var(--bloom-shadow)]">
+                <h1 className="text-3xl font-semibold leading-tight text-foreground">
+                  {mode === "signup" ? "Create your account" : "Welcome back"}
+                </h1>
+                <p className="mt-2 text-base text-muted-foreground">
+                  {mode === "signup"
+                    ? "Free, with no card and nothing to pay. I'll guide you one step at a time."
+                    : "Sign in and pick up where you left off."}
+                </p>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-                {mode === "signup" && (
+                <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+                  {mode === "signup" && (
+                    <label className="block text-sm font-medium text-foreground">
+                      First name
+                      <input className={`${inputClass} mt-1`} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+                    </label>
+                  )}
                   <label className="block text-sm font-medium text-foreground">
-                    Your name
+                    Email
                     <input
                       className={`${inputClass} mt-1`}
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      autoComplete="name"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      autoComplete="email"
+                      required
                     />
                   </label>
-                )}
-                <label className="block text-sm font-medium text-foreground">
-                  Email
-                  <input
-                    className={`${inputClass} mt-1`}
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    autoComplete="email"
-                    required
-                  />
-                </label>
-                <label className="block text-sm font-medium text-foreground">
-                  Password
-                  <input
-                    className={`${inputClass} mt-1`}
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    autoComplete={mode === "signup" ? "new-password" : "current-password"}
-                    required
-                  />
-                </label>
-
-                {mode === "signup" && (
-                  <label className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <input
-                      type="checkbox"
-                      className="mt-1 h-4 w-4 accent-[var(--bloom-sage)]"
-                      checked={accepted}
-                      onChange={(e) => setAccepted(e.target.checked)}
-                    />
-                    <span>
-                      I agree to the{" "}
-                      <Link href="/terms" className="underline underline-offset-2">Terms</Link> and{" "}
-                      <Link href="/privacy" className="underline underline-offset-2">Privacy Policy</Link>.
+                  <label className="block text-sm font-medium text-foreground">
+                    Password
+                    <span className="relative mt-1 block">
+                      <input
+                        className={`${inputClass} pr-12`}
+                        type={showPassword ? "text" : "password"}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((v) => !v)}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground"
+                      >
+                        {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                      </button>
                     </span>
                   </label>
-                )}
 
-                {error && (
-                  <p role="alert" className="rounded-2xl bg-accent px-4 py-3 text-sm text-foreground">
-                    {error}
-                  </p>
-                )}
+                  {mode === "signup" && (
+                    <label className="flex items-start gap-3 text-sm text-muted-foreground">
+                      <input
+                        type="checkbox"
+                        className="mt-1 h-4 w-4 accent-[var(--bloom-sage)]"
+                        checked={accepted}
+                        onChange={(e) => setAccepted(e.target.checked)}
+                      />
+                      <span>
+                        I agree to the{" "}
+                        <Link href="/terms" className="underline underline-offset-2">
+                          Terms
+                        </Link>{" "}
+                        and{" "}
+                        <Link href="/privacy" className="underline underline-offset-2">
+                          Privacy Policy
+                        </Link>
+                        .
+                      </span>
+                    </label>
+                  )}
 
-                <motion.button
-                  whileTap={{ scale: 0.97 }}
-                  type="submit"
-                  disabled={submitting}
-                  className="flex h-12 w-full items-center justify-center rounded-full bg-primary text-base font-semibold text-primary-foreground disabled:opacity-70"
-                >
-                  {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : mode === "signup" ? "Start my first lesson" : "Sign in"}
-                </motion.button>
-              </form>
+                  {error && (
+                    <p role="alert" className="rounded-2xl bg-accent px-4 py-3 text-sm text-foreground">
+                      {error}
+                    </p>
+                  )}
 
-              <div className="mt-5 flex flex-col items-center gap-2 text-sm text-muted-foreground">
-                <button
-                  type="button"
-                  className="underline underline-offset-2"
-                  onClick={() => {
-                    setError(null);
-                    setMode(mode === "signup" ? "login" : "signup");
-                  }}
-                >
-                  {mode === "signup" ? "Already have an account? Sign in" : "New here? Start free"}
-                </button>
-                {mode === "login" && (
-                  <Link href="/forgot-password" className="underline underline-offset-2">
-                    Forgot your password?
-                  </Link>
-                )}
-              </div>
-            </section>
+                  <motion.button
+                    whileTap={{ scale: 0.97 }}
+                    type="submit"
+                    disabled={submitting}
+                    className="flex h-12 w-full items-center justify-center rounded-full bg-primary text-base font-semibold text-primary-foreground disabled:opacity-70"
+                  >
+                    {submitting ? (
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    ) : mode === "signup" ? (
+                      <span className="flex items-center gap-2">
+                        Start my journey <ArrowRight className="h-4 w-4" />
+                      </span>
+                    ) : (
+                      "Sign in"
+                    )}
+                  </motion.button>
+                </form>
+
+                <div className="mt-5 flex flex-col items-center gap-2 text-sm text-muted-foreground">
+                  <button
+                    type="button"
+                    className="underline underline-offset-2"
+                    onClick={() => {
+                      setError(null);
+                      setMode(mode === "signup" ? "login" : "signup");
+                    }}
+                  >
+                    {mode === "signup" ? "Already a member? Sign in" : "New here? Start free"}
+                  </button>
+                  {mode === "login" && (
+                    <Link href="/forgot-password" className="underline underline-offset-2">
+                      Forgot your password?
+                    </Link>
+                  )}
+                </div>
+              </section>
+            </>
           )}
 
           <div className="mt-6">
