@@ -55,6 +55,11 @@ export default function SymbolPage() {
                 </div>
               )}
 
+              <section className="mt-4 rounded-2xl border border-border bg-card p-2">
+                <h2 className="px-2 pt-2 text-lg text-foreground">{label} news</h2>
+                <TradingViewWidget widget="timeline" height={420} config={{ feedMode: "symbol", symbol, displayMode: "regular" }} />
+              </section>
+
               <div className="mt-4">
                 <DataSourceNote />
               </div>

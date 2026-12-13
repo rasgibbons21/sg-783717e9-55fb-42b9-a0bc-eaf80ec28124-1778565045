@@ -25,6 +25,7 @@ interface AnalyticsData {
   };
   brokers: Record<string, number>;
   stocks: [string, number][];
+  usage?: Record<"activeToday" | "activeWeek" | "tradesWeek" | "journalWeek" | "lessonsWeek" | "certificatesWeek" | "brokerClicksWeek" | "cancellationsMonth", number | null>;
 }
 
 interface BrokerData {
@@ -304,6 +305,32 @@ export default function AdminDashboard() {
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">App usage</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {([
+                    ["Active today", analytics?.usage?.activeToday],
+                    ["Active last 7 days", analytics?.usage?.activeWeek],
+                    ["Practice trades, 7 days", analytics?.usage?.tradesWeek],
+                    ["Journal entries, 7 days", analytics?.usage?.journalWeek],
+                    ["Lessons finished, 7 days", analytics?.usage?.lessonsWeek],
+                    ["Certificates, 7 days", analytics?.usage?.certificatesWeek],
+                    ["Broker clicks, 7 days", analytics?.usage?.brokerClicksWeek],
+                    ["Cancellations this month", analytics?.usage?.cancellationsMonth],
+                  ] as [string, number | null | undefined][]).map(([label, value]) => (
+                    <div key={label}>
+                      <div className="text-2xl font-bold text-foreground">{value == null ? "-" : value}</div>
+                      <p className="text-xs text-muted-foreground">{label}</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground mt-3">Active means the person did something logged in the app that day. Scanner and stock-page views are not logged here; Google Analytics covers page views when it is switched on.</p>
+              </CardContent>
+            </Card>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <Card>
                 <CardHeader className="pb-2">

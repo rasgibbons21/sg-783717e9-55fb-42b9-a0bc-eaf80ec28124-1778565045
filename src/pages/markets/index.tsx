@@ -77,6 +77,13 @@ export default function MarketsPage() {
             </span>
             <ArrowRight className="h-5 w-5 text-primary" aria-hidden="true" />
           </Link>
+          <Link href="/news" className="mt-3 flex items-center justify-between rounded-2xl border border-border bg-card p-4">
+            <span>
+              <span className="block font-semibold text-foreground">Market news</span>
+              <span className="block text-sm text-muted-foreground">Top stories and the economic calendar.</span>
+            </span>
+            <ArrowRight className="h-5 w-5 text-primary" aria-hidden="true" />
+          </Link>
 
           <div className="mt-4">
             <DataSourceNote />

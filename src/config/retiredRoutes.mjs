@@ -11,7 +11,6 @@ const toLessons = [
   "/research",
   "/compare",
   "/earnings-calendar",
-  "/news",
   "/market-insights/:path*",
   "/portfolio",
   "/learn",

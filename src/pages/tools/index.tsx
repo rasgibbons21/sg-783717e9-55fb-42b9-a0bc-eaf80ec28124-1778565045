@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Calculator, CreditCard, Landmark, LineChart, MessageCircleHeart, ScanSearch, ShieldCheck, Sprout, Target, TrendingUp, Trophy, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarCheck, Calculator, CreditCard, Landmark, LineChart, MessageCircleHeart, ScanSearch, ShieldCheck, Sprout, Target, TrendingUp, Trophy, Wallet, type LucideIcon, Layers, Newspaper } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 
@@ -17,6 +17,8 @@ const TOOLS: Tool[] = [
   { href: "/tools/net-worth", title: "Net worth", body: "What you own minus what you owe, kept on this device.", icon: TrendingUp },
   { href: "/tools/bills", title: "Bill tracker", body: "List your bills, see what's due next and tick them off.", icon: CalendarCheck },
   { href: "/tools/trade-planner", title: "Trade planner", body: "Work out your size, risk and reward before you trade.", icon: Calculator },
+  { href: "/tools/options", title: "Options payoff", body: "Risk chart, breakeven and max profit or loss for calls, puts and spreads.", icon: Layers },
+  { href: "/news", title: "Market news", body: "Top stories and the economic calendar, with source and time.", icon: Newspaper },
   { href: "/markets", title: "Markets", body: "Charts and company facts for US stocks.", icon: LineChart },
   { href: "/scanner", title: "Stock scanner", body: "Filter US stocks by price, volume and size.", icon: ScanSearch },
   { href: "/budget", title: "Budget & savings", body: "Pay yourself first and see where your money goes.", icon: Wallet },

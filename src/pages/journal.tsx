@@ -7,8 +7,9 @@ import {
   NotebookPen, Search, Filter, ChevronDown, ChevronUp,
   AlertTriangle, Loader2, X, Check, TrendingUp, TrendingDown, Lock,
   Target, ShieldCheck, Clock, Brain, Heart, Scale, Award, BarChart3, Sparkles,
-  Trophy, Flame, Zap, ArrowUpRight, ArrowDownRight, Share2,
+  Trophy, Flame, Zap, ArrowUpRight, ArrowDownRight, Share2, CalendarRange,
 } from "lucide-react";
+import { WeeklyReport } from "@/components/journal/WeeklyReport";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { TickerMark } from "@/components/TickerMark";
@@ -1255,7 +1256,7 @@ export default function JournalPage(_props: PageProps) {
   const [entries, setEntries] = useState<JournalEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [tab, setTab] = useState<"journal" | "stats">("journal");
+  const [tab, setTab] = useState<"journal" | "report" | "stats">("journal");
   const [shareMode, setShareMode] = useState<Parameters<typeof ShareCardModal>[0]["mode"] | null>(null);
 
   const [ticker, setTicker] = useState("");
@@ -1335,6 +1336,7 @@ export default function JournalPage(_props: PageProps) {
             <div className="flex gap-1 mb-4 p-1 rounded-xl" style={{ background: "rgba(58,28,58,0.03)", border: "1px solid rgba(58,28,58,0.05)" }}>
               {([
                 { key: "journal" as const, label: "Journal", icon: NotebookPen },
+                { key: "report" as const, label: "Report", icon: CalendarRange },
                 { key: "stats" as const, label: "Stats", icon: BarChart3 },
               ]).map(({ key, label, icon: TabIcon }) => (
                 <button
@@ -1366,6 +1368,11 @@ export default function JournalPage(_props: PageProps) {
               {error} <button onClick={loadEntries} className="underline ml-2">Retry</button>
             </div>
           )}
+
+          {/* Weekly report tab */}
+          {!authLoading && isPaid && tab === "report" && (loading ? (
+            <div className="flex items-center justify-center py-16 gap-3"><Loader2 className="w-5 h-5 text-primary animate-spin" /></div>
+          ) : <WeeklyReport entries={entries} />)}
 
           {/* Stats tab */}
           {!authLoading && isPaid && tab === "stats" && <StatsView onShareStats={(data) => setShareMode({ type: "stats", data })} />}

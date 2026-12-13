@@ -69,7 +69,42 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
     } catch {}
 
+    // App usage from tables the app already writes. Each count is read on its own,
+    // so a missing table shows as null instead of breaking the page.
+    const today = new Date().toISOString().slice(0, 10);
+    const weekAgoDate = weekAgo.slice(0, 10);
+    const count = async (table: string, column: string, since: string, extra?: (q: any) => any): Promise<number | null> => {
+      try {
+        let q = supabaseAdmin.from(table).select('*', { count: 'exact', head: true }).gte(column, since);
+        if (extra) q = extra(q);
+        const { count: c, error } = await q;
+        return error ? null : c ?? 0;
+      } catch {
+        return null;
+      }
+    };
+    const distinctUsers = async (since: string): Promise<number | null> => {
+      try {
+        const { data, error } = await supabaseAdmin.from('daily_activity_log').select('user_id').gte('activity_date', since).limit(50000);
+        if (error) return null;
+        return new Set((data ?? []).map((r: { user_id: string }) => r.user_id)).size;
+      } catch {
+        return null;
+      }
+    };
+    const [activeToday, activeWeek, tradesWeek, journalWeek, lessonsWeek, certificatesWeek, brokerClicksWeek, cancellationsMonth] = await Promise.all([
+      distinctUsers(today),
+      distinctUsers(weekAgoDate),
+      count('practice_trades', 'created_at', weekAgo),
+      count('practice_journal', 'created_at', weekAgo),
+      count('lesson_progress', 'completed_at', weekAgo, (q) => q.eq('completed', true)),
+      count('certificates_issued', 'created_at', weekAgo),
+      count('broker_clicks', 'clicked_at', weekAgo),
+      count('subscriptions', 'created_at', monthStart, (q) => q.eq('status', 'cancelled')),
+    ]);
+
     res.status(200).json({
+      usage: { activeToday, activeWeek, tradesWeek, journalWeek, lessonsWeek, certificatesWeek, brokerClicksWeek, cancellationsMonth },
       overview: {
         totalUsers: totalUsers || 0,
         signupsToday: todayRes.count || 0,
