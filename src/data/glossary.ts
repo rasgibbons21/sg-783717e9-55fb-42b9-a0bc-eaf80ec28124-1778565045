@@ -1,0 +1,57 @@
+export interface GlossaryTerm {
+  term: string;
+  meaning: string;
+  /** A lesson that teaches it, when there is one. */
+  lesson?: string;
+}
+
+/** Plain-words definitions, sorted A to Z on the page. */
+export const GLOSSARY: GlossaryTerm[] = [
+  { term: "Ask", meaning: "The lowest price a seller is currently willing to accept.", lesson: "market-and-limit-orders" },
+  { term: "Assignment", meaning: "When an option seller is required to buy or sell the shares because the buyer exercised the option.", lesson: "option-expiration" },
+  { term: "Bear market", meaning: "A long period of falling prices, often described as a drop of 20% or more from a recent high." },
+  { term: "Bid", meaning: "The highest price a buyer is currently willing to pay.", lesson: "market-and-limit-orders" },
+  { term: "Breakout", meaning: "When price moves through a level it had been held below or above, often with rising volume.", lesson: "breakout-and-retest" },
+  { term: "Broker", meaning: "A company that places your buy and sell orders on the market and holds your account." },
+  { term: "Bull market", meaning: "A long period of rising prices." },
+  { term: "Call option", meaning: "A contract giving the buyer the right to buy a stock at the strike price before expiration.", lesson: "calls-and-puts" },
+  { term: "Candlestick", meaning: "A bar on a chart showing the open, high, low and close for one stretch of time.", lesson: "reading-a-stock-chart" },
+  { term: "CFD", meaning: "A contract for difference. It tracks an asset's price without owning it, and carries a high risk of fast losses." },
+  { term: "Covered call", meaning: "Owning 100 shares and selling a call against them to collect premium, which caps your upside.", lesson: "covered-calls" },
+  { term: "Credit spread", meaning: "An options spread that pays you a premium when you open it, with a capped loss.", lesson: "option-spreads" },
+  { term: "Debit spread", meaning: "An options spread that costs money to open, with capped gain and loss.", lesson: "option-spreads" },
+  { term: "Delta", meaning: "Roughly how much an option's price moves when the stock moves $1.", lesson: "options-greeks" },
+  { term: "Diversification", meaning: "Spreading money across many holdings so one company's fall hurts less.", lesson: "stocks-and-etfs" },
+  { term: "Dividend", meaning: "A payment some companies make to shareholders out of their profits." },
+  { term: "Earnings", meaning: "A company's quarterly report of its profit or loss. Prices often move sharply around it." },
+  { term: "ETF", meaning: "An exchange-traded fund: a basket of investments that trades on an exchange like a single stock.", lesson: "stocks-and-etfs" },
+  { term: "Expense ratio", meaning: "The yearly fee a fund charges, as a percentage of what you hold in it.", lesson: "stocks-and-etfs" },
+  { term: "Expiration", meaning: "The date after which an option contract no longer exists.", lesson: "option-expiration" },
+  { term: "Gamma", meaning: "How fast an option's delta changes as the stock moves.", lesson: "options-greeks" },
+  { term: "Gap", meaning: "When a stock opens well above or below its previous close, leaving an empty space on the chart." },
+  { term: "Implied volatility", meaning: "The market's estimate of how much a stock may move, taken from option prices.", lesson: "implied-volatility" },
+  { term: "Index", meaning: "A measure of a group of stocks, such as the S&P 500 or the Nasdaq Composite." },
+  { term: "Limit order", meaning: "An order to buy or sell only at your price or better. It may not fill.", lesson: "market-and-limit-orders" },
+  { term: "Liquidity", meaning: "How easily something can be bought or sold without moving its price much." },
+  { term: "Market cap", meaning: "A company's total value on the market: share price times the number of shares." },
+  { term: "Market order", meaning: "An order to buy or sell straight away at the best price available.", lesson: "market-and-limit-orders" },
+  { term: "Momentum", meaning: "A strong move in one direction, often on news and heavy volume.", lesson: "momentum-trading" },
+  { term: "Paper trading", meaning: "Practising trades with pretend money, so nothing real is at risk." },
+  { term: "Position size", meaning: "How many shares or contracts you trade, worked out from your stop and the amount you choose to risk.", lesson: "position-sizing-and-skipping" },
+  { term: "Premium", meaning: "The price of an option. For a standard US stock option, multiply the quote by 100 for one contract.", lesson: "calls-and-puts" },
+  { term: "Put option", meaning: "A contract giving the buyer the right to sell a stock at the strike price before expiration.", lesson: "calls-and-puts" },
+  { term: "Relative volume", meaning: "Today's volume compared with a stock's normal volume.", lesson: "relative-volume" },
+  { term: "Resistance", meaning: "A price level where selling has tended to stop rises.", lesson: "support-and-resistance" },
+  { term: "Revenge trading", meaning: "Trading straight after a loss to win it back, usually with bigger size and a weaker setup.", lesson: "trading-psychology" },
+  { term: "Risk to reward", meaning: "What you could lose on a trade compared with what you aim to make. 3 to 1 means aiming for three times your risk.", lesson: "risk-management-basics" },
+  { term: "Spread", meaning: "The gap between the bid and the ask. Also an options trade using two contracts.", lesson: "market-and-limit-orders" },
+  { term: "Stop-loss", meaning: "An order that closes your trade if price reaches the level that proves you wrong. It can fill worse in fast markets.", lesson: "risk-management-basics" },
+  { term: "Strike price", meaning: "The price at which an option lets you buy or sell the shares.", lesson: "calls-and-puts" },
+  { term: "Support", meaning: "A price level where buying has tended to stop falls.", lesson: "support-and-resistance" },
+  { term: "Theta", meaning: "How much value an option tends to lose each day as time passes.", lesson: "options-greeks" },
+  { term: "Ticker", meaning: "The short code a stock trades under, such as AAPL for Apple." },
+  { term: "Vega", meaning: "How much an option's price tends to change when implied volatility moves one point.", lesson: "options-greeks" },
+  { term: "Volatility", meaning: "How much and how fast a price moves up and down." },
+  { term: "Volume", meaning: "How many shares changed hands in a given time.", lesson: "candles-and-volume" },
+  { term: "VWAP", meaning: "Volume-weighted average price: the day's average price, counting each price by how many shares traded there.", lesson: "vwap" },
+];

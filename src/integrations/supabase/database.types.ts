@@ -45,6 +45,7 @@ export type Database = {
           clicked_at: string | null
           id: string
           is_affiliate: boolean | null
+          source_page: string | null
           user_id: string | null
         }
         Insert: {
@@ -52,6 +53,7 @@ export type Database = {
           clicked_at?: string | null
           id?: string
           is_affiliate?: boolean | null
+          source_page?: string | null
           user_id?: string | null
         }
         Update: {
@@ -59,6 +61,7 @@ export type Database = {
           clicked_at?: string | null
           id?: string
           is_affiliate?: boolean | null
+          source_page?: string | null
           user_id?: string | null
         }
         Relationships: [

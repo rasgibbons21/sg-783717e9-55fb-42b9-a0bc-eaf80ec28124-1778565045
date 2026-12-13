@@ -1,16 +1,14 @@
-import { ExternalLink, Info } from "lucide-react";
+import { useState } from "react";
+import { ChevronRight, Download, ExternalLink, Info } from "lucide-react";
 import Link from "next/link";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { RiskNote } from "@/components/RiskNote";
 import { brokers, type BrokerConfig } from "@/config/brokers";
 import { useBrokerNotice } from "@/hooks/useBrokerNotice";
-import { supabase } from "@/integrations/supabase/client";
-import { trackBrokerClick } from "@/lib/analytics";
+import { CATEGORIES, CFD_WARNING, STOCK_NOTES, categoriesOf, inCategory, type BrokerCategory } from "@/lib/brokers/directory";
+import { recordBrokerClick } from "@/lib/brokers/track";
 import { brokersFor, canShowOpenButton, type BrokerNotice } from "@/lib/brokers/region";
-
-const CFD_WARNING =
-  "CFDs are complex and carry a high risk of losing money quickly. Check the broker's own risk warning before you open an account.";
 
 const LOOK_FOR = [
   { title: "Regulation", body: "Check who regulates the broker for people in your country, and confirm it on that regulator's own website." },
@@ -18,26 +16,6 @@ const LOOK_FOR = [
   { title: "Clear costs", body: "Commissions, spreads and any overnight fees should be easy to find before you trade." },
   { title: "A practice account", body: "A demo with pretend money lets you learn the platform before any real money is involved." },
 ];
-
-/** What each broker offers for stocks, in plain words. Members should confirm details on the broker's own site. */
-const STOCK_NOTES: Record<string, { offers: string; cfd: boolean }> = {
-  webull: { offers: "Real US shares and ETFs, with a paper trading mode for practice.", cfd: false },
-  xm: { offers: "CFDs on shares of large US companies, alongside indices and other markets, with a demo account.", cfd: true },
-  icmarkets: { offers: "CFDs on US shares and indices, on MetaTrader, cTrader and TradingView. It now also goes by the name IC.", cfd: true },
-  exness: { offers: "CFDs on shares of well-known US companies and on indices.", cfd: true },
-  vantage: { offers: "CFDs on US shares and indices.", cfd: true },
-  avatrade: { offers: "CFDs on US shares and indices, with educational material.", cfd: true },
-  deriv: { offers: "CFDs on US shares and indices.", cfd: true },
-  tradingview: { offers: "Not a broker. A popular charting platform for studying stock charts, which suits the skills in She Blooms Wealth's lessons.", cfd: false },
-};
-
-function recordClick(broker: BrokerConfig) {
-  trackBrokerClick(broker.name);
-  supabase.auth
-    .getSession()
-    .then(({ data: { session } }) => supabase.from("broker_clicks").insert({ broker_name: broker.name, user_id: session?.user?.id ?? null }))
-    .then(undefined, () => undefined);
-}
 
 function BrokerEntry({ broker, notice }: { broker: BrokerConfig; notice: BrokerNotice }) {
   const note = STOCK_NOTES[broker.id];
@@ -48,6 +26,14 @@ function BrokerEntry({ broker, notice }: { broker: BrokerConfig; notice: BrokerN
       <h3 className="text-2xl text-foreground">{broker.name}</h3>
       <p className="mt-2 text-base leading-relaxed text-foreground">{note?.offers ?? broker.shortDescription}</p>
       {note?.cfd && <p className="mt-3 rounded-2xl bg-accent p-3 text-sm leading-relaxed text-foreground">{CFD_WARNING}</p>}
+      {categoriesOf(broker).length > 0 && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Listed under: {categoriesOf(broker).map((id) => CATEGORIES.find((c) => c.id === id)?.label).join(", ")}
+        </p>
+      )}
+      <Link href={`/brokers/${broker.slug}`} className="mt-3 flex items-center gap-1 text-sm font-semibold text-primary">
+        Full report on {broker.name} <ChevronRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
 
       {showButton ? (
         <>
@@ -55,7 +41,7 @@ function BrokerEntry({ broker, notice }: { broker: BrokerConfig; notice: BrokerN
             href={broker.affiliateUrl}
             target="_blank"
             rel="sponsored noopener noreferrer"
-            onClick={() => recordClick(broker)}
+            onClick={() => recordBrokerClick(broker, "/brokers", broker.relationshipType === "affiliate")}
             className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-primary px-5 text-sm font-semibold text-foreground transition-transform active:scale-95"
           >
             Visit {broker.name} <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -71,7 +57,10 @@ function BrokerEntry({ broker, notice }: { broker: BrokerConfig; notice: BrokerN
 
 export default function BrokersPage() {
   const notice = useBrokerNotice();
-  const listed = brokersFor(notice, brokers);
+  const [category, setCategory] = useState<BrokerCategory | "all">("all");
+  const all = brokersFor(notice, brokers);
+  const listed = inCategory(all, category);
+  const counts = new Map(CATEGORIES.map((c) => [c.id, inCategory(all, c.id).length]));
 
   return (
     <>
@@ -117,6 +106,23 @@ export default function BrokersPage() {
 
           <section aria-labelledby="broker-list">
             <h2 id="broker-list" className="text-3xl text-foreground">{notice === "us" ? "Brokers for US shares" : "Brokers for US stocks"}</h2>
+            <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Broker type">
+              {[{ id: "all" as const, label: "All" }, ...CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) > 0)].map((c) => (
+                <button
+                  key={c.id}
+                  role="tab"
+                  aria-selected={category === c.id}
+                  onClick={() => setCategory(c.id)}
+                  className={`h-10 rounded-full px-4 text-sm font-semibold ${category === c.id ? "bg-primary text-primary-foreground" : "border border-border bg-card text-foreground"}`}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+            {category !== "all" && <p className="mt-3 text-sm text-muted-foreground">{CATEGORIES.find((c) => c.id === category)?.blurb}</p>}
+            <Link href="/brokers/guide" className="mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-primary px-4 text-sm font-semibold text-foreground">
+              <Download className="h-4 w-4" aria-hidden="true" /> Download the broker guide
+            </Link>
             <div className="mt-4 space-y-3">
               {listed.map((broker) => (
                 <BrokerEntry key={broker.id} broker={broker} notice={notice} />

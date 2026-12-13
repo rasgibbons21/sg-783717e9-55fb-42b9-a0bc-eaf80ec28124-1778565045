@@ -49,6 +49,7 @@ export default function AdminDashboard() {
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [brokerData, setBrokerData] = useState<BrokerData[]>([]);
+  const [clickSources, setClickSources] = useState<{ bySource: Record<string, number>; byLink: { affiliate: number; other: number } } | null>(null);
   const [userList, setUserList] = useState<any[]>([]);
   const [usersLoading, setUsersLoading] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -141,6 +142,7 @@ export default function AdminDashboard() {
       if (brokersRes.ok) {
         const data = await brokersRes.json();
         setBrokerData(data.brokers);
+        if (data.bySource && data.byLink) setClickSources({ bySource: data.bySource, byLink: data.byLink });
       }
     } catch (error) {
       console.error('Failed to load analytics:', error);
@@ -437,6 +439,24 @@ export default function AdminDashboard() {
                 Export CSV
               </Button>
             </div>
+
+            {clickSources && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Where clicks come from, last 30 days</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">
+                    Affiliate links: <strong className="text-foreground">{clickSources.byLink.affiliate}</strong> · Official sites: <strong className="text-foreground">{clickSources.byLink.other}</strong>
+                  </p>
+                  <ul className="space-y-1 text-sm">
+                    {Object.entries(clickSources.bySource).sort((a, b) => b[1] - a[1]).map(([page, count]) => (
+                      <li key={page} className="flex justify-between gap-3"><span className="text-foreground">{page}</span><span className="font-semibold text-foreground">{count}</span></li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            )}
 
             <div className="grid grid-cols-1 gap-4">
               {brokerData.map((broker, index) => {

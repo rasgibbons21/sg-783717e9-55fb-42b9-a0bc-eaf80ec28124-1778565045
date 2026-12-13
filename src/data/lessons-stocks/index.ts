@@ -5,6 +5,7 @@ import { M4_IMBALANCES } from "./m4-imbalances";
 import { M5_INSTITUTIONAL } from "./m5-institutional";
 import { M6_MODELS } from "./m6-models";
 import { M7_EXECUTION } from "./m7-execution";
+import { ACTIVE_LESSONS, BEGINNER_LESSONS, OPTIONS_LESSONS } from "./path-lessons";
 import { stageConcept } from "./template";
 import type { Lesson, LessonModule, RawLesson } from "./types";
 
@@ -31,17 +32,74 @@ export const ALL_LESSONS: Lesson[] = [
   ...M7_EXECUTION,
 ].map(staged);
 
-export function getLesson(slug: string): Lesson | undefined {
-  return ALL_LESSONS.find((lesson) => lesson.slug === slug);
+/** Lessons written for the learning paths. They sit outside the chart course, so they don't change its certificate. */
+export const PATH_LESSONS: Lesson[] = [...BEGINNER_LESSONS, ...ACTIVE_LESSONS, ...OPTIONS_LESSONS].map(staged);
+
+export interface LearningPath {
+  id: "beginner" | "active" | "options" | "chart";
+  title: string;
+  subtitle: string;
+  slugs: string[];
 }
 
+/** The Academy's paths. Beginner and Active trading also borrow lessons from the chart course. */
+export const LEARNING_PATHS: LearningPath[] = [
+  {
+    id: "beginner",
+    title: "Beginner",
+    subtitle: "How the market works, orders, charts and protecting your money.",
+    slugs: ["how-the-stock-market-works", "stocks-and-etfs", "market-and-limit-orders", "reading-a-stock-chart", "support-and-resistance", "risk-management-basics"],
+  },
+  {
+    id: "active",
+    title: "Active trading",
+    subtitle: "Momentum, breakouts, VWAP, volume and the mindset to stick to a plan.",
+    slugs: ["momentum-trading", "breakout-and-retest", "vwap", "relative-volume", "trading-psychology", "position-sizing-and-skipping"],
+  },
+  {
+    id: "options",
+    title: "Options",
+    subtitle: "Calls and puts, the Greeks, volatility, covered calls, spreads and risk.",
+    slugs: ["calls-and-puts", "option-expiration", "options-greeks", "implied-volatility", "covered-calls", "option-spreads", "options-risk"],
+  },
+  {
+    id: "chart",
+    title: "Chart skills",
+    subtitle: "The full chart course, from candles to a complete trade plan. Finish it for a certificate.",
+    slugs: ALL_LESSONS.map((lesson) => lesson.slug),
+  },
+];
+
+const EVERY_LESSON: Lesson[] = [...ALL_LESSONS, ...PATH_LESSONS];
+
+export function getLesson(slug: string): Lesson | undefined {
+  return EVERY_LESSON.find((lesson) => lesson.slug === slug);
+}
+
+export function pathOf(slug: string): LearningPath | undefined {
+  const own = PATH_LESSONS.some((lesson) => lesson.slug === slug);
+  return LEARNING_PATHS.find((path) => (own ? path.id !== "chart" : path.id === "chart") && path.slugs.includes(slug));
+}
+
+export function pathLessons(path: LearningPath): Lesson[] {
+  return path.slugs.map((slug) => getLesson(slug)).filter((lesson): lesson is Lesson => Boolean(lesson));
+}
+
+/** The next lesson in the same path. Chart course lessons keep the course order. */
 export function nextLesson(slug: string): Lesson | null {
-  const index = ALL_LESSONS.findIndex((lesson) => lesson.slug === slug);
-  return index >= 0 ? ALL_LESSONS[index + 1] ?? null : null;
+  const own = PATH_LESSONS.some((lesson) => lesson.slug === slug);
+  const order = own ? pathOf(slug)?.slugs ?? [] : ALL_LESSONS.map((lesson) => lesson.slug);
+  const index = order.indexOf(slug);
+  return index >= 0 && order[index + 1] ? getLesson(order[index + 1]) ?? null : null;
 }
 
 export function lessonsInModule(moduleId: string): Lesson[] {
-  return ALL_LESSONS.filter((lesson) => lesson.moduleId === moduleId);
+  return EVERY_LESSON.filter((lesson) => lesson.moduleId === moduleId);
+}
+
+/** Every lesson with a page of its own. */
+export function allLessonSlugs(): string[] {
+  return EVERY_LESSON.map((lesson) => lesson.slug);
 }
 
 /** The first lesson not yet finished, or null when the whole course is complete. */

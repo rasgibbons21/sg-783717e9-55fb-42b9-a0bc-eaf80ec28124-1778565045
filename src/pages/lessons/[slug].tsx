@@ -5,8 +5,9 @@ import { Loader2 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { LessonPlayer } from "@/components/lessons/LessonPlayer";
+import { PremiumGate } from "@/components/PremiumGate";
 import { useSubscription } from "@/contexts/SubscriptionContext";
-import { ALL_LESSONS, getLesson } from "@/data/lessons-stocks";
+import { allLessonSlugs, getLesson } from "@/data/lessons-stocks";
 
 export default function LessonPage({ slug }: { slug: string }) {
   const router = useRouter();
@@ -26,7 +27,13 @@ export default function LessonPage({ slug }: { slug: string }) {
       <SEO title={`${lesson?.title ?? "Lesson"} - She Blooms Wealth`} description={lesson?.subtitle ?? "A free interactive lesson from She Blooms Wealth."} />
       <Layout>
         {isLoggedIn && lesson ? (
-          <LessonPlayer lesson={lesson} />
+          lesson.moduleId === "path-active" || lesson.moduleId === "path-options" ? (
+            <PremiumGate feature="extraLessons">
+              <LessonPlayer lesson={lesson} />
+            </PremiumGate>
+          ) : (
+            <LessonPlayer lesson={lesson} />
+          )
         ) : (
           <div className="flex min-h-[50vh] items-center justify-center">
             <Loader2 className="h-6 w-6 animate-spin text-primary" aria-label="Loading" />
@@ -38,7 +45,7 @@ export default function LessonPage({ slug }: { slug: string }) {
 }
 
 export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: ALL_LESSONS.map((lesson) => ({ params: { slug: lesson.slug } })),
+  paths: allLessonSlugs().map((slug) => ({ params: { slug } })),
   fallback: false,
 });
 

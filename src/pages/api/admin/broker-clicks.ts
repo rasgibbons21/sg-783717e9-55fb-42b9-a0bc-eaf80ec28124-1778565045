@@ -60,10 +60,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         (brokerData[click.broker_name].dailyClicks[dateKey] || 0) + 1;
     });
 
+    // Last 30 days, by the page the click came from and by link type.
+    const bySource: Record<string, number> = {};
+    const byLink = { affiliate: 0, other: 0 };
+    clicks?.forEach(click => {
+      if (new Date(click.clicked_at) < monthAgo) return;
+      const page = (click as { source_page?: string | null }).source_page || 'Not recorded';
+      bySource[page] = (bySource[page] || 0) + 1;
+      if (click.is_affiliate) byLink.affiliate++; else byLink.other++;
+    });
+
     const rankedBrokers = Object.values(brokerData)
       .sort((a, b) => b.totalClicks - a.totalClicks);
 
-    res.status(200).json({ brokers: rankedBrokers, rawClicks: clicks });
+    res.status(200).json({ brokers: rankedBrokers, bySource, byLink, rawClicks: clicks });
   } catch (error) {
     console.error('Broker clicks error:', error);
     res.status(500).json({ error: 'Failed to fetch broker clicks' });

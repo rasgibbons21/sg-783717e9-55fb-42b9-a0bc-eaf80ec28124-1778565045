@@ -1,3 +1,4 @@
+import { PremiumGate } from "@/components/PremiumGate";
 import { useMemo } from "react";
 import { Layers } from "lucide-react";
 import { Card, Field, Stat, ToolPage, money, num, useDeviceState } from "@/components/tools/ToolBits";
@@ -63,6 +64,7 @@ export default function OptionsToolPage() {
       icon={Layers}
       tint="lavender"
     >
+      <PremiumGate feature="optionsTool">
       <Card>
         <p className="text-sm font-medium text-foreground">Strategy</p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -122,6 +124,7 @@ export default function OptionsToolPage() {
         </ul>
       </Card>
       <p className="text-xs text-muted-foreground">What you type stays on this device.</p>
+      </PremiumGate>
     </ToolPage>
   );
 }

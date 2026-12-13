@@ -1,3 +1,4 @@
+import { PremiumGate } from "@/components/PremiumGate";
 import { useState, useEffect, useCallback } from "react";
 import Head from "next/head";
 import { Layout } from "@/components/Layout";
@@ -1372,7 +1373,7 @@ export default function JournalPage(_props: PageProps) {
           {/* Weekly report tab */}
           {!authLoading && isPaid && tab === "report" && (loading ? (
             <div className="flex items-center justify-center py-16 gap-3"><Loader2 className="w-5 h-5 text-primary animate-spin" /></div>
-          ) : <WeeklyReport entries={entries} />)}
+          ) : <PremiumGate feature="journalReport"><WeeklyReport entries={entries} /></PremiumGate>)}
 
           {/* Stats tab */}
           {!authLoading && isPaid && tab === "stats" && <StatsView onShareStats={(data) => setShareMode({ type: "stats", data })} />}
