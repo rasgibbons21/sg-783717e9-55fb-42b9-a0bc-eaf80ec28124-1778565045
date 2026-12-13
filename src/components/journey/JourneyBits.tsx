@@ -1,23 +1,24 @@
 import Image from "next/image";
+import { PANSY_POSES, type PansyPoseName } from "@/config/pansyPoses";
 
-/** Pansy's round portrait. */
-export function PansyAvatar({ size = 56, className = "" }: { size?: number; className?: string }) {
+/** Pansy's round portrait, drawn from one of her illustrated poses (head and shoulders). */
+export function PansyAvatar({ size = 56, className = "", pose = "welcome" }: { size?: number; className?: string; pose?: PansyPoseName }) {
+  const p = PANSY_POSES[pose];
   return (
-    <Image
-      src="/pansy-avatar.jpg"
-      alt="Pansy"
-      width={size}
-      height={size}
-      className={`shrink-0 rounded-full border-2 border-white object-cover shadow-sm ${className}`}
-    />
+    <span
+      className={`relative block shrink-0 overflow-hidden rounded-full border-2 border-white bg-[var(--tile-lavender)] shadow-sm ${className}`}
+      style={{ width: size, height: size }}
+    >
+      <Image src={p.src} alt="Pansy" fill sizes={`${size * 2}px`} className="object-cover object-[50%_8%] scale-[1.35] origin-top" />
+    </span>
   );
 }
 
 /** Pansy with a speech bubble. */
-export function PansySays({ children, size = 52 }: { children: React.ReactNode; size?: number }) {
+export function PansySays({ children, size = 52, pose = "welcome" }: { children: React.ReactNode; size?: number; pose?: PansyPoseName }) {
   return (
     <div className="flex items-start gap-3">
-      <PansyAvatar size={size} />
+      <PansyAvatar size={size} pose={pose} />
       <p className="relative min-w-0 flex-1 rounded-2xl rounded-tl-md bg-card px-4 py-3 text-base leading-snug text-foreground shadow-[var(--bloom-shadow)]">
         {children}
       </p>

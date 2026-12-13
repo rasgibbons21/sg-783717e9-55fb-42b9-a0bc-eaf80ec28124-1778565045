@@ -18,14 +18,13 @@ export function AskPansyBanner() {
       </div>
       <div className="absolute inset-y-0 right-0 w-[42%]">
         <Image
-          src="/pansy-coffee.png"
-          alt="Pansy, your money guide"
+          src="/pansy/pansy-welcome.png"
+          alt="Pansy waving hello"
           fill
           sizes="(max-width: 640px) 45vw, 300px"
-          className="object-cover object-[60%_15%]"
+          className="object-contain object-bottom"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(var(--primary))] via-[hsl(var(--primary)/0.35)] to-transparent" />
       </div>
     </Link>
   );

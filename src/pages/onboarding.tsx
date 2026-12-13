@@ -6,7 +6,7 @@ import { ArrowRight, Check, Circle, Eye, EyeOff, Loader2, MailCheck } from "luci
 import { SEO } from "@/components/SEO";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { RiskNote } from "@/components/RiskNote";
-import { PansyAvatar } from "@/components/journey/JourneyBits";
+import { PansyPose } from "@/components/brand/PansyPose";
 import { supabase } from "@/integrations/supabase/client";
 import { authService } from "@/services/authService";
 import { trackLogin, trackSignup } from "@/lib/analytics";
@@ -155,15 +155,15 @@ export default function SignUpPage() {
           ) : (
             <>
               {mode === "signup" && (
-                <section className="mb-4 flex items-center gap-4 rounded-3xl bg-primary p-5 text-primary-foreground shadow-[var(--bloom-shadow)]">
-                  <div className="min-w-0 flex-1">
+                <section className="mb-4 flex items-end gap-2 overflow-hidden rounded-3xl bg-primary pl-5 pt-5 text-primary-foreground shadow-[var(--bloom-shadow)]">
+                  <div className="min-w-0 flex-1 pb-5">
                     <p className="font-serif text-2xl font-semibold leading-tight">Hi, I&apos;m Pansy!</p>
                     <p className="mt-1 text-sm leading-snug opacity-90">
                       Wherever you are financially, you&apos;re welcome here. Together, we&apos;ll take small steps towards a more confident
                       financial future.
                     </p>
                   </div>
-                  <PansyAvatar size={76} />
+                  <PansyPose pose="welcome" width={118} priority className="-mb-1 shrink-0" />
                 </section>
               )}
               <section className="rounded-3xl bg-card p-6 shadow-[var(--bloom-shadow)]">

@@ -22,7 +22,7 @@ export function JourneyHomeCard() {
   return (
     <section className="rounded-3xl bg-primary p-5 text-primary-foreground shadow-[var(--bloom-shadow)]">
       <div className="flex items-start gap-3">
-        <PansyAvatar size={52} />
+        <PansyAvatar size={52} pose="encouraging" />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide opacity-80">{started ? "Continue my journey" : "My journey"}</p>
           <p className="mt-1 text-base leading-snug">{pansyMessage(state, firstName)}</p>

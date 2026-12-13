@@ -1,19 +1,9 @@
 import { useState } from "react";
-import Image from "next/image";
+import { PansyPose } from "@/components/brand/PansyPose";
+import type { PansyPoseName } from "@/config/pansyPoses";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Check,
-  ChevronDown,
-  LineChart,
-  MessageCircleHeart,
-  PiggyBank,
-  Receipt,
-  ShieldCheck,
-  Target,
-  Trophy,
-} from "lucide-react";
+import { ArrowRight, Check, ChevronDown, LineChart, PiggyBank, Receipt, ShieldCheck, Target, Trophy } from "lucide-react";
 import { Botanical } from "@/components/brand/Botanical";
 import { BloomFlower } from "@/components/journey/JourneyBits";
 import { StageIcon, type IllustrationName } from "@/components/journey/StageIcon";
@@ -98,9 +88,10 @@ const FAQ = [
 // Content is always visible; it only drifts up a little as it scrolls in, so screenshots, crawlers and slow phones still see everything.
 const fade = { initial: { y: 14 }, whileInView: { y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.45 } };
 
-function SectionTitle({ eyebrow, title, body }: { eyebrow?: string; title: string; body?: string }) {
+function SectionTitle({ eyebrow, title, body, pose }: { eyebrow?: string; title: string; body?: string; pose?: PansyPoseName }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
+      {pose && <PansyPose pose={pose} width={110} decorative className="mx-auto mb-2" />}
       {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">{eyebrow}</p>}
       <h2 className="mt-2 text-3xl leading-tight text-foreground md:text-4xl">{title}</h2>
       {body && <p className="mt-3 text-base leading-relaxed text-muted-foreground">{body}</p>}
@@ -168,15 +159,7 @@ export function SignedOutHero() {
             <div aria-hidden className="absolute inset-x-6 bottom-0 top-10 rounded-[40%_40%_2rem_2rem] bg-[var(--tile-pink)]" />
             <Botanical variant="corner" className="pointer-events-none absolute -right-8 -top-2 h-48 w-40 opacity-70" />
             <Botanical variant="bloom" className="pointer-events-none absolute -left-2 bottom-10 h-24 w-20 opacity-80" />
-            <Image
-              src="/pansy-hero.png"
-              alt="Pansy, your AI money companion, smiling"
-              width={1024}
-              height={1536}
-              priority
-              sizes="(min-width: 768px) 384px, 80vw"
-              className="relative mx-auto h-auto w-[80%]"
-            />
+            <PansyPose pose="welcome" width={300} priority className="relative mx-auto max-w-[80%]" />
           </div>
         </div>
       </section>
@@ -235,14 +218,9 @@ export function SignedOutHero() {
           {...fade}
           className="mx-auto grid max-w-4xl items-center gap-6 rounded-[2rem] bg-card p-6 shadow-[var(--bloom-shadow)] md:grid-cols-[1fr_1.2fr] md:p-8"
         >
-          <Image
-            src="/pansy-coffee.png"
-            alt="Pansy with a cup of coffee"
-            width={1402}
-            height={1122}
-            sizes="(min-width: 768px) 360px, 90vw"
-            className="h-auto w-full rounded-3xl"
-          />
+          <div className="flex justify-center rounded-3xl bg-[var(--tile-lavender)] px-4 pt-6">
+            <PansyPose pose="presenting" width={280} className="max-w-full" />
+          </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Meet Pansy</p>
             <h2 className="mt-2 text-3xl leading-tight text-foreground">Your AI money companion</h2>
@@ -260,6 +238,7 @@ export function SignedOutHero() {
       {/* Seven stages */}
       <section id="how-it-works" className="scroll-mt-20 px-4 py-12">
         <SectionTitle
+          pose="explaining"
           eyebrow="How it works"
           title="Seven stages, one small step at a time"
           body="Answer seven quick questions and Pansy suggests where to start. Every stage stays open, so you can explore any of them."
@@ -351,8 +330,13 @@ export function SignedOutHero() {
             </div>
           </motion.div>
           <motion.div {...fade} className="rounded-3xl bg-[var(--tile-butter)] p-6">
-            <Trophy className="h-6 w-6 text-primary" />
-            <h2 className="mt-3 text-2xl text-foreground">Badges and friendly leaderboards</h2>
+            <div className="flex items-end gap-3">
+              <div className="min-w-0 flex-1">
+                <Trophy className="h-6 w-6 text-primary" />
+                <h2 className="mt-3 text-2xl text-foreground">Badges and friendly leaderboards</h2>
+              </div>
+              <PansyPose pose="celebrating" width={92} decorative className="shrink-0" />
+            </div>
             <p className="mt-2 text-base text-muted-foreground">
               Earn a badge for each stage and weekly challenge. Leaderboards celebrate steady learning, not lucky wins.
             </p>
@@ -362,7 +346,7 @@ export function SignedOutHero() {
 
       {/* FAQ */}
       <section className="px-4 py-12">
-        <SectionTitle eyebrow="Questions" title="Good to know" />
+        <SectionTitle eyebrow="Questions" title="Good to know" pose="thinking" />
         <div className="mx-auto mt-6 max-w-2xl space-y-2">
           {FAQ.map((f, i) => {
             const open = openFaq === i;
@@ -388,7 +372,7 @@ export function SignedOutHero() {
       <section className="px-4 py-14">
         <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[2rem] bg-primary px-6 py-10 text-center text-primary-foreground">
           <Botanical variant="corner" className="pointer-events-none absolute -right-8 -top-4 h-48 w-40 opacity-30" />
-          <MessageCircleHeart className="mx-auto h-8 w-8 text-[var(--bloom-gold)]" />
+          <PansyPose pose="encouraging" width={120} className="mx-auto" />
           <h2 className="mt-3 text-3xl leading-tight md:text-4xl">Your first small step takes five minutes</h2>
           <p className="mx-auto mt-3 max-w-md text-base opacity-85">
             Create a free account, answer a few questions, and Pansy will show you where to begin.

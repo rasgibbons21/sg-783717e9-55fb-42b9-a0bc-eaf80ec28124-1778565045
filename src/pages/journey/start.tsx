@@ -155,7 +155,7 @@ export default function JourneyStartPage() {
             </div>
           ) : !isLoggedIn ? (
             <div className="space-y-4">
-              <PansySays>Create a free account first, then I&apos;ll ask you a few quick questions.</PansySays>
+              <PansySays pose="welcome">Create a free account first, then I&apos;ll ask you a few quick questions.</PansySays>
               <Link
                 href="/onboarding"
                 className="flex h-12 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground"
@@ -166,7 +166,7 @@ export default function JourneyStartPage() {
           ) : !finished && q ? (
             <>
               <ProgressBar value={(index + 1) / QUESTIONS.length} label={`Question ${index + 1} of ${QUESTIONS.length}`} />
-              <PansySays>{index === 0 && firstName ? `Hi ${firstName}! ${PROMPTS.help}` : PROMPTS[q.key]}</PansySays>
+              <PansySays pose="thinking">{index === 0 && firstName ? `Hi ${firstName}! ${PROMPTS.help}` : PROMPTS[q.key]}</PansySays>
               <section className="rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]">
                 <h1 className="text-2xl leading-tight text-foreground">{q.text}</h1>
                 {q.key === "currency" ? (
@@ -258,7 +258,7 @@ export default function JourneyStartPage() {
             state.answers && (
               <>
                 <h1 className="text-3xl leading-tight text-foreground">Your Financial Journey Is Ready!</h1>
-                <PansySays>
+                <PansySays pose="celebrating">
                   {firstName ? `${firstName}, b` : "B"}ased on what you&apos;ve shared, I recommend starting with{" "}
                   <strong>{start.title}</strong>. {recommendReason(state.answers, start.id)}
                 </PansySays>

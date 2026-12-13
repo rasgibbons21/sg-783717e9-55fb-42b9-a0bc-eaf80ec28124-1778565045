@@ -96,7 +96,7 @@ export default function JourneyPage() {
             </div>
           ) : !isLoggedIn ? (
             <div className="space-y-4 rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]">
-              <PansySays>Create a free account and I&apos;ll walk with you one step at a time.</PansySays>
+              <PansySays pose="welcome">Create a free account and I&apos;ll walk with you one step at a time.</PansySays>
               <Link
                 href="/onboarding"
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground"
@@ -106,7 +106,7 @@ export default function JourneyPage() {
             </div>
           ) : (
             <>
-              <PansySays>{cheer ?? pansyMessage(state, firstName)}</PansySays>
+              <PansySays pose={cheer ? "celebrating" : "encouraging"}>{cheer ?? pansyMessage(state, firstName)}</PansySays>
 
               {!state.answers && (
                 <Link
@@ -471,7 +471,9 @@ function TaskSheet({
 
         {step.id === "invest-path" ? (
           <div className="mt-4 space-y-3">
-            <PansySays size={40}>Both paths are for learning only. You never need a broker, a deposit or a real trade here.</PansySays>
+            <PansySays size={40} pose="explaining">
+              Both paths are for learning only. You never need a broker, a deposit or a real trade here.
+            </PansySays>
             {paths.map(([value, title, body]) => (
               <button
                 key={value}

@@ -58,11 +58,11 @@ export function PansyStory() {
         whileTap={{ scale: 0.98 }}
       >
         <Image
-          src="/pansy-coffee.png"
+          src="/pansy/pansy-welcome.png"
           alt="Pansy"
           width={52}
           height={52}
-          className="rounded-full object-cover flex-shrink-0"
+          className="rounded-full object-cover object-top flex-shrink-0 bg-[var(--tile-lavender)]"
           style={{ width: 52, height: 52 }}
         />
         <div className="flex-1 min-w-0">
