@@ -5,12 +5,12 @@ import { RETIRED_ROUTES } from "./retiredRoutes.mjs";
 const retiredRoots = RETIRED_ROUTES.map((r) => r.source.replace("/:path*", ""));
 
 describe("navigation", () => {
-  it("has the seven sections from the spec", () => {
-    expect(TAB_ITEMS.map((t) => t.label)).toEqual(["Home", "Markets", "Scanner", "Tools", "Academy", "Journal", "Profile"]);
+  it("has the sections from the spec plus Pansy", () => {
+    expect(TAB_ITEMS.map((t) => t.label)).toEqual(["Home", "Markets", "Scanner", "Tools", "Pansy", "Academy", "Journal", "Profile"]);
   });
 
-  it("keeps five tabs on the phone, with Scanner under Markets", () => {
-    expect(MOBILE_TAB_ITEMS.map((t) => t.href)).toEqual(["/home", "/markets", "/tools", "/lessons", "/journal"]);
+  it("keeps five tabs on the phone, Pansy in the middle and Scanner under Markets", () => {
+    expect(MOBILE_TAB_ITEMS.map((t) => t.href)).toEqual(["/home", "/markets", "/ask-pansy", "/journal", "/profile"]);
     const markets = TAB_ITEMS.find((t) => t.href === "/markets")!;
     expect(isActiveTab("/scanner", markets, true)).toBe(true);
     expect(isActiveTab("/scanner", markets)).toBe(false);

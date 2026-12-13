@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronLeft, UserRound } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { HEADER_ITEMS, MOBILE_TAB_ITEMS, TAB_ITEMS, isActiveTab } from "@/config/navigation";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { RiskNote } from "@/components/RiskNote";
@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background">
       {reviewPrompt.show && path === "/home" && <ReviewPrompt onClose={reviewPrompt.dismiss} />}
 
-      <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-5xl items-center gap-2 px-4">
           {!isTopLevel && (
             <motion.button
@@ -45,7 +45,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <Link href="/home" className="flex items-center gap-2">
             <BloomMark size={32} />
-            <span className="whitespace-nowrap text-base font-semibold tracking-tight text-foreground sm:text-lg">She Blooms <span className="text-primary">Wealth</span></span>
+            <span className="whitespace-nowrap font-serif text-lg font-semibold tracking-tight text-foreground sm:text-xl">She Blooms <span className="text-primary">Wealth</span></span>
           </Link>
 
           <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -70,13 +70,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {label}
               </Link>
             ))}
-            <Link
-              href="/profile"
-              aria-label="Profile"
-              className={cn("flex h-10 w-10 items-center justify-center rounded-full lg:hidden", path === "/profile" ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground")}
-            >
-              <UserRound className="h-5 w-5" />
-            </Link>
           </div>
         </div>
       </header>

@@ -27,7 +27,7 @@ function TradingViewWidgetBase({ widget, config, height = 400, className }: Prop
     script.async = true;
     script.type = "text/javascript";
     script.innerHTML = JSON.stringify({
-      colorTheme: "dark",
+      colorTheme: "light",
       isTransparent: true,
       locale: "en",
       width: "100%",

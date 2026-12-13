@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calculator, Landmark, LineChart, MessageCircleHeart, ScanSearch, Sprout, Trophy, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarCheck, Calculator, CreditCard, Landmark, LineChart, MessageCircleHeart, ScanSearch, ShieldCheck, Sprout, Target, TrendingUp, Trophy, Wallet, type LucideIcon } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 
@@ -11,6 +11,11 @@ interface Tool {
 }
 
 const TOOLS: Tool[] = [
+  { href: "/tools/debt-payoff", title: "Debt payoff", body: "See when you'll be debt-free and what the interest costs.", icon: CreditCard },
+  { href: "/tools/savings-goal", title: "Savings goal", body: "How long a goal takes, or what to save each month.", icon: Target },
+  { href: "/tools/emergency-fund", title: "Emergency fund", body: "Set your safety cushion and track the gap.", icon: ShieldCheck },
+  { href: "/tools/net-worth", title: "Net worth", body: "What you own minus what you owe, kept on this device.", icon: TrendingUp },
+  { href: "/tools/bills", title: "Bill tracker", body: "List your bills, see what's due next and tick them off.", icon: CalendarCheck },
   { href: "/tools/trade-planner", title: "Trade planner", body: "Work out your size, risk and reward before you trade.", icon: Calculator },
   { href: "/markets", title: "Markets", body: "Charts and company facts for US stocks.", icon: LineChart },
   { href: "/scanner", title: "Stock scanner", body: "Filter US stocks by price, volume and size.", icon: ScanSearch },
@@ -23,10 +28,10 @@ const TOOLS: Tool[] = [
 export default function ToolsPage() {
   return (
     <>
-      <SEO title="Trading tools - She Blooms Wealth" description="Practice trading with simulated money, plan your risk, budget and ask Pansy. Free." />
+      <SEO title="Tools and calculators - She Blooms Wealth" description="Money calculators, a bill tracker, trade planning and practice with simulated money. Free." />
       <Layout>
         <div className="mx-auto max-w-3xl px-4 py-6">
-          <h1 className="text-3xl font-semibold leading-tight text-foreground">Trading tools</h1>
+          <h1 className="text-3xl font-semibold leading-tight text-foreground">Tools and calculators</h1>
           <p className="mt-1 text-base text-muted-foreground">Practise, plan and manage your money in one place.</p>
 
           <Link href="/practice" className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-primary p-5 text-primary-foreground">

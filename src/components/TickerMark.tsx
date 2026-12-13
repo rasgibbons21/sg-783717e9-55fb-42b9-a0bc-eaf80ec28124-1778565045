@@ -98,8 +98,8 @@ export const TickerMark = memo(function TickerMark({ ticker, size = "md", classN
         width: s.well,
         height: s.well,
         borderRadius: s.radius,
-        background: "#131B27",
-        border: "1px solid #1C2430",
+        background: "#FFFFFF",
+        border: "1px solid rgba(58,28,58,0.09)",
       }}
       role="img"
       aria-label={showImg && !failed ? `${t} logo` : `${t} monogram`}
@@ -120,7 +120,7 @@ export const TickerMark = memo(function TickerMark({ ticker, size = "md", classN
           style={{
             fontSize: s.text,
             fontWeight: 600,
-            color: "#C4A574",
+            color: "#6E3D6E",
             lineHeight: 1,
             letterSpacing: "0.02em",
           }}

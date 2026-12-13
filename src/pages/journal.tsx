@@ -87,9 +87,9 @@ function fmtDuration(minutes: number | null) {
 }
 
 function gradeColor(g: string | null) {
-  if (!g) return { text: "text-muted-foreground", bg: "rgba(196,165,116,0.08)", border: "rgba(196,165,116,0.15)" };
+  if (!g) return { text: "text-muted-foreground", bg: "rgba(110,61,110,0.08)", border: "rgba(110,61,110,0.15)" };
   if (g === "A") return { text: "text-[var(--bloom-sage-text)]", bg: "rgba(73,176,110,0.1)", border: "rgba(73,176,110,0.3)" };
-  if (g === "B") return { text: "text-primary", bg: "rgba(196,165,116,0.1)", border: "rgba(196,165,116,0.3)" };
+  if (g === "B") return { text: "text-primary", bg: "rgba(110,61,110,0.1)", border: "rgba(110,61,110,0.3)" };
   if (g === "C") return { text: "text-yellow-400", bg: "rgba(250,204,21,0.1)", border: "rgba(250,204,21,0.3)" };
   if (g === "D") return { text: "text-orange-400", bg: "rgba(251,146,60,0.1)", border: "rgba(251,146,60,0.3)" };
   return { text: "text-[var(--bloom-blush-text)]", bg: "rgba(239,68,68,0.1)", border: "rgba(239,68,68,0.3)" };
@@ -99,7 +99,7 @@ const EMOTIONS = ["😤 Frustrated", "😰 Anxious", "😐 Neutral", "🧘 Calm"
 
 function ScoreRing({ label, score, icon: Icon }: { label: string; score: number | null; icon: typeof Target }) {
   if (score == null) return null;
-  const color = score >= 80 ? "#C4A574" : score >= 55 ? "#FACC15" : "var(--bloom-alert)";
+  const color = score >= 80 ? "#6E3D6E" : score >= 55 ? "#FACC15" : "var(--bloom-alert)";
   const pct = Math.min(100, score);
   const dash = 2 * Math.PI * 18;
   const offset = dash - (pct / 100) * dash;
@@ -108,7 +108,7 @@ function ScoreRing({ label, score, icon: Icon }: { label: string; score: number 
     <div className="flex flex-col items-center gap-1">
       <div className="relative w-12 h-12">
         <svg className="w-12 h-12 -rotate-90" viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(244,247,250,0.05)" strokeWidth="3" />
+          <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(58,28,58,0.05)" strokeWidth="3" />
           <circle cx="20" cy="20" r="18" fill="none" stroke={color} strokeWidth="3" strokeDasharray={dash} strokeDashoffset={offset} strokeLinecap="round" />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
@@ -192,7 +192,7 @@ function EmotionField({ label, value, onSave }: { label: string; value: string |
       <button
         onClick={() => { haptic(); setOpen(o => !o); }}
         className="w-full text-left text-xs rounded-lg px-2.5 py-2 transition-colors"
-        style={{ background: value ? "rgba(196,165,116,0.06)" : "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.06)" }}
+        style={{ background: value ? "rgba(110,61,110,0.06)" : "rgba(58,28,58,0.02)", border: "1px solid rgba(58,28,58,0.06)" }}
       >
         {value || "Tap to pick…"}
       </button>
@@ -211,9 +211,9 @@ function EmotionField({ label, value, onSave }: { label: string; value: string |
                   onClick={async () => { haptic(); await onSave(em); setOpen(false); }}
                   className="text-[10px] px-2 py-1 rounded-full transition-all"
                   style={{
-                    background: value === em ? "rgba(196,165,116,0.2)" : "rgba(244,247,250,0.04)",
+                    background: value === em ? "rgba(110,61,110,0.2)" : "rgba(58,28,58,0.04)",
                     color: value === em ? "var(--bloom-sage-text)" : "var(--bloom-muted)",
-                    border: value === em ? "1px solid rgba(196,165,116,0.4)" : "1px solid rgba(244,247,250,0.06)",
+                    border: value === em ? "1px solid rgba(110,61,110,0.4)" : "1px solid rgba(58,28,58,0.06)",
                   }}
                 >
                   {em}
@@ -321,7 +321,7 @@ function EntryCard({ entry, onUpdate, onShare }: { entry: JournalEntry; onUpdate
             <div className="border-t border-border px-4 pb-4 pt-3 space-y-4">
 
               {/* ── Trade Numbers ── */}
-              <div className="grid grid-cols-4 gap-px rounded-xl overflow-hidden" style={{ background: "rgba(244,247,250,0.04)" }}>
+              <div className="grid grid-cols-4 gap-px rounded-xl overflow-hidden" style={{ background: "rgba(58,28,58,0.04)" }}>
                 {[
                   { label: "Entry", value: fmt(entry.entry_price), color: "var(--bloom-sage-text)" },
                   { label: "Exit", value: fmt(entry.exit_price), color: "var(--bloom-sage-text)" },
@@ -434,7 +434,7 @@ function EntryCard({ entry, onUpdate, onShare }: { entry: JournalEntry; onUpdate
               <button
                 onClick={() => { haptic(); onShare(entry); }}
                 className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition-all active:scale-95"
-                style={{ background: "rgba(196,165,116,0.1)", color: "var(--bloom-sage-text)", border: "1px solid rgba(196,165,116,0.2)" }}
+                style={{ background: "rgba(110,61,110,0.1)", color: "var(--bloom-sage-text)", border: "1px solid rgba(110,61,110,0.2)" }}
               >
                 <Share2 className="w-3.5 h-3.5" />
                 Share Trade Card
@@ -527,10 +527,10 @@ function JournalAnalytics({ entries }: { entries: JournalEntry[] }) {
     }).join(" ");
     const zeroY = pad + ((max - 0) / range) * (h - pad * 2);
     const lastVal = cumPnl[cumPnl.length - 1];
-    const color = lastVal >= 0 ? "#C4A574" : "var(--bloom-alert)";
+    const color = lastVal >= 0 ? "#6E3D6E" : "var(--bloom-alert)";
     return (
       <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-[50px]">
-        <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgba(244,247,250,0.06)" strokeWidth="0.5" />
+        <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgba(58,28,58,0.06)" strokeWidth="0.5" />
         <polyline points={points} fill="none" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
         <circle cx={Number(points.split(" ").pop()?.split(",")[0])} cy={Number(points.split(" ").pop()?.split(",")[1])} r="2.5" fill={color} />
       </svg>
@@ -538,7 +538,7 @@ function JournalAnalytics({ entries }: { entries: JournalEntry[] }) {
   })();
 
   return (
-    <div className="rounded-xl mb-4 overflow-hidden" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
+    <div className="rounded-xl mb-4 overflow-hidden" style={{ background: "rgba(58,28,58,0.02)", border: "1px solid rgba(58,28,58,0.05)" }}>
       <button
         onClick={() => { haptic(); setOpen(!open); }}
         className="w-full flex items-center justify-between px-3 py-2.5"
@@ -602,7 +602,7 @@ function JournalAnalytics({ entries }: { entries: JournalEntry[] }) {
 
               {/* Emotion insight */}
               {(emotionStats.topWin || emotionStats.topLoss) && (
-                <div className="rounded-lg px-2.5 py-2" style={{ background: "rgba(196,165,116,0.04)", border: "1px solid rgba(196,165,116,0.08)" }}>
+                <div className="rounded-lg px-2.5 py-2" style={{ background: "rgba(110,61,110,0.04)", border: "1px solid rgba(110,61,110,0.08)" }}>
                   <p className="text-[9px] text-primary uppercase tracking-wide mb-1">Emotional Patterns</p>
                   <div className="space-y-1">
                     {emotionStats.topWin && (
@@ -693,7 +693,7 @@ function WeeklyReview() {
   };
 
   return (
-    <div className="rounded-xl mb-4 overflow-hidden" style={{ background: "rgba(244,247,250,0.04)", border: "1px solid rgba(244,247,250,0.12)" }}>
+    <div className="rounded-xl mb-4 overflow-hidden" style={{ background: "rgba(58,28,58,0.04)", border: "1px solid rgba(58,28,58,0.12)" }}>
       <button
         onClick={() => { haptic(); if (review) setOpen(!open); else fetchReview(); }}
         className="w-full flex items-center justify-between px-3 py-2.5"
@@ -731,14 +731,14 @@ function WeeklyReview() {
                     analyze your emotional tendencies, and give you a game plan for next week.
                   </p>
                   <div className="flex items-center gap-2">
-                    <div className="flex rounded-lg overflow-hidden" style={{ border: "1px solid rgba(244,247,250,0.08)" }}>
+                    <div className="flex rounded-lg overflow-hidden" style={{ border: "1px solid rgba(58,28,58,0.08)" }}>
                       {(["week", "month"] as const).map(r => (
                         <button
                           key={r}
                           onClick={(e) => { e.stopPropagation(); haptic(); setReviewRange(r); }}
                           className="px-3 py-1.5 text-[10px] font-medium transition-colors"
                           style={{
-                            background: reviewRange === r ? "rgba(244,247,250,0.15)" : "transparent",
+                            background: reviewRange === r ? "rgba(58,28,58,0.15)" : "transparent",
                             color: reviewRange === r ? "var(--bloom-ink)" : "var(--bloom-muted)",
                           }}
                         >
@@ -750,7 +750,7 @@ function WeeklyReview() {
                       whileTap={{ scale: 0.95 }}
                       onClick={(e) => { e.stopPropagation(); fetchReview(); }}
                       className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold"
-                      style={{ background: "rgba(244,247,250,0.15)", color: "var(--bloom-ink)", border: "1px solid rgba(244,247,250,0.25)" }}
+                      style={{ background: "rgba(58,28,58,0.15)", color: "var(--bloom-ink)", border: "1px solid rgba(58,28,58,0.25)" }}
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       Get My Review
@@ -883,7 +883,7 @@ function PnlChart({ data }: { data: { date: string; cumPnl: number }[] }) {
   const polyline = points.map(p => `${p.x},${p.y}`).join(" ");
   const zeroY = pad + ((max - 0) / range) * (h - pad * 2);
   const last = vals[vals.length - 1];
-  const lineColor = last >= 0 ? "#C4A574" : "var(--bloom-alert)";
+  const lineColor = last >= 0 ? "#6E3D6E" : "var(--bloom-alert)";
   const gradientId = "pnlGrad";
 
   const areaPath = `M${points[0].x},${zeroY} ` +
@@ -891,7 +891,7 @@ function PnlChart({ data }: { data: { date: string; cumPnl: number }[] }) {
     ` L${points[points.length - 1].x},${zeroY} Z`;
 
   return (
-    <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
+    <div className="rounded-xl p-3" style={{ background: "rgba(58,28,58,0.02)", border: "1px solid rgba(58,28,58,0.05)" }}>
       <div className="flex items-center justify-between mb-2">
         <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold">Equity Curve</p>
         <p className="text-xs font-mono font-bold" style={{ color: lineColor }}>
@@ -905,7 +905,7 @@ function PnlChart({ data }: { data: { date: string; cumPnl: number }[] }) {
             <stop offset="100%" stopColor={lineColor} stopOpacity="0" />
           </linearGradient>
         </defs>
-        <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgba(244,247,250,0.06)" strokeWidth="0.5" strokeDasharray="4,4" />
+        <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgba(58,28,58,0.06)" strokeWidth="0.5" strokeDasharray="4,4" />
         <path d={areaPath} fill={`url(#${gradientId})`} />
         <polyline points={polyline} fill="none" stroke={lineColor} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         <circle cx={points[points.length - 1].x} cy={points[points.length - 1].y} r="3" fill={lineColor} />
@@ -921,10 +921,10 @@ function GradeBar({ grades }: { grades: Record<string, number> }) {
   const total = Object.values(grades).reduce((a, b) => a + b, 0);
   if (total === 0) return null;
 
-  const colors: Record<string, string> = { A: "#C4A574", B: "#C4A574", C: "#FACC15", D: "#F97316", F: "var(--bloom-alert)" };
+  const colors: Record<string, string> = { A: "#6E3D6E", B: "#6E3D6E", C: "#FACC15", D: "#F97316", F: "var(--bloom-alert)" };
 
   return (
-    <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
+    <div className="rounded-xl p-3" style={{ background: "rgba(58,28,58,0.02)", border: "1px solid rgba(58,28,58,0.05)" }}>
       <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold mb-2">Grade Distribution</p>
       <div className="flex gap-0.5 h-3 rounded-full overflow-hidden mb-2">
         {["A", "B", "C", "D", "F"].map(g => {
@@ -1007,35 +1007,35 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
           label="Win Rate"
           value={`${s.winRate}%`}
           sub={`${s.wins}W / ${s.losses}L / ${s.breakeven}BE`}
-          color={s.winRate >= 50 ? "#C4A574" : "var(--bloom-alert)"}
+          color={s.winRate >= 50 ? "#6E3D6E" : "var(--bloom-alert)"}
           icon={Target}
         />
         <StatTile
           label="Total P&L"
           value={`${s.totalPnl >= 0 ? "+" : "-"}$${Math.abs(s.totalPnl).toFixed(2)}`}
           sub={`${s.totalTrades} trades`}
-          color={s.totalPnl >= 0 ? "#C4A574" : "var(--bloom-alert)"}
+          color={s.totalPnl >= 0 ? "#6E3D6E" : "var(--bloom-alert)"}
           icon={TrendingUp}
         />
         <StatTile
           label="Profit Factor"
           value={s.profitFactor === Infinity ? "∞" : s.profitFactor.toFixed(2)}
           sub={s.profitFactor >= 1.5 ? "Strong edge" : s.profitFactor >= 1 ? "Slight edge" : "Negative edge"}
-          color={s.profitFactor >= 1.5 ? "#C4A574" : s.profitFactor >= 1 ? "#FACC15" : "var(--bloom-alert)"}
+          color={s.profitFactor >= 1.5 ? "#6E3D6E" : s.profitFactor >= 1 ? "#FACC15" : "var(--bloom-alert)"}
           icon={Zap}
         />
         <StatTile
           label="Expectancy"
           value={`${expectancy >= 0 ? "+" : ""}$${Math.abs(expectancy).toFixed(2)}`}
           sub="Avg $/trade"
-          color={expectancy >= 0 ? "#C4A574" : "var(--bloom-alert)"}
+          color={expectancy >= 0 ? "#6E3D6E" : "var(--bloom-alert)"}
           icon={ArrowUpRight}
         />
       </div>
 
       {/* Avg win vs avg loss */}
       <div className="grid grid-cols-2 gap-2">
-        <StatTile label="Avg Win" value={`+$${Math.abs(s.avgWin).toFixed(2)}`} color="#C4A574" />
+        <StatTile label="Avg Win" value={`+$${Math.abs(s.avgWin).toFixed(2)}`} color="#6E3D6E" />
         <StatTile label="Avg Loss" value={`-$${Math.abs(s.avgLoss).toFixed(2)}`} color="var(--bloom-alert)" />
       </div>
 
@@ -1055,7 +1055,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
             });
           }}
           className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition-all active:scale-95"
-          style={{ background: "rgba(196,165,116,0.1)", color: "var(--bloom-sage-text)", border: "1px solid rgba(196,165,116,0.2)" }}
+          style={{ background: "rgba(110,61,110,0.1)", color: "var(--bloom-sage-text)", border: "1px solid rgba(110,61,110,0.2)" }}
         >
           <Share2 className="w-3.5 h-3.5" />
           Share Performance Card
@@ -1065,14 +1065,14 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
       {/* Duration & Discipline */}
       <div className="grid grid-cols-2 gap-2">
         {s.avgDuration != null && (
-          <StatTile label="Avg Duration" value={fmtDuration(s.avgDuration)} color="#C4A574" icon={Clock} />
+          <StatTile label="Avg Duration" value={fmtDuration(s.avgDuration)} color="#6E3D6E" icon={Clock} />
         )}
         {s.avgDiscipline != null && (
           <StatTile
             label="Discipline"
             value={`${s.avgDiscipline}/100`}
             sub={s.avgDiscipline >= 70 ? "Consistent" : "Needs work"}
-            color={s.avgDiscipline >= 70 ? "#C4A574" : "#F59E0B"}
+            color={s.avgDiscipline >= 70 ? "#6E3D6E" : "#F59E0B"}
             icon={ShieldCheck}
           />
         )}
@@ -1083,14 +1083,14 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
 
       {/* Streaks */}
       <div className="grid grid-cols-3 gap-2">
-        <div className="rounded-xl p-2.5 text-center" style={{ background: "rgba(196,165,116,0.06)", border: "1px solid rgba(196,165,116,0.12)" }}>
+        <div className="rounded-xl p-2.5 text-center" style={{ background: "rgba(110,61,110,0.06)", border: "1px solid rgba(110,61,110,0.12)" }}>
           <p className="text-[8px] uppercase tracking-wider text-primary font-bold mb-0.5">Current</p>
           {s.currentStreak > 0 ? (
             <>
-              <p className="text-lg font-bold" style={{ color: s.currentStreakType === "win" ? "#C4A574" : "var(--bloom-alert)" }}>
+              <p className="text-lg font-bold" style={{ color: s.currentStreakType === "win" ? "#6E3D6E" : "var(--bloom-alert)" }}>
                 {s.currentStreak}
               </p>
-              <p className="text-[9px]" style={{ color: s.currentStreakType === "win" ? "#C4A57480" : "#EF444480" }}>
+              <p className="text-[9px]" style={{ color: s.currentStreakType === "win" ? "#6E3D6E80" : "#EF444480" }}>
                 {s.currentStreakType === "win" ? "wins" : "losses"}
               </p>
             </>
@@ -1112,7 +1112,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
 
       {/* Direction breakdown */}
       {(s.direction.longs > 0 || s.direction.shorts > 0) && (
-        <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
+        <div className="rounded-xl p-3" style={{ background: "rgba(58,28,58,0.02)", border: "1px solid rgba(58,28,58,0.05)" }}>
           <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold mb-2">Long vs Short</p>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -1190,7 +1190,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
 
       {/* Top tickers */}
       {s.topTickers.length > 0 && (
-        <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
+        <div className="rounded-xl p-3" style={{ background: "rgba(58,28,58,0.02)", border: "1px solid rgba(58,28,58,0.05)" }}>
           <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold mb-2">Most Traded</p>
           <div className="space-y-1.5">
             {s.topTickers.map(t => (
@@ -1202,7 +1202,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
                     className="h-full rounded-full"
                     style={{
                       width: `${(t.trades / s.topTickers[0].trades) * 100}%`,
-                      background: t.pnl >= 0 ? "#C4A574" : "var(--bloom-alert)",
+                      background: t.pnl >= 0 ? "#6E3D6E" : "var(--bloom-alert)",
                     }}
                   />
                 </div>
@@ -1218,7 +1218,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
 
       {/* Emotion insights */}
       {s.emotionStats.length > 0 && (
-        <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.04)", border: "1px solid rgba(244,247,250,0.10)" }}>
+        <div className="rounded-xl p-3" style={{ background: "rgba(58,28,58,0.04)", border: "1px solid rgba(58,28,58,0.10)" }}>
           <div className="flex items-center gap-1.5 mb-2">
             <Heart className="w-3.5 h-3.5 text-purple-400" />
             <p className="text-[10px] text-purple-400/80 uppercase tracking-wider font-bold">Emotion Patterns</p>
@@ -1318,12 +1318,12 @@ export default function JournalPage(_props: PageProps) {
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">Track, reflect, improve</p>
             </div>
-            <Link href="/practice" className="text-xs text-primary px-3 py-1.5 rounded-lg" style={{ background: "rgba(196,165,116,0.1)", border: "1px solid rgba(196,165,116,0.2)" }}>
+            <Link href="/practice" className="text-xs text-primary px-3 py-1.5 rounded-lg" style={{ background: "rgba(110,61,110,0.1)", border: "1px solid rgba(110,61,110,0.2)" }}>
               Back to Practice
             </Link>
           </div>
 
-          <div className="rounded-lg px-3 py-2 mb-4 flex items-start gap-2" style={{ background: "rgba(196,165,116,0.06)", border: "1px solid rgba(196,165,116,0.12)" }}>
+          <div className="rounded-lg px-3 py-2 mb-4 flex items-start gap-2" style={{ background: "rgba(110,61,110,0.06)", border: "1px solid rgba(110,61,110,0.12)" }}>
             <AlertTriangle className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />
             <p className="text-[10px] text-primary leading-relaxed">
               <strong>Educational simulator.</strong> All trades are virtual. Not financial advice.
@@ -1332,7 +1332,7 @@ export default function JournalPage(_props: PageProps) {
 
           {/* Tab bar */}
           {!authLoading && isPaid && (
-            <div className="flex gap-1 mb-4 p-1 rounded-xl" style={{ background: "rgba(244,247,250,0.03)", border: "1px solid rgba(244,247,250,0.05)" }}>
+            <div className="flex gap-1 mb-4 p-1 rounded-xl" style={{ background: "rgba(58,28,58,0.03)", border: "1px solid rgba(58,28,58,0.05)" }}>
               {([
                 { key: "journal" as const, label: "Journal", icon: NotebookPen },
                 { key: "stats" as const, label: "Stats", icon: BarChart3 },
@@ -1342,9 +1342,9 @@ export default function JournalPage(_props: PageProps) {
                   onClick={() => { haptic(); setTab(key); }}
                   className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all"
                   style={{
-                    background: tab === key ? "rgba(196,165,116,0.12)" : "transparent",
+                    background: tab === key ? "rgba(110,61,110,0.12)" : "transparent",
                     color: tab === key ? "var(--bloom-sage-text)" : "var(--bloom-muted)",
-                    border: tab === key ? "1px solid rgba(196,165,116,0.25)" : "1px solid transparent",
+                    border: tab === key ? "1px solid rgba(110,61,110,0.25)" : "1px solid transparent",
                   }}
                 >
                   <TabIcon className="w-3.5 h-3.5" />
@@ -1397,7 +1397,7 @@ export default function JournalPage(_props: PageProps) {
               {totalTrades >= 3 && <WeeklyReview />}
 
               {/* Filters */}
-              <div className="rounded-xl p-3 mb-4 space-y-2" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
+              <div className="rounded-xl p-3 mb-4 space-y-2" style={{ background: "rgba(58,28,58,0.02)", border: "1px solid rgba(58,28,58,0.05)" }}>
                 <div className="flex items-center gap-2">
                   <Filter className="w-3 h-3 text-muted-foreground" />
                   <span className="text-[9px] text-muted-foreground uppercase tracking-wide">Filter</span>

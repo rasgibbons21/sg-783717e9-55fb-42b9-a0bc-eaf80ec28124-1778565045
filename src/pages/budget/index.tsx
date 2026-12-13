@@ -91,6 +91,13 @@ function BudgetHome() {
     return () => clearInterval(timer);
   }, []);
 
+  // A Home block can link straight to a section, such as /budget#challenges, once the plan has loaded.
+  useEffect(() => {
+    if (!plan || typeof window === "undefined" || !window.location.hash) return;
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [plan]);
+
   useEffect(() => {
     if (!budget.loading && !budget.error && !plan) router.replace(`/budget/setup${preview}`);
   }, [budget.loading, budget.error, plan, router, preview]);
@@ -210,6 +217,7 @@ function BudgetHome() {
         />
       )}
 
+      <div id="challenges" className="scroll-mt-20">
       <SavingsPlanSheet
         sheets={budget.challenges}
         currency={plan.currency}
@@ -219,6 +227,7 @@ function BudgetHome() {
         onSweep={budget.sweep}
         onArchive={budget.archiveSheet}
       />
+      </div>
 
       <PeriodCard
         split={view.split}
