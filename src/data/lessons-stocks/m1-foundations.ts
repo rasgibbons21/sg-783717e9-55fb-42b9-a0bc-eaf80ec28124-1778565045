@@ -19,7 +19,7 @@ export const M1_FOUNDATIONS: RawLesson[] = [
     blocks: [
       pansy("Welcome. I'm Pansy, and I'll be with you through every lesson. We'll go slowly and precisely, and there are no silly questions."),
       text(
-        "A stock chart shows how a share price has moved over time. Most traders read it as candles. Each candle covers one stretch of time, such as five minutes, an hour or a day.\n\nA candle has a body and two thin wicks. The body runs from where price opened to where it closed. The wicks show the highest and lowest prices reached in that time. On Bloom, a sage candle closed higher than it opened, and a blush candle closed lower.",
+        "A stock chart shows how a share price has moved over time. Most traders read it as candles. Each candle covers one stretch of time, such as five minutes, an hour or a day.\n\nA candle has a body and two thin wicks. The body runs from where price opened to where it closed. The wicks show the highest and lowest prices reached in that time. On She Blooms Wealth, a sage candle closed higher than it opened, and a blush candle closed lower.",
       ),
       find(firstChart, "Tap the candle that closed at the highest price.", [highestClose], "That's the one. Look for the top of the body, not the top of the wick, because the close is where the candle finished."),
       {

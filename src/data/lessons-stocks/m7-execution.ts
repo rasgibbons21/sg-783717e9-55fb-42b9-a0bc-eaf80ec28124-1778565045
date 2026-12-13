@@ -92,7 +92,7 @@ export const M7_EXECUTION: RawLesson[] = [
         type: "order",
         prompt: "Put these journal entries in a useful order.",
         steps: ["The setup and timeframe you used", "Why you took it", "Your entry, stop and target", "What happened", "What you'd do differently"],
-        explanation: "That's a complete journal entry. Bloom's Practice area records your setup and timeframe for you, and you can add the rest as a note.",
+        explanation: "That's a complete journal entry. She Blooms Wealth's Practice area records your setup and timeframe for you, and you can add the rest as a note.",
       },
       {
         type: "quiz",

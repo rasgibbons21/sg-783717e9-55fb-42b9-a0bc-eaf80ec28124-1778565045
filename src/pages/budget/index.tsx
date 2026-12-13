@@ -290,7 +290,7 @@ export default function BudgetPage() {
   const { isLoggedIn, isLoading } = useSubscription();
   return (
     <>
-      <SEO title="Budget & savings - Bloom" description="Pay yourself first with Pansy: a calm savings plan, daily spending and the maths shown." />
+      <SEO title="Budget & savings - She Blooms Wealth" description="Pay yourself first with Pansy: a calm savings plan, daily spending and the maths shown." />
       <Layout>
         {isLoading ? (
           <div className="flex min-h-[50vh] items-center justify-center">

@@ -5,6 +5,7 @@ import { Check, Clock } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { RiskNote } from "@/components/RiskNote";
+import { WorkFromHomeBlocks } from "@/components/home/WorkFromHomeBlocks";
 import { ALL_LESSONS, MODULES, firstIncomplete, lessonsInModule } from "@/data/lessons-stocks";
 import { useLearningProgress } from "@/hooks/useLearningProgress";
 import { cn } from "@/lib/utils";
@@ -17,11 +18,11 @@ export default function LessonsPage() {
 
   return (
     <>
-      <SEO title="Lessons - Bloom" description="Learn stock analysis with free, interactive chart lessons, from candles to fair value gaps." />
+      <SEO title="Academy - She Blooms Wealth" description="Learn stock analysis with free, interactive chart lessons, from candles to fair value gaps." />
       <Layout>
         <div className="mx-auto max-w-2xl px-4 py-6">
           <div className="relative overflow-hidden rounded-3xl bg-secondary p-6">
-            <p className="text-sm font-semibold text-muted-foreground">Your learning path</p>
+            <p className="text-sm font-semibold text-muted-foreground">Academy · Trading lessons</p>
             <h1 className="mt-1 max-w-[80%] text-3xl font-semibold leading-tight text-foreground">From reading a chart to planning a trade</h1>
             <p className="mt-2 text-base text-muted-foreground">
               {finishedCount} of {ALL_LESSONS.length} lessons finished. Go at your own pace.
@@ -29,6 +30,10 @@ export default function LessonsPage() {
             <div className="mt-4">
               <ProgressLine done={finishedCount} total={ALL_LESSONS.length} label="Lessons finished" />
             </div>
+          </div>
+
+          <div className="mt-8">
+            <WorkFromHomeBlocks limit={4} />
           </div>
 
           <div className="mt-8 space-y-8">

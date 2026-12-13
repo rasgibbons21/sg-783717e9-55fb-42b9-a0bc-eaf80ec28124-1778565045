@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { PANSY_GENERAL_PERSONA } from "./pansyPersona";
 
 const RULE =
-  "Never tell a member what to do with her own savings, never name a stock or fund to buy, and never suggest an amount to invest. If asked, explain kindly that Bloom is education only and point her to the lessons and Ideas to study.";
+  "Never tell a member what to do with her own savings, never name a stock or fund to buy, and never suggest an amount to invest. If asked, explain kindly that She Blooms Wealth is education only and point her to the lessons and Ideas to study.";
 
 describe("Pansy's budgeting knowledge", () => {
   it("knows pay yourself first and emergency funds", () => {

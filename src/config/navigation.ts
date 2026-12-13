@@ -1,26 +1,28 @@
-import { BookOpen, Home, MessageCircleHeart, Sprout, Wallet, type LucideIcon } from "lucide-react";
+import { GraduationCap, Home, NotebookPen, UserRound, Wrench, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   href: string;
   label: string;
   icon?: LucideIcon;
+  /** Other paths that light up this tab. */
+  also?: string[];
 }
 
+// Markets and Scanner join these tabs once they have live data behind them.
 export const TAB_ITEMS: NavItem[] = [
   { href: "/home", label: "Home", icon: Home },
-  { href: "/lessons", label: "Lessons", icon: BookOpen },
-  { href: "/practice", label: "Practice", icon: Sprout },
-  { href: "/budget", label: "Budget", icon: Wallet },
-  { href: "/ask-pansy", label: "Pansy", icon: MessageCircleHeart },
+  { href: "/lessons", label: "Academy", icon: GraduationCap, also: ["/work-from-home"] },
+  { href: "/tools", label: "Tools", icon: Wrench, also: ["/practice", "/budget", "/ask-pansy", "/leaderboard"] },
+  { href: "/journal", label: "Journal", icon: NotebookPen },
+  { href: "/profile", label: "Profile", icon: UserRound },
 ];
 
-export const HEADER_ITEMS: NavItem[] = [
-  { href: "/work-from-home", label: "Work from home" },
-  { href: "/leaderboard", label: "Leaderboard" },
-  { href: "/brokers", label: "Brokers" },
-  { href: "/profile", label: "Profile" },
-];
+export const HEADER_ITEMS: NavItem[] = [{ href: "/brokers", label: "Brokers" }];
 
 export function isActivePath(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function isActiveTab(pathname: string, item: NavItem): boolean {
+  return [item.href, ...(item.also ?? [])].some((href) => isActivePath(pathname, href));
 }

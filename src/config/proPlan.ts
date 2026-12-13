@@ -12,7 +12,7 @@ export interface Entitlements {
   weeklyRecap: boolean;
 }
 
-// Bloom is completely free, so every member has everything.
+// She Blooms Wealth is completely free, so every member has everything.
 const FULL_ACCESS: Entitlements = {
   tier: "free",
   maxAlerts: Infinity,

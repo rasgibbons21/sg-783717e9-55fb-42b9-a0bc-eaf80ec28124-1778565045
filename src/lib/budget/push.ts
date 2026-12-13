@@ -45,6 +45,6 @@ export async function enableSavingsNotifications(): Promise<PushResult> {
 export const PUSH_MESSAGE: Record<Exclude<PushResult, "on">, string> = {
   unsupported: "This browser can't show notifications. Pansy will still remind you here in the app.",
   denied: "Notifications are blocked in your browser settings. Pansy will still remind you here in the app.",
-  "not-configured": "Phone and browser reminders aren't switched on for Bloom yet. Pansy will still remind you here in the app.",
+  "not-configured": "Phone and browser reminders aren't switched on for She Blooms Wealth yet. Pansy will still remind you here in the app.",
   failed: "We couldn't turn on notifications just now. Please try again.",
 };

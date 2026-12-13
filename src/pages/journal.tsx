@@ -99,7 +99,7 @@ const EMOTIONS = ["😤 Frustrated", "😰 Anxious", "😐 Neutral", "🧘 Calm"
 
 function ScoreRing({ label, score, icon: Icon }: { label: string; score: number | null; icon: typeof Target }) {
   if (score == null) return null;
-  const color = score >= 80 ? "#C4A574" : score >= 55 ? "#FACC15" : "#EF4444";
+  const color = score >= 80 ? "#C4A574" : score >= 55 ? "#FACC15" : "var(--bloom-alert)";
   const pct = Math.min(100, score);
   const dash = 2 * Math.PI * 18;
   const offset = dash - (pct / 100) * dash;
@@ -108,7 +108,7 @@ function ScoreRing({ label, score, icon: Icon }: { label: string; score: number 
     <div className="flex flex-col items-center gap-1">
       <div className="relative w-12 h-12">
         <svg className="w-12 h-12 -rotate-90" viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(26,24,20,0.05)" strokeWidth="3" />
+          <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(244,247,250,0.05)" strokeWidth="3" />
           <circle cx="20" cy="20" r="18" fill="none" stroke={color} strokeWidth="3" strokeDasharray={dash} strokeDashoffset={offset} strokeLinecap="round" />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
@@ -192,7 +192,7 @@ function EmotionField({ label, value, onSave }: { label: string; value: string |
       <button
         onClick={() => { haptic(); setOpen(o => !o); }}
         className="w-full text-left text-xs rounded-lg px-2.5 py-2 transition-colors"
-        style={{ background: value ? "rgba(196,165,116,0.06)" : "rgba(26,24,20,0.02)", border: "1px solid rgba(26,24,20,0.06)" }}
+        style={{ background: value ? "rgba(196,165,116,0.06)" : "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.06)" }}
       >
         {value || "Tap to pick…"}
       </button>
@@ -211,9 +211,9 @@ function EmotionField({ label, value, onSave }: { label: string; value: string |
                   onClick={async () => { haptic(); await onSave(em); setOpen(false); }}
                   className="text-[10px] px-2 py-1 rounded-full transition-all"
                   style={{
-                    background: value === em ? "rgba(196,165,116,0.2)" : "rgba(26,24,20,0.04)",
-                    color: value === em ? "#56684F" : "#6F6860",
-                    border: value === em ? "1px solid rgba(196,165,116,0.4)" : "1px solid rgba(26,24,20,0.06)",
+                    background: value === em ? "rgba(196,165,116,0.2)" : "rgba(244,247,250,0.04)",
+                    color: value === em ? "var(--bloom-sage-text)" : "var(--bloom-muted)",
+                    border: value === em ? "1px solid rgba(196,165,116,0.4)" : "1px solid rgba(244,247,250,0.06)",
                   }}
                 >
                   {em}
@@ -249,9 +249,9 @@ function EntryCard({ entry, onUpdate, onShare }: { entry: JournalEntry; onUpdate
 
   const followedRules = entry.followed_plan;
   const rulesBadge = followedRules === "Yes" || followedRules?.toLowerCase().includes("yes")
-    ? { label: "Followed rules", color: "#56684F", icon: "✓" }
+    ? { label: "Followed rules", color: "var(--bloom-sage-text)", icon: "✓" }
     : followedRules === "No" || followedRules?.toLowerCase().includes("no")
-    ? { label: "Broke rules", color: "#EF4444", icon: "✗" }
+    ? { label: "Broke rules", color: "var(--bloom-alert)", icon: "✗" }
     : null;
 
   return (
@@ -321,11 +321,11 @@ function EntryCard({ entry, onUpdate, onShare }: { entry: JournalEntry; onUpdate
             <div className="border-t border-border px-4 pb-4 pt-3 space-y-4">
 
               {/* ── Trade Numbers ── */}
-              <div className="grid grid-cols-4 gap-px rounded-xl overflow-hidden" style={{ background: "rgba(26,24,20,0.04)" }}>
+              <div className="grid grid-cols-4 gap-px rounded-xl overflow-hidden" style={{ background: "rgba(244,247,250,0.04)" }}>
                 {[
-                  { label: "Entry", value: fmt(entry.entry_price), color: "#56684F" },
-                  { label: "Exit", value: fmt(entry.exit_price), color: "#56684F" },
-                  { label: "Stop", value: fmt(entry.stop_price), color: "#EF4444" },
+                  { label: "Entry", value: fmt(entry.entry_price), color: "var(--bloom-sage-text)" },
+                  { label: "Exit", value: fmt(entry.exit_price), color: "var(--bloom-sage-text)" },
+                  { label: "Stop", value: fmt(entry.stop_price), color: "var(--bloom-alert)" },
                   { label: "Target", value: fmt(entry.target_price), color: "#F59E0B" },
                 ].map(({ label, value, color }) => (
                   <div key={label} className="bg-card p-2.5 text-center">
@@ -353,9 +353,9 @@ function EntryCard({ entry, onUpdate, onShare }: { entry: JournalEntry; onUpdate
                     <span>🌺</span> Pansy&apos;s assessment
                   </p>
                   {[
-                    { label: "What went well", text: entry.what_went_well, color: "#56684F" },
-                    { label: "What to improve", text: entry.what_to_improve, color: "#EF4444" },
-                    { label: "Did you follow your plan?", text: entry.followed_plan, color: "#56684F" },
+                    { label: "What went well", text: entry.what_went_well, color: "var(--bloom-sage-text)" },
+                    { label: "What to improve", text: entry.what_to_improve, color: "var(--bloom-alert)" },
+                    { label: "Did you follow your plan?", text: entry.followed_plan, color: "var(--bloom-sage-text)" },
                     { label: "Remember next time", text: entry.remember_next, color: "#F59E0B" },
                   ].map(({ label, text, color }) => text && (
                     <div key={label} className="rounded-xl px-3 py-2.5" style={{ background: `${color}08`, border: `1px solid ${color}15` }}>
@@ -434,7 +434,7 @@ function EntryCard({ entry, onUpdate, onShare }: { entry: JournalEntry; onUpdate
               <button
                 onClick={() => { haptic(); onShare(entry); }}
                 className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition-all active:scale-95"
-                style={{ background: "rgba(196,165,116,0.1)", color: "#56684F", border: "1px solid rgba(196,165,116,0.2)" }}
+                style={{ background: "rgba(196,165,116,0.1)", color: "var(--bloom-sage-text)", border: "1px solid rgba(196,165,116,0.2)" }}
               >
                 <Share2 className="w-3.5 h-3.5" />
                 Share Trade Card
@@ -527,10 +527,10 @@ function JournalAnalytics({ entries }: { entries: JournalEntry[] }) {
     }).join(" ");
     const zeroY = pad + ((max - 0) / range) * (h - pad * 2);
     const lastVal = cumPnl[cumPnl.length - 1];
-    const color = lastVal >= 0 ? "#C4A574" : "#EF4444";
+    const color = lastVal >= 0 ? "#C4A574" : "var(--bloom-alert)";
     return (
       <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-[50px]">
-        <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgba(26,24,20,0.06)" strokeWidth="0.5" />
+        <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgba(244,247,250,0.06)" strokeWidth="0.5" />
         <polyline points={points} fill="none" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
         <circle cx={Number(points.split(" ").pop()?.split(",")[0])} cy={Number(points.split(" ").pop()?.split(",")[1])} r="2.5" fill={color} />
       </svg>
@@ -538,7 +538,7 @@ function JournalAnalytics({ entries }: { entries: JournalEntry[] }) {
   })();
 
   return (
-    <div className="rounded-xl mb-4 overflow-hidden" style={{ background: "rgba(26,24,20,0.02)", border: "1px solid rgba(26,24,20,0.05)" }}>
+    <div className="rounded-xl mb-4 overflow-hidden" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
       <button
         onClick={() => { haptic(); setOpen(!open); }}
         className="w-full flex items-center justify-between px-3 py-2.5"
@@ -572,12 +572,12 @@ function JournalAnalytics({ entries }: { entries: JournalEntry[] }) {
               {/* Detailed metrics */}
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { label: "Avg Win", value: `+${fmt(avgWin)}`, color: "#56684F" },
-                  { label: "Avg Loss", value: `-${fmt(avgLoss)}`, color: "#EF4444" },
-                  { label: "Profit Factor", value: profitFactor === Infinity ? "∞" : profitFactor.toFixed(2), color: profitFactor >= 1.5 ? "#56684F" : profitFactor >= 1 ? "#FACC15" : "#EF4444" },
-                  { label: "Largest Win", value: `+${fmt(largestWin)}`, color: "#56684F" },
-                  { label: "Largest Loss", value: fmt(largestLoss), color: "#EF4444" },
-                  { label: "R:R Score", value: avgRR != null ? `${avgRR}/100` : "—", color: avgRR && avgRR >= 60 ? "#56684F" : "#FACC15" },
+                  { label: "Avg Win", value: `+${fmt(avgWin)}`, color: "var(--bloom-sage-text)" },
+                  { label: "Avg Loss", value: `-${fmt(avgLoss)}`, color: "var(--bloom-alert)" },
+                  { label: "Profit Factor", value: profitFactor === Infinity ? "∞" : profitFactor.toFixed(2), color: profitFactor >= 1.5 ? "var(--bloom-sage-text)" : profitFactor >= 1 ? "#FACC15" : "var(--bloom-alert)" },
+                  { label: "Largest Win", value: `+${fmt(largestWin)}`, color: "var(--bloom-sage-text)" },
+                  { label: "Largest Loss", value: fmt(largestLoss), color: "var(--bloom-alert)" },
+                  { label: "R:R Score", value: avgRR != null ? `${avgRR}/100` : "—", color: avgRR && avgRR >= 60 ? "var(--bloom-sage-text)" : "#FACC15" },
                 ].map(({ label, value, color }) => (
                   <div key={label} className="rounded-lg px-2 py-1.5 text-center" style={{ background: `${color}06`, border: `1px solid ${color}10` }}>
                     <p className="text-[8px] text-muted-foreground uppercase tracking-wider">{label}</p>
@@ -628,8 +628,8 @@ function JournalAnalytics({ entries }: { entries: JournalEntry[] }) {
                       <div key={s.name} className="flex items-center gap-2 text-[11px]">
                         <span className="text-muted-foreground flex-1 truncate">{s.name}</span>
                         <span className="text-muted-foreground">{s.total}t</span>
-                        <span style={{ color: s.wr >= 50 ? "#56684F" : "#EF4444" }}>{s.wr}%</span>
-                        <span className="w-16 text-right font-semibold" style={{ color: s.pnl >= 0 ? "#56684F" : "#EF4444" }}>
+                        <span style={{ color: s.wr >= 50 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" }}>{s.wr}%</span>
+                        <span className="w-16 text-right font-semibold" style={{ color: s.pnl >= 0 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" }}>
                           {s.pnl >= 0 ? "+" : ""}{fmt(s.pnl)}
                         </span>
                       </div>
@@ -693,7 +693,7 @@ function WeeklyReview() {
   };
 
   return (
-    <div className="rounded-xl mb-4 overflow-hidden" style={{ background: "rgba(26,24,20,0.04)", border: "1px solid rgba(26,24,20,0.12)" }}>
+    <div className="rounded-xl mb-4 overflow-hidden" style={{ background: "rgba(244,247,250,0.04)", border: "1px solid rgba(244,247,250,0.12)" }}>
       <button
         onClick={() => { haptic(); if (review) setOpen(!open); else fetchReview(); }}
         className="w-full flex items-center justify-between px-3 py-2.5"
@@ -731,15 +731,15 @@ function WeeklyReview() {
                     analyze your emotional tendencies, and give you a game plan for next week.
                   </p>
                   <div className="flex items-center gap-2">
-                    <div className="flex rounded-lg overflow-hidden" style={{ border: "1px solid rgba(26,24,20,0.08)" }}>
+                    <div className="flex rounded-lg overflow-hidden" style={{ border: "1px solid rgba(244,247,250,0.08)" }}>
                       {(["week", "month"] as const).map(r => (
                         <button
                           key={r}
                           onClick={(e) => { e.stopPropagation(); haptic(); setReviewRange(r); }}
                           className="px-3 py-1.5 text-[10px] font-medium transition-colors"
                           style={{
-                            background: reviewRange === r ? "rgba(26,24,20,0.15)" : "transparent",
-                            color: reviewRange === r ? "#1A1814" : "#6F6860",
+                            background: reviewRange === r ? "rgba(244,247,250,0.15)" : "transparent",
+                            color: reviewRange === r ? "var(--bloom-ink)" : "var(--bloom-muted)",
                           }}
                         >
                           {r === "week" ? "This Week" : "This Month"}
@@ -750,7 +750,7 @@ function WeeklyReview() {
                       whileTap={{ scale: 0.95 }}
                       onClick={(e) => { e.stopPropagation(); fetchReview(); }}
                       className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold"
-                      style={{ background: "rgba(26,24,20,0.15)", color: "#1A1814", border: "1px solid rgba(26,24,20,0.25)" }}
+                      style={{ background: "rgba(244,247,250,0.15)", color: "var(--bloom-ink)", border: "1px solid rgba(244,247,250,0.25)" }}
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       Get My Review
@@ -785,10 +785,10 @@ function WeeklyReview() {
                   {stats && (
                     <div className="grid grid-cols-4 gap-1.5 mb-3">
                       {[
-                        { label: "Trades", value: stats.totalTrades, color: "#1A1814" },
-                        { label: "Win Rate", value: `${stats.winRate}%`, color: stats.winRate >= 50 ? "#56684F" : "#EF4444" },
-                        { label: "P/L", value: `${stats.totalPnl >= 0 ? "+" : ""}$${Math.abs(stats.totalPnl).toFixed(0)}`, color: stats.totalPnl >= 0 ? "#56684F" : "#EF4444" },
-                        { label: "Discipline", value: `${stats.followedPlan}/${stats.totalTrades}`, color: stats.followedPlan >= stats.totalTrades * 0.7 ? "#56684F" : "#F59E0B" },
+                        { label: "Trades", value: stats.totalTrades, color: "var(--bloom-ink)" },
+                        { label: "Win Rate", value: `${stats.winRate}%`, color: stats.winRate >= 50 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" },
+                        { label: "P/L", value: `${stats.totalPnl >= 0 ? "+" : ""}$${Math.abs(stats.totalPnl).toFixed(0)}`, color: stats.totalPnl >= 0 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" },
+                        { label: "Discipline", value: `${stats.followedPlan}/${stats.totalTrades}`, color: stats.followedPlan >= stats.totalTrades * 0.7 ? "var(--bloom-sage-text)" : "#F59E0B" },
                       ].map(({ label, value, color }) => (
                         <div key={label} className="rounded-lg px-1.5 py-1 text-center" style={{ background: `${color}08`, border: `1px solid ${color}12` }}>
                           <p className="text-[7px] uppercase tracking-wider" style={{ color: `${color}99` }}>{label}</p>
@@ -883,7 +883,7 @@ function PnlChart({ data }: { data: { date: string; cumPnl: number }[] }) {
   const polyline = points.map(p => `${p.x},${p.y}`).join(" ");
   const zeroY = pad + ((max - 0) / range) * (h - pad * 2);
   const last = vals[vals.length - 1];
-  const lineColor = last >= 0 ? "#C4A574" : "#EF4444";
+  const lineColor = last >= 0 ? "#C4A574" : "var(--bloom-alert)";
   const gradientId = "pnlGrad";
 
   const areaPath = `M${points[0].x},${zeroY} ` +
@@ -891,7 +891,7 @@ function PnlChart({ data }: { data: { date: string; cumPnl: number }[] }) {
     ` L${points[points.length - 1].x},${zeroY} Z`;
 
   return (
-    <div className="rounded-xl p-3" style={{ background: "rgba(26,24,20,0.02)", border: "1px solid rgba(26,24,20,0.05)" }}>
+    <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
       <div className="flex items-center justify-between mb-2">
         <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold">Equity Curve</p>
         <p className="text-xs font-mono font-bold" style={{ color: lineColor }}>
@@ -905,7 +905,7 @@ function PnlChart({ data }: { data: { date: string; cumPnl: number }[] }) {
             <stop offset="100%" stopColor={lineColor} stopOpacity="0" />
           </linearGradient>
         </defs>
-        <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgba(26,24,20,0.06)" strokeWidth="0.5" strokeDasharray="4,4" />
+        <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgba(244,247,250,0.06)" strokeWidth="0.5" strokeDasharray="4,4" />
         <path d={areaPath} fill={`url(#${gradientId})`} />
         <polyline points={polyline} fill="none" stroke={lineColor} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         <circle cx={points[points.length - 1].x} cy={points[points.length - 1].y} r="3" fill={lineColor} />
@@ -921,10 +921,10 @@ function GradeBar({ grades }: { grades: Record<string, number> }) {
   const total = Object.values(grades).reduce((a, b) => a + b, 0);
   if (total === 0) return null;
 
-  const colors: Record<string, string> = { A: "#C4A574", B: "#C4A574", C: "#FACC15", D: "#F97316", F: "#EF4444" };
+  const colors: Record<string, string> = { A: "#C4A574", B: "#C4A574", C: "#FACC15", D: "#F97316", F: "var(--bloom-alert)" };
 
   return (
-    <div className="rounded-xl p-3" style={{ background: "rgba(26,24,20,0.02)", border: "1px solid rgba(26,24,20,0.05)" }}>
+    <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
       <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold mb-2">Grade Distribution</p>
       <div className="flex gap-0.5 h-3 rounded-full overflow-hidden mb-2">
         {["A", "B", "C", "D", "F"].map(g => {
@@ -1007,28 +1007,28 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
           label="Win Rate"
           value={`${s.winRate}%`}
           sub={`${s.wins}W / ${s.losses}L / ${s.breakeven}BE`}
-          color={s.winRate >= 50 ? "#C4A574" : "#EF4444"}
+          color={s.winRate >= 50 ? "#C4A574" : "var(--bloom-alert)"}
           icon={Target}
         />
         <StatTile
           label="Total P&L"
           value={`${s.totalPnl >= 0 ? "+" : "-"}$${Math.abs(s.totalPnl).toFixed(2)}`}
           sub={`${s.totalTrades} trades`}
-          color={s.totalPnl >= 0 ? "#C4A574" : "#EF4444"}
+          color={s.totalPnl >= 0 ? "#C4A574" : "var(--bloom-alert)"}
           icon={TrendingUp}
         />
         <StatTile
           label="Profit Factor"
           value={s.profitFactor === Infinity ? "∞" : s.profitFactor.toFixed(2)}
           sub={s.profitFactor >= 1.5 ? "Strong edge" : s.profitFactor >= 1 ? "Slight edge" : "Negative edge"}
-          color={s.profitFactor >= 1.5 ? "#C4A574" : s.profitFactor >= 1 ? "#FACC15" : "#EF4444"}
+          color={s.profitFactor >= 1.5 ? "#C4A574" : s.profitFactor >= 1 ? "#FACC15" : "var(--bloom-alert)"}
           icon={Zap}
         />
         <StatTile
           label="Expectancy"
           value={`${expectancy >= 0 ? "+" : ""}$${Math.abs(expectancy).toFixed(2)}`}
           sub="Avg $/trade"
-          color={expectancy >= 0 ? "#C4A574" : "#EF4444"}
+          color={expectancy >= 0 ? "#C4A574" : "var(--bloom-alert)"}
           icon={ArrowUpRight}
         />
       </div>
@@ -1036,7 +1036,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
       {/* Avg win vs avg loss */}
       <div className="grid grid-cols-2 gap-2">
         <StatTile label="Avg Win" value={`+$${Math.abs(s.avgWin).toFixed(2)}`} color="#C4A574" />
-        <StatTile label="Avg Loss" value={`-$${Math.abs(s.avgLoss).toFixed(2)}`} color="#EF4444" />
+        <StatTile label="Avg Loss" value={`-$${Math.abs(s.avgLoss).toFixed(2)}`} color="var(--bloom-alert)" />
       </div>
 
       {/* Share stats */}
@@ -1055,7 +1055,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
             });
           }}
           className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition-all active:scale-95"
-          style={{ background: "rgba(196,165,116,0.1)", color: "#56684F", border: "1px solid rgba(196,165,116,0.2)" }}
+          style={{ background: "rgba(196,165,116,0.1)", color: "var(--bloom-sage-text)", border: "1px solid rgba(196,165,116,0.2)" }}
         >
           <Share2 className="w-3.5 h-3.5" />
           Share Performance Card
@@ -1087,7 +1087,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
           <p className="text-[8px] uppercase tracking-wider text-primary font-bold mb-0.5">Current</p>
           {s.currentStreak > 0 ? (
             <>
-              <p className="text-lg font-bold" style={{ color: s.currentStreakType === "win" ? "#C4A574" : "#EF4444" }}>
+              <p className="text-lg font-bold" style={{ color: s.currentStreakType === "win" ? "#C4A574" : "var(--bloom-alert)" }}>
                 {s.currentStreak}
               </p>
               <p className="text-[9px]" style={{ color: s.currentStreakType === "win" ? "#C4A57480" : "#EF444480" }}>
@@ -1112,7 +1112,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
 
       {/* Direction breakdown */}
       {(s.direction.longs > 0 || s.direction.shorts > 0) && (
-        <div className="rounded-xl p-3" style={{ background: "rgba(26,24,20,0.02)", border: "1px solid rgba(26,24,20,0.05)" }}>
+        <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
           <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold mb-2">Long vs Short</p>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -1121,7 +1121,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
                 <span className="text-xs font-bold text-[var(--bloom-sage-text)]">Long</span>
               </div>
               <p className="text-[11px] text-muted-foreground">{s.direction.longs} trades · {s.direction.longWinRate}% WR</p>
-              <p className="text-xs font-bold mt-0.5" style={{ color: s.direction.longPnl >= 0 ? "#56684F" : "#EF4444" }}>
+              <p className="text-xs font-bold mt-0.5" style={{ color: s.direction.longPnl >= 0 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" }}>
                 {s.direction.longPnl >= 0 ? "+" : ""}${Math.abs(s.direction.longPnl).toFixed(2)}
               </p>
             </div>
@@ -1131,7 +1131,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
                 <span className="text-xs font-bold text-[var(--bloom-blush-text)]">Short</span>
               </div>
               <p className="text-[11px] text-muted-foreground">{s.direction.shorts} trades · {s.direction.shortWinRate}% WR</p>
-              <p className="text-xs font-bold mt-0.5" style={{ color: s.direction.shortPnl >= 0 ? "#56684F" : "#EF4444" }}>
+              <p className="text-xs font-bold mt-0.5" style={{ color: s.direction.shortPnl >= 0 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" }}>
                 {s.direction.shortPnl >= 0 ? "+" : ""}${Math.abs(s.direction.shortPnl).toFixed(2)}
               </p>
             </div>
@@ -1190,7 +1190,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
 
       {/* Top tickers */}
       {s.topTickers.length > 0 && (
-        <div className="rounded-xl p-3" style={{ background: "rgba(26,24,20,0.02)", border: "1px solid rgba(26,24,20,0.05)" }}>
+        <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
           <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold mb-2">Most Traded</p>
           <div className="space-y-1.5">
             {s.topTickers.map(t => (
@@ -1202,12 +1202,12 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
                     className="h-full rounded-full"
                     style={{
                       width: `${(t.trades / s.topTickers[0].trades) * 100}%`,
-                      background: t.pnl >= 0 ? "#C4A574" : "#EF4444",
+                      background: t.pnl >= 0 ? "#C4A574" : "var(--bloom-alert)",
                     }}
                   />
                 </div>
                 <span className="text-[10px] text-muted-foreground w-6 text-right">{t.trades}</span>
-                <span className="text-[10px] font-bold w-16 text-right" style={{ color: t.pnl >= 0 ? "#56684F" : "#EF4444" }}>
+                <span className="text-[10px] font-bold w-16 text-right" style={{ color: t.pnl >= 0 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" }}>
                   {t.pnl >= 0 ? "+" : ""}${Math.abs(t.pnl).toFixed(2)}
                 </span>
               </div>
@@ -1218,7 +1218,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
 
       {/* Emotion insights */}
       {s.emotionStats.length > 0 && (
-        <div className="rounded-xl p-3" style={{ background: "rgba(26,24,20,0.04)", border: "1px solid rgba(26,24,20,0.10)" }}>
+        <div className="rounded-xl p-3" style={{ background: "rgba(244,247,250,0.04)", border: "1px solid rgba(244,247,250,0.10)" }}>
           <div className="flex items-center gap-1.5 mb-2">
             <Heart className="w-3.5 h-3.5 text-purple-400" />
             <p className="text-[10px] text-purple-400/80 uppercase tracking-wider font-bold">Emotion Patterns</p>
@@ -1228,10 +1228,10 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
               <div key={e.emotion} className="flex items-center gap-2 text-[11px]">
                 <span className="text-muted-foreground flex-1 truncate">{e.emotion}</span>
                 <span className="text-muted-foreground">{e.trades}t</span>
-                <span className="w-10 text-right" style={{ color: e.winRate >= 50 ? "#56684F" : "#EF4444" }}>
+                <span className="w-10 text-right" style={{ color: e.winRate >= 50 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" }}>
                   {e.winRate}%
                 </span>
-                <span className="w-14 text-right font-bold" style={{ color: e.pnl >= 0 ? "#56684F" : "#EF4444" }}>
+                <span className="w-14 text-right font-bold" style={{ color: e.pnl >= 0 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" }}>
                   {e.pnl >= 0 ? "+" : ""}${Math.abs(e.pnl).toFixed(2)}
                 </span>
               </div>
@@ -1304,7 +1304,7 @@ export default function JournalPage(_props: PageProps) {
   return (
     <>
       <Head>
-        <title>My journal - Bloom</title>
+        <title>My journal - She Blooms Wealth</title>
       </Head>
       <Layout>
         <div className="min-h-screen bg-background px-4 py-4 max-w-lg mx-auto pb-32">
@@ -1332,7 +1332,7 @@ export default function JournalPage(_props: PageProps) {
 
           {/* Tab bar */}
           {!authLoading && isPaid && (
-            <div className="flex gap-1 mb-4 p-1 rounded-xl" style={{ background: "rgba(26,24,20,0.03)", border: "1px solid rgba(26,24,20,0.05)" }}>
+            <div className="flex gap-1 mb-4 p-1 rounded-xl" style={{ background: "rgba(244,247,250,0.03)", border: "1px solid rgba(244,247,250,0.05)" }}>
               {([
                 { key: "journal" as const, label: "Journal", icon: NotebookPen },
                 { key: "stats" as const, label: "Stats", icon: BarChart3 },
@@ -1343,7 +1343,7 @@ export default function JournalPage(_props: PageProps) {
                   className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all"
                   style={{
                     background: tab === key ? "rgba(196,165,116,0.12)" : "transparent",
-                    color: tab === key ? "#56684F" : "#6F6860",
+                    color: tab === key ? "var(--bloom-sage-text)" : "var(--bloom-muted)",
                     border: tab === key ? "1px solid rgba(196,165,116,0.25)" : "1px solid transparent",
                   }}
                 >
@@ -1377,10 +1377,10 @@ export default function JournalPage(_props: PageProps) {
               {totalTrades > 0 && (
                 <div className="grid grid-cols-4 gap-2 mb-4">
                   {[
-                    { label: "Trades", value: totalTrades, color: "#56684F" },
-                    { label: "Win rate", value: `${winRate}%`, color: winRate >= 50 ? "#56684F" : "#EF4444" },
-                    { label: "P/L", value: `${totalPnl >= 0 ? "+" : ""}${fmt(totalPnl)}`, color: totalPnl >= 0 ? "#56684F" : "#EF4444" },
-                    { label: "Followed", value: `${followedCount}/${totalTrades}`, color: followedCount >= totalTrades * 0.7 ? "#56684F" : "#F59E0B" },
+                    { label: "Trades", value: totalTrades, color: "var(--bloom-sage-text)" },
+                    { label: "Win rate", value: `${winRate}%`, color: winRate >= 50 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" },
+                    { label: "P/L", value: `${totalPnl >= 0 ? "+" : ""}${fmt(totalPnl)}`, color: totalPnl >= 0 ? "var(--bloom-sage-text)" : "var(--bloom-alert)" },
+                    { label: "Followed", value: `${followedCount}/${totalTrades}`, color: followedCount >= totalTrades * 0.7 ? "var(--bloom-sage-text)" : "#F59E0B" },
                   ].map(({ label, value, color }) => (
                     <div key={label} className="rounded-xl p-2.5 text-center" style={{ background: `${color}08`, border: `1px solid ${color}15` }}>
                       <p className="text-[9px] font-bold uppercase tracking-wider mb-0.5" style={{ color }}>{label}</p>
@@ -1397,7 +1397,7 @@ export default function JournalPage(_props: PageProps) {
               {totalTrades >= 3 && <WeeklyReview />}
 
               {/* Filters */}
-              <div className="rounded-xl p-3 mb-4 space-y-2" style={{ background: "rgba(26,24,20,0.02)", border: "1px solid rgba(26,24,20,0.05)" }}>
+              <div className="rounded-xl p-3 mb-4 space-y-2" style={{ background: "rgba(244,247,250,0.02)", border: "1px solid rgba(244,247,250,0.05)" }}>
                 <div className="flex items-center gap-2">
                   <Filter className="w-3 h-3 text-muted-foreground" />
                   <span className="text-[9px] text-muted-foreground uppercase tracking-wide">Filter</span>

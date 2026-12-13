@@ -99,13 +99,13 @@ export default function SignUpPage() {
 
   return (
     <>
-      <SEO title="Start free - Bloom" description="Join Bloom free and start your first interactive stock lesson. No card, nothing to pay." />
+      <SEO title="Start free - She Blooms Wealth" description="Join She Blooms Wealth free and start your first interactive stock lesson. No card, nothing to pay." />
       <div className="relative min-h-screen overflow-hidden bg-background px-4 py-8">
 
         <main className="relative mx-auto flex max-w-md flex-col">
           <Link href="/" className="mb-8 flex items-center gap-2 self-start">
             <BloomMark size={36} />
-            <span className="font-serif text-2xl font-semibold text-foreground">Bloom</span>
+            <span className="font-serif text-2xl font-semibold text-foreground">She Blooms Wealth</span>
           </Link>
 
           {checkEmail ? (

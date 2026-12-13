@@ -26,7 +26,7 @@ export interface PracticeTrade {
   risk_pct?: number | null;
 }
 
-/** Calls a signed-in Bloom API, returning the parsed body and whether it succeeded. */
+/** Calls a signed-in She Blooms Wealth API, returning the parsed body and whether it succeeded. */
 export async function practiceFetch<T = Record<string, unknown>>(
   path: string,
   options: RequestInit = {},
@@ -46,7 +46,7 @@ export async function practiceFetch<T = Record<string, unknown>>(
     const data = await res.json().catch(() => ({}));
     return { ok: res.ok, status: res.status, data };
   } catch {
-    return { ok: false, status: 0, data: { error: "We can't reach Bloom just now. Please check your connection and try again." } as T & { error?: string } };
+    return { ok: false, status: 0, data: { error: "We can't reach She Blooms Wealth just now. Please check your connection and try again." } as T & { error?: string } };
   }
 }
 

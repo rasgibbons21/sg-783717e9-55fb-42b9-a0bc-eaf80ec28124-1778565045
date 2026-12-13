@@ -14,20 +14,20 @@ const OFFERS = [
 ];
 
 const FAQS = [
-  { q: "What is Bloom?", a: "Bloom is a free education platform that helps women learn to analyse US stocks, starting with fair value gaps, structure and liquidity." },
-  { q: "Is it really free?", a: "Yes. There's no card, no paywall and nothing to pay. Bloom earns a commission if you open an account through some of our broker links, which never costs you extra." },
-  { q: "Who is Pansy?", a: "Pansy is Bloom's AI learning companion. Pansy explains concepts and suggests what to learn next, but never analyses live charts or gives trade calls." },
-  { q: "Does Bloom tell me what to trade?", a: "No. Bloom teaches you how to read a chart, plan a trade and manage risk. It doesn't give tips, alerts or recommendations." },
+  { q: "What is She Blooms Wealth?", a: "She Blooms Wealth is a free education platform that helps women learn to analyse US stocks, starting with fair value gaps, structure and liquidity." },
+  { q: "Is it really free?", a: "Yes. There's no card, no paywall and nothing to pay. She Blooms Wealth earns a commission if you open an account through some of our broker links, which never costs you extra." },
+  { q: "Who is Pansy?", a: "Pansy is She Blooms Wealth's AI learning companion. Pansy explains concepts and suggests what to learn next, but never analyses live charts or gives trade calls." },
+  { q: "Does She Blooms Wealth tell me what to trade?", a: "No. She Blooms Wealth teaches you how to read a chart, plan a trade and manage risk. It doesn't give tips, alerts or recommendations." },
   { q: "Is practice money real?", a: "No. Practice and its leaderboard use simulated money, and practice results don't predict real results." },
-  { q: "Can I use Bloom anywhere?", a: "Yes. Lessons, Practice and Pansy work everywhere. The brokers we list depend on where you live." },
+  { q: "Can I use She Blooms Wealth anywhere?", a: "Yes. Lessons, Practice and Pansy work everywhere. The brokers we list depend on where you live." },
 ];
 
 export default function AboutPage() {
   return (
     <>
       <SEO
-        title="About Bloom"
-        description="Bloom is a free, premium place for women to learn stock analysis: fair value gaps, structure and liquidity, through interactive lessons and safe practice."
+        title="About She Blooms Wealth"
+        description="She Blooms Wealth is a free, premium place for women to learn stock analysis: fair value gaps, structure and liquidity, through interactive lessons and safe practice."
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -42,11 +42,11 @@ export default function AboutPage() {
             </div>
             <h1 className="mt-5 text-5xl leading-tight text-foreground">Skill, not shortcuts</h1>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Bloom exists so women can learn to read a stock chart with real understanding: precise lessons, careful practice, and no pressure.
+              She Blooms Wealth exists so women can learn to read a stock chart with real understanding: precise lessons, careful practice, and no pressure.
             </p>
           </header>
 
-          <section className="grid gap-4 sm:grid-cols-2" aria-label="What Bloom offers">
+          <section className="grid gap-4 sm:grid-cols-2" aria-label="What She Blooms Wealth offers">
             {OFFERS.map(({ icon: Icon, title, body }) => (
               <div key={title} className="rounded-3xl border border-[var(--bloom-rule)] bg-card p-6">
                 <Icon className="h-5 w-5 text-[var(--bloom-gold)]" />
@@ -75,7 +75,7 @@ export default function AboutPage() {
           </div>
 
           <RiskNote />
-          <p className="text-center text-sm text-muted-foreground">Bloom is operated by Cinder Vault Enterprise LLC.</p>
+          <p className="text-center text-sm text-muted-foreground">She Blooms Wealth is operated by Cinder Vault Enterprise LLC.</p>
         </div>
       </Layout>
     </>

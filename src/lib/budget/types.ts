@@ -65,7 +65,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
 /** A zero-amount marker for a day she chose to log as "nothing today", so her streak still counts. */
 export const NOTHING_TODAY = "none";
 
-/** Names Bloom uses itself, which her own categories can never take. */
+/** Names She Blooms Wealth uses itself, which her own categories can never take. */
 export const RESERVED_CATEGORIES = new Set<string>([
   ...CATEGORIES,
   ...Object.values(CATEGORY_LABEL).map((label) => label.toLowerCase()),

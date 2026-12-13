@@ -147,7 +147,7 @@ export default function LeaderboardPage() {
     if (!me) return;
     share({
       type: "leaderboard",
-      title: `Number ${me.rank} on Bloom`,
+      title: `Number ${me.rank} on She Blooms Wealth`,
       subtitle: tab === "learning" ? "Learning stock analysis, one lesson at a time" : "Practising with simulated money",
       emoji: "🌸",
       stats: [
@@ -159,7 +159,7 @@ export default function LeaderboardPage() {
 
   return (
     <>
-      <SEO title="Leaderboard - Bloom" description="See who's learning and practising alongside you on Bloom." />
+      <SEO title="Leaderboard - She Blooms Wealth" description="See who's learning and practising alongside you on She Blooms Wealth." />
       <Layout>
         <div className="mx-auto max-w-2xl space-y-4 px-4 py-6">
           <header className="relative overflow-hidden rounded-3xl bg-secondary p-6">

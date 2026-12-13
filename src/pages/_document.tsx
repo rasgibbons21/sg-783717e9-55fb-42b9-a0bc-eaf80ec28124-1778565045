@@ -9,10 +9,10 @@ export default function Document() {
         
         {/* PWA Meta Tags */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#F6F1E8" />
+        <meta name="theme-color" content="#070B12" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="Bloom" />
+        <meta name="apple-mobile-web-app-title" content="She Blooms Wealth" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         
         {/* Favicon */}

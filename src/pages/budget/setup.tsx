@@ -29,7 +29,7 @@ export default function BudgetSetupPage() {
 
   return (
     <>
-      <SEO title="Your savings plan - Bloom" description="Build a calm, save-first plan with Pansy." />
+      <SEO title="Your savings plan - She Blooms Wealth" description="Build a calm, save-first plan with Pansy." />
       <Layout>
         {isLoggedIn && screen === "error" ? (
           <div className="mx-auto max-w-xl px-4 pt-10 text-center" role="alert">

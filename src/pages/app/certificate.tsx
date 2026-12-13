@@ -75,7 +75,7 @@ export default function AcademyCertificatePage() {
   return (
     <>
       <Head>
-        <title>Your Certificate - Bloom</title>
+        <title>Your Certificate - She Blooms Wealth</title>
       </Head>
 
       <div className="min-h-screen p-4 sm:p-8" style={{ background: '#F6F1E8' }}>

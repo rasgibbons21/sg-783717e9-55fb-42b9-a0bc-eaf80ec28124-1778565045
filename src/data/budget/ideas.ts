@@ -11,7 +11,7 @@ export const STUDY_LABEL = "To study, not to buy";
 export const IDEAS_LEAD =
   "Lovely work. Many people build an emergency fund of about 3 to 6 months of essentials before they invest. When you're ready to learn, here are some places to start studying.";
 
-export const IDEAS_FOOTER = "Bloom is education only and isn't investment advice. Investing involves risk, and you can lose money.";
+export const IDEAS_FOOTER = "She Blooms Wealth is education only and isn't investment advice. Investing involves risk, and you can lose money.";
 
 export const IDEAS: Idea[] = [
   {

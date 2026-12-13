@@ -23,7 +23,7 @@ export default function LessonPage({ slug }: { slug: string }) {
 
   return (
     <>
-      <SEO title={`${lesson?.title ?? "Lesson"} - Bloom`} description={lesson?.subtitle ?? "A free interactive lesson from Bloom."} />
+      <SEO title={`${lesson?.title ?? "Lesson"} - She Blooms Wealth`} description={lesson?.subtitle ?? "A free interactive lesson from She Blooms Wealth."} />
       <Layout>
         {isLoggedIn && lesson ? (
           <LessonPlayer lesson={lesson} />

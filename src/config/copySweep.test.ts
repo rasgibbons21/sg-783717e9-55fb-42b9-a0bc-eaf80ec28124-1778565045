@@ -46,7 +46,7 @@ describe("copy sweep", () => {
     const offenders = files.flatMap((file) =>
       readableText(fs.readFileSync(file, "utf8"))
         // "Bloom" the brand is fine; "blooms" as a points unit isn't.
-        .map((text) => text.replace(/She Blooms Wealth/gi, ""))
+        .map((text) => text.replace(/She Blooms( Wealth)?/gi, ""))
         .filter((text) => /\b[Bb]looms\b|\b(a|new|your) bloom\b/.test(text))
         .map((text) => `${file}: ${text.slice(0, 80)}`),
     );
@@ -81,7 +81,7 @@ describe("copy sweep", () => {
   });
 });
 
-describe("ivory theme", () => {
+describe("theme", () => {
   const DARK = /#0C0D0B|#24201A|surface-ivory|--bloom-panel|--bloom-text-light|--bloom-text-dark|--bloom-muted-ivory/i;
   const everySource = (dir: string): string[] =>
     fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -95,28 +95,24 @@ describe("ivory theme", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("defines the ivory tokens", () => {
+  it("defines the dark and gold tokens", () => {
     const css = fs.readFileSync("src/styles/globals.css", "utf8");
     for (const token of [
-      "--bloom-ivory: #F6F1E8;",
-      "--bloom-paper: #FBF8F2;",
-      "--bloom-paper-raised: #FFFDF9;",
-      "--bloom-ink: #2E2B28;",
-      "--bloom-alert: #A0522D;",
-      "--bloom-muted: #6F6860;",
-      "--bloom-rule: rgba(26, 24, 20, 0.08);",
-      "--bloom-sage: #7F9277;",
-      "--bloom-blush: #D9B8AE;",
+      "--bloom-ivory: #070B12;",
+      "--bloom-paper: #111925;",
+      "--bloom-ink: #F4F7FA;",
       "--bloom-gold: #C4A574;",
+      "--bloom-sage: #2EBD85;",
+      "--bloom-alert: #E5626A;",
     ]) {
       expect(css).toContain(token);
     }
   });
 
-  it("sets the ivory theme colour", () => {
+  it("sets the dark theme colour", () => {
     const manifest = JSON.parse(fs.readFileSync("public/manifest.json", "utf8"));
-    expect(manifest.theme_color).toBe("#F6F1E8");
-    expect(manifest.background_color).toBe("#F6F1E8");
-    expect(fs.readFileSync("public/sw.js", "utf8")).toContain("bloom-v4");
+    expect(manifest.theme_color).toBe("#070B12");
+    expect(manifest.background_color).toBe("#070B12");
+    expect(fs.readFileSync("public/sw.js", "utf8")).toContain("bloom-v5");
   });
 });

@@ -28,7 +28,7 @@ const STOCK_NOTES: Record<string, { offers: string; cfd: boolean }> = {
   vantage: { offers: "CFDs on US shares and indices.", cfd: true },
   avatrade: { offers: "CFDs on US shares and indices, with educational material.", cfd: true },
   deriv: { offers: "CFDs on US shares and indices.", cfd: true },
-  tradingview: { offers: "Not a broker. A popular charting platform for studying stock charts, which suits the skills in Bloom's lessons.", cfd: false },
+  tradingview: { offers: "Not a broker. A popular charting platform for studying stock charts, which suits the skills in She Blooms Wealth's lessons.", cfd: false },
 };
 
 function recordClick(broker: BrokerConfig) {
@@ -60,7 +60,7 @@ function BrokerEntry({ broker, notice }: { broker: BrokerConfig; notice: BrokerN
           >
             Visit {broker.name} <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
-          {broker.disclosureRequired && <p className="mt-2 text-xs text-muted-foreground">Bloom may earn a commission if you open an account through this link.</p>}
+          {broker.disclosureRequired && <p className="mt-2 text-xs text-muted-foreground">She Blooms Wealth may earn a commission if you open an account through this link.</p>}
         </>
       ) : (
         notice === "general" && <p className="mt-3 text-sm text-muted-foreground">For information only, so there&apos;s no link here for now.</p>
@@ -75,14 +75,14 @@ export default function BrokersPage() {
 
   return (
     <>
-      <SEO title="Where to practise for real - Bloom" description="What to look for in a broker, and what brokers offer for US stocks in your region." />
+      <SEO title="Where to practise for real - She Blooms Wealth" description="What to look for in a broker, and what brokers offer for US stocks in your region." />
       <Layout>
         <div className="mx-auto max-w-2xl space-y-8 px-4 py-6">
           <header className="rounded-3xl border border-[var(--bloom-rule)] bg-card p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">When you feel ready</p>
             <h1 className="mt-2 text-4xl leading-tight text-foreground">Where to practise for real</h1>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              There&apos;s no rush. Many traders practise for months first, and staying in Bloom&apos;s Practice area is always fine.
+              There&apos;s no rush. Many traders practise for months first, and staying in She Blooms Wealth&apos;s Practice area is always fine.
             </p>
           </header>
 
@@ -92,7 +92,7 @@ export default function BrokersPage() {
               <div>
                 <h2 className="text-xl text-foreground">For visitors in the US</h2>
                 <p className="mt-1 text-base leading-relaxed text-foreground">
-                  CFD brokers don&apos;t generally accept US residents, so we only show brokers for real US shares here. Bloom&apos;s lessons, Practice and Pansy are free for everyone.
+                  CFD brokers don&apos;t generally accept US residents, so we only show brokers for real US shares here. She Blooms Wealth&apos;s lessons, Practice and Pansy are free for everyone.
                 </p>
                 <Link href="/practice" className="mt-3 inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">
                   Go to Practice
@@ -126,7 +126,7 @@ export default function BrokersPage() {
 
           <section className="rounded-3xl border border-[var(--bloom-rule)] p-5 text-sm leading-relaxed text-muted-foreground">
             <p>
-              <strong className="text-foreground">How Bloom earns money:</strong> Bloom is free because some of these links pay us a commission if you open an account. It doesn&apos;t cost you anything extra, and it doesn&apos;t change what we teach. Bloom isn&apos;t a broker and doesn&apos;t recommend any particular provider, so please do your own checks.
+              <strong className="text-foreground">How She Blooms Wealth earns money:</strong> She Blooms Wealth is free because some of these links pay us a commission if you open an account. It doesn&apos;t cost you anything extra, and it doesn&apos;t change what we teach. She Blooms Wealth isn&apos;t a broker and doesn&apos;t recommend any particular provider, so please do your own checks.
             </p>
           </section>
 

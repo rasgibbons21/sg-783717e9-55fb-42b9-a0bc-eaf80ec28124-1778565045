@@ -5,12 +5,12 @@ import { RETIRED_ROUTES } from "./retiredRoutes.mjs";
 const retiredRoots = RETIRED_ROUTES.map((r) => r.source.replace("/:path*", ""));
 
 describe("navigation", () => {
-  it("has the five tabs from the spec, with Budget", () => {
-    expect(TAB_ITEMS.map((t) => t.href)).toEqual(["/home", "/lessons", "/practice", "/budget", "/ask-pansy"]);
+  it("has Home, Academy, Tools, Journal and Profile tabs", () => {
+    expect(TAB_ITEMS.map((t) => t.label)).toEqual(["Home", "Academy", "Tools", "Journal", "Profile"]);
   });
 
-  it("includes Work from home, Leaderboard, Brokers and Profile in the header", () => {
-    expect(HEADER_ITEMS.map((t) => t.href)).toEqual(["/work-from-home", "/leaderboard", "/brokers", "/profile"]);
+  it("keeps Brokers in the header", () => {
+    expect(HEADER_ITEMS.map((t) => t.href)).toEqual(["/brokers"]);
   });
 
   it("never links to a retired route", () => {

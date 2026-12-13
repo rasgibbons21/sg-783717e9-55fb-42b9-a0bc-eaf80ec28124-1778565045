@@ -307,7 +307,7 @@ export function SavingsPlanSheet({
               Sweep to Investments
             </button>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Bloom records this move to your investing goal. Move the money yourself at your bank or broker. Education only, not investment advice.
+              She Blooms Wealth records this move to your investing goal. Move the money yourself at your bank or broker. Education only, not investment advice.
             </p>
           </div>
 

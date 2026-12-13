@@ -46,7 +46,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-16 max-w-5xl items-center gap-2 px-4">
           <Link href="/" className="flex items-center gap-2">
             <BloomMark size={32} />
-            <span className="font-serif text-xl font-semibold text-foreground">Bloom</span>
+            <span className="font-serif text-xl font-semibold text-foreground">She Blooms Wealth</span>
           </Link>
           <div className="ml-auto">
             {!isLoading && (
@@ -54,7 +54,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href={isLoggedIn ? "/home" : "/onboarding"}
                 className="inline-flex h-10 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-transform active:scale-95"
               >
-                {isLoggedIn ? "Open Bloom" : "Start free"}
+                {isLoggedIn ? "Open the app" : "Start free"}
               </Link>
             )}
           </div>

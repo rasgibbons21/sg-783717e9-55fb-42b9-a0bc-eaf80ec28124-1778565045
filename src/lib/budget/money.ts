@@ -1,4 +1,4 @@
-/** The largest amount Bloom accepts: one billion, in cents. */
+/** The largest amount She Blooms Wealth accepts: one billion, in cents. */
 export const MAX_CENTS = 100_000_000_000;
 
 const GROUPED = /^\d{1,3}(,\d{3})+(\.\d{1,2})?$/;

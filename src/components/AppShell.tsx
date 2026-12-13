@@ -2,8 +2,8 @@ import { ReactNode } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronLeft, UserRound } from "lucide-react";
-import { HEADER_ITEMS, TAB_ITEMS, isActivePath } from "@/config/navigation";
+import { ChevronLeft } from "lucide-react";
+import { HEADER_ITEMS, TAB_ITEMS, isActiveTab } from "@/config/navigation";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { RiskNote } from "@/components/RiskNote";
 import { ReviewPrompt, useAutoReviewPrompt } from "@/components/ReviewPrompt";
@@ -21,7 +21,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const path = router.pathname;
   const reviewPrompt = useAutoReviewPrompt();
-  const isTopLevel = [...TAB_ITEMS, ...HEADER_ITEMS].some((item) => item.href === path);
+  const isTopLevel = [...TAB_ITEMS, ...HEADER_ITEMS].some((item) => item.href === path) || path === "/work-from-home";
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -45,42 +45,31 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <Link href="/home" className="flex items-center gap-2">
             <BloomMark size={32} />
-            <span className="font-serif text-xl font-semibold text-foreground">Bloom</span>
+            <span className="text-lg font-semibold tracking-tight text-foreground">She Blooms <span className="text-primary">Wealth</span></span>
           </Link>
 
           <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Main">
-            {TAB_ITEMS.map(({ href, label }) => (
+            {TAB_ITEMS.map((item) => (
               <Link
-                key={href}
-                href={href}
-                aria-current={isActivePath(path, href) ? "page" : undefined}
+                key={item.href}
+                href={item.href}
+                aria-current={isActiveTab(path, item) ? "page" : undefined}
                 className={cn(
                   "rounded-full px-3 py-2 text-sm font-medium transition-colors",
-                  isActivePath(path, href) ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary",
+                  isActiveTab(path, item) ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary",
                 )}
               >
-                {label}
+                {item.label}
               </Link>
             ))}
           </nav>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            <Link href="/work-from-home" className="hidden rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary sm:inline-flex">
-              Work from home
-            </Link>
-            <Link href="/leaderboard" className="rounded-full px-2.5 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary sm:px-3">
-              Leaderboard
-            </Link>
-            <Link href="/brokers" className="rounded-full px-2.5 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary sm:px-3">
-              Brokers
-            </Link>
-            <Link
-              href="/profile"
-              aria-label="Your profile"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-foreground"
-            >
-              <UserRound className="h-5 w-5" />
-            </Link>
+            {HEADER_ITEMS.map(({ href, label }) => (
+              <Link key={href} href={href} className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary">
+                {label}
+              </Link>
+            ))}
           </div>
         </div>
       </header>
@@ -96,8 +85,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label="Main"
       >
         <div className="mx-auto grid h-16 max-w-lg grid-cols-5">
-          {TAB_ITEMS.map(({ href, label, icon: Icon }) => {
-            const active = isActivePath(path, href);
+          {TAB_ITEMS.map(({ href, label, icon: Icon, also }) => {
+            const active = isActiveTab(path, { href, label, also });
             return (
               <Link
                 key={href}

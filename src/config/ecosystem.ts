@@ -1,4 +1,4 @@
-/** The group Bloom belongs to, shown in the footer to match the CinderVault Capital site's footer. */
+/** The group She Blooms Wealth belongs to, shown in the footer to match the CinderVault Capital site's footer. */
 export const GROUP_NAME = "Cinder Vault Enterprise LLC";
 
 /** CinderVault Capital's site, from NEXT_PUBLIC_CINDERVAULT_CAPITAL_URL. Only a plain https address is used. */

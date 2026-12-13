@@ -38,7 +38,7 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
       <div
         className="w-full max-w-sm rounded-2xl p-6 relative"
         style={{
-          background: 'linear-gradient(145deg, #FBF8F2, #F6F1E8)',
+          background: 'var(--bloom-paper)',
           border: '1px solid rgba(196,165,116,0.2)',
           boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
         }}
@@ -46,21 +46,21 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
         <button
           onClick={onClose}
           className="absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center"
-          style={{ background: 'rgba(26,24,20,0.05)' }}
+          style={{ background: 'rgba(244,247,250,0.06)' }}
         >
-          <X className="w-4 h-4" style={{ color: 'rgba(26,24,20,0.4)' }} />
+          <X className="w-4 h-4" style={{ color: 'rgba(244,247,250,0.5)' }} />
         </button>
 
         {step === 'rate' && (
           <div className="text-center">
             <div style={{ fontSize: 48 }} className="mb-3">&#127800;</div>
             <h3 className="text-lg font-bold text-foreground mb-1">
-              Enjoying Bloom?
+              Enjoying She Blooms Wealth?
             </h3>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
               {trigger
                 ? `Nice work completing ${trigger}! How are you enjoying the app so far?`
-                : 'Your feedback helps other women find Bloom. How would you rate us?'}
+                : 'Your feedback helps other women find She Blooms Wealth. How would you rate us?'}
             </p>
 
             <div className="flex justify-center gap-2 mb-4">
@@ -73,7 +73,7 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
                   <Star
                     className="w-10 h-10"
                     fill={s <= rating ? '#C4A574' : 'none'}
-                    stroke={s <= rating ? '#C4A574' : 'rgba(26,24,20,0.2)'}
+                    stroke={s <= rating ? '#C4A574' : 'rgba(244,247,250,0.25)'}
                     strokeWidth={1.5}
                   />
                 </button>
@@ -96,7 +96,7 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
               Thank you!
             </h3>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-              Would you mind leaving a quick review? It helps so much — other women find Bloom because of reviews like yours.
+              Would you mind leaving a quick review? It helps so much — other women find She Blooms Wealth because of reviews like yours.
             </p>
             <a
               href={getReviewUrl()}
@@ -124,7 +124,7 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
               We hear you
             </h3>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-              We&apos;re always improving Bloom. Thanks for your honest feedback — it helps us build a better app for you.
+              We&apos;re always improving She Blooms Wealth. Thanks for your honest feedback — it helps us build a better app for you.
             </p>
             <button
               onClick={onClose}

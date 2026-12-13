@@ -389,7 +389,7 @@ export default function PracticePage() {
 
   return (
     <>
-      <SEO title="Practice - Bloom" description="Plan and practise trades on US stocks with simulated money and a process score." />
+      <SEO title="Practice - She Blooms Wealth" description="Plan and practise trades on US stocks with simulated money and a process score." />
       <Layout>
         {isLoading ? (
           <div className="flex min-h-[50vh] items-center justify-center">

@@ -21,7 +21,7 @@ function extractToken(req: NextApiRequest): string | null {
   return auth?.startsWith("Bearer ") ? auth.slice(7) : null;
 }
 
-/** Bloom is free: any signed-in member passes. Kept until callers are renamed. */
+/** She Blooms Wealth is free: any signed-in member passes. Kept until callers are renamed. */
 export async function requireProUser(req: NextApiRequest): Promise<AuthResult> {
   return requireLoggedInUser(req);
 }

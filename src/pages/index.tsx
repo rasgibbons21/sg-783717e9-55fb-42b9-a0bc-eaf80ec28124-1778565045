@@ -19,7 +19,7 @@ export default function LandingPage() {
   return (
     <>
       <SEO
-        title="Bloom - Learn to read stocks with skill. Free."
+        title="She Blooms Wealth - Learn to read stocks with skill. Free."
         description="A free, premium place for women to learn stock analysis: fair value gaps, structure and liquidity, through interactive chart lessons and safe practice. No card, nothing to pay."
       />
       <Layout>

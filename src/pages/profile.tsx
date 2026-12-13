@@ -131,7 +131,7 @@ export default function ProfilePage() {
 
   return (
     <>
-      <SEO title="Your profile - Bloom" description="Your lessons, practice results and settings on Bloom." />
+      <SEO title="Your profile - She Blooms Wealth" description="Your lessons, practice results and settings on She Blooms Wealth." />
       <Layout>
         {!isLoggedIn ? (
           <div className="flex min-h-[50vh] items-center justify-center">
@@ -284,7 +284,7 @@ export default function ProfilePage() {
 
             <section className="rounded-3xl border border-border p-5" aria-labelledby="account-heading">
               <h2 id="account-heading" className="text-xl font-semibold text-foreground">Your account</h2>
-              <p className="mt-1 text-base text-muted-foreground">Everything on Bloom is free, so there&apos;s nothing to pay or manage.</p>
+              <p className="mt-1 text-base text-muted-foreground">Everything on She Blooms Wealth is free, so there&apos;s nothing to pay or manage.</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button onClick={signOut} className="h-11 rounded-full border border-primary px-5 text-sm font-semibold text-primary transition-transform active:scale-95">
                   Sign out

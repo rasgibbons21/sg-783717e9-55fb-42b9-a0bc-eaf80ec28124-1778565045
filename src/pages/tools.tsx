@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { ArrowRight, Calculator, Landmark, MessageCircleHeart, Sprout, Trophy, Wallet, type LucideIcon } from "lucide-react";
+import { Layout } from "@/components/Layout";
+import { SEO } from "@/components/SEO";
+
+interface Tool {
+  href: string;
+  title: string;
+  body: string;
+  icon: LucideIcon;
+}
+
+const TOOLS: Tool[] = [
+  { href: "/budget", title: "Budget & savings", body: "Pay yourself first and see where your money goes.", icon: Wallet },
+  { href: "/ask-pansy", title: "Ask Pansy", body: "Ask about any term, chart or lesson in your own words.", icon: MessageCircleHeart },
+  { href: "/leaderboard", title: "Leaderboards", body: "See who's learning and practising alongside you.", icon: Trophy },
+  { href: "/brokers", title: "Broker directory", body: "What brokers offer where you live, with affiliate links labelled.", icon: Landmark },
+];
+
+export default function ToolsPage() {
+  return (
+    <>
+      <SEO title="Trading tools - She Blooms Wealth" description="Practice trading with simulated money, plan your risk, budget and ask Pansy. Free." />
+      <Layout>
+        <div className="mx-auto max-w-3xl px-4 py-6">
+          <h1 className="text-3xl font-semibold leading-tight text-foreground">Trading tools</h1>
+          <p className="mt-1 text-base text-muted-foreground">Practise, plan and manage your money in one place.</p>
+
+          <Link href="/practice" className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-primary p-5 text-primary-foreground">
+            <span className="flex items-center gap-3">
+              <Sprout className="h-6 w-6 shrink-0" aria-hidden="true" />
+              <span>
+                <span className="block text-lg font-semibold">Practice trader</span>
+                <span className="block text-sm opacity-80">Plan trades on real charts with simulated money, a required stop and live risk/reward.</span>
+              </span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+          </Link>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {TOOLS.map(({ href, title, body, icon: Icon }) => (
+              <Link key={href} href={href} className="flex gap-3 rounded-2xl border border-border bg-card p-4 transition-transform active:scale-[0.98]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block font-semibold text-foreground">{title}</span>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">{body}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground">
+            <Calculator className="h-5 w-5 shrink-0" aria-hidden="true" />
+            The trade planner, market overview and stock scanner are being built next.
+          </div>
+        </div>
+      </Layout>
+    </>
+  );
+}

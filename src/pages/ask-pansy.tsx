@@ -74,7 +74,7 @@ export default function AskPansyPage() {
 
   return (
     <>
-      <SEO title="Ask Pansy - Bloom" description="Ask Pansy about stock analysis, fair value gaps, structure, your lessons or what to learn next, in your own words." />
+      <SEO title="Ask Pansy - She Blooms Wealth" description="Ask Pansy about stock analysis, fair value gaps, structure, your lessons or what to learn next, in your own words." />
       <Layout>
         <div className="mx-auto flex max-w-2xl flex-col px-4 py-6">
           <header className="flex items-center gap-3">
