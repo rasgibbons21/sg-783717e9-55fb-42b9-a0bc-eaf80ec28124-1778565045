@@ -120,7 +120,7 @@ export const TickerMark = memo(function TickerMark({ ticker, size = "md", classN
           style={{
             fontSize: s.text,
             fontWeight: 600,
-            color: "#6E3D6E",
+            color: "#570D39",
             lineHeight: 1,
             letterSpacing: "0.02em",
           }}

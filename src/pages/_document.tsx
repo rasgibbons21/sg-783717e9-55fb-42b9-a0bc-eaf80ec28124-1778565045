@@ -9,7 +9,7 @@ export default function Document() {
         
         {/* PWA Meta Tags */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#FBF6F2" />
+        <meta name="theme-color" content="#FFF9F5" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="She Blooms Wealth" />

@@ -39,7 +39,7 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
         className="w-full max-w-sm rounded-2xl p-6 relative"
         style={{
           background: 'var(--bloom-paper)',
-          border: '1px solid rgba(110,61,110,0.2)',
+          border: '1px solid rgba(87,13,57,0.2)',
           boxShadow: '0 20px 60px rgba(58,28,58,0.25)',
         }}
       >
@@ -72,8 +72,8 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
                 >
                   <Star
                     className="w-10 h-10"
-                    fill={s <= rating ? '#6E3D6E' : 'none'}
-                    stroke={s <= rating ? '#6E3D6E' : 'rgba(58,28,58,0.25)'}
+                    fill={s <= rating ? '#570D39' : 'none'}
+                    stroke={s <= rating ? '#570D39' : 'rgba(58,28,58,0.25)'}
                     strokeWidth={1.5}
                   />
                 </button>
@@ -104,7 +104,7 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
               rel="noopener noreferrer"
               onClick={onClose}
               className="inline-block px-8 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
-              style={{ background: '#6E3D6E', color: '#FFFFFF' }}
+              style={{ background: '#570D39', color: '#FFFFFF' }}
             >
               Leave a Review
             </a>
@@ -129,7 +129,7 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
             <button
               onClick={onClose}
               className="px-8 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
-              style={{ background: 'rgba(110,61,110,0.15)', color: '#6E3D6E', border: '1px solid rgba(110,61,110,0.3)' }}
+              style={{ background: 'rgba(87,13,57,0.15)', color: '#570D39', border: '1px solid rgba(87,13,57,0.3)' }}
             >
               Got it
             </button>

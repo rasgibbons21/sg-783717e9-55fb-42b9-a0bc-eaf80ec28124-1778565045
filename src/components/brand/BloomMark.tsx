@@ -15,8 +15,8 @@ export function BloomMark({ size = 32 }: { size?: number }) {
           <stop offset="1" stopColor="#8E5A9E" />
         </linearGradient>
         <linearGradient id={`${id}i`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6E3D6E" />
-          <stop offset="1" stopColor="#3A1C3A" />
+          <stop offset="0" stopColor="#570D39" />
+          <stop offset="1" stopColor="#321329" />
         </linearGradient>
         <radialGradient id={`${id}h`} cx="0.4" cy="0.35" r="0.7">
           <stop offset="0" stopColor="#F6D57A" />
@@ -24,12 +24,12 @@ export function BloomMark({ size = 32 }: { size?: number }) {
         </radialGradient>
       </defs>
       <g transform="translate(256 256)">
-        <g fill={`url(#${id}o)`} stroke="#FBF6F2" strokeWidth={size < 24 ? 0 : 6} strokeLinejoin="round">
+        <g fill={`url(#${id}o)`} stroke="#FFF9F5" strokeWidth={size < 24 ? 0 : 6} strokeLinejoin="round">
           {TURNS.map((turn) => (
             <path key={turn} d={OUTER} transform={`rotate(${turn})`} />
           ))}
         </g>
-        <g fill={`url(#${id}i)`} stroke="#FBF6F2" strokeWidth={size < 24 ? 0 : 5} strokeLinejoin="round">
+        <g fill={`url(#${id}i)`} stroke="#FFF9F5" strokeWidth={size < 24 ? 0 : 5} strokeLinejoin="round">
           {TURNS.map((turn) => (
             <path key={turn} d={INNER} transform={`rotate(${turn + 22.5})`} />
           ))}

@@ -67,8 +67,9 @@ describe("copy sweep", () => {
 
   it("opens with the blossom welcome", () => {
     const hero = fs.readFileSync("src/components/home/SignedOutHero.tsx", "utf8");
-    expect(hero).toContain("Start Blooming");
-    expect(hero).toContain("grow your savings with Pansy");
+    expect(hero).toContain("It&apos;s Your Time to Bloom.");
+    expect(hero).toContain("Start My Free Journey");
+    expect(hero).toContain("100% Free • No Credit Card Required • Beginner Friendly");
     expect(hero).toContain('from "@/components/brand/Botanical"');
   });
 
@@ -98,13 +99,13 @@ describe("theme", () => {
   it("defines the cream and plum tokens", () => {
     const css = fs.readFileSync("src/styles/globals.css", "utf8");
     for (const token of [
-      "--bloom-ivory: #FBF6F2;",
+      "--bloom-ivory: #FFF9F5;",
       "--bloom-paper: #FFFFFF;",
-      "--bloom-ink: #3A1C3A;",
-      "--bloom-plum: #6E3D6E;",
+      "--bloom-ink: #321329;",
+      "--bloom-plum: #570D39;",
       "--bloom-sage: #3E7B4E;",
       "--bloom-alert: #C2413B;",
-      "--tile-pink: #FADCE3;",
+      "--tile-pink: #FADDE1;",
     ]) {
       expect(css).toContain(token);
     }
@@ -112,8 +113,8 @@ describe("theme", () => {
 
   it("sets the cream theme colour", () => {
     const manifest = JSON.parse(fs.readFileSync("public/manifest.json", "utf8"));
-    expect(manifest.theme_color).toBe("#FBF6F2");
-    expect(manifest.background_color).toBe("#FBF6F2");
+    expect(manifest.theme_color).toBe("#FFF9F5");
+    expect(manifest.background_color).toBe("#FFF9F5");
     expect(fs.readFileSync("public/sw.js", "utf8")).toContain("bloom-v6");
   });
 });

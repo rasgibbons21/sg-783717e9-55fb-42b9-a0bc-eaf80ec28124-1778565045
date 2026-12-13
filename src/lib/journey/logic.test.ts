@@ -1,91 +1,165 @@
 import { describe, expect, it } from "vitest";
+import { getLesson } from "@/data/lessons-stocks";
 import {
   EMPTY_JOURNEY,
+  applicableSteps,
   applyAnswers,
   badges,
   bloomFraction,
+  completeStep,
   completedStages,
   currentStage,
+  firstSteps,
+  matchingStages,
   nextStep,
   normalizeJourney,
+  openStep,
+  overallProgress,
   pansyMessage,
   recommendStart,
+  setInvestPath,
   setStageSkipped,
+  setStepSkipped,
+  stageProgress,
+  stageStatus,
   toggleChallenge,
   toggleStep,
   weekKey,
   weeklyChallenge,
 } from "./logic";
-import { STAGES, TOTAL_STEPS, WEEKLY_CHALLENGES, type Answers } from "./stages";
+import { ALL_STEPS, EMPTY_ANSWERS, STAGES, STEP_IDS, WEEKLY_CHALLENGES, getStage, type Answers } from "./stages";
 
-const base: Answers = { struggle: "saving", savings: "little", debt: "manageable", income: "later", invested: "never", goal: "emergency" };
-const doAll = (ids: string[]) => ids.reduce((s, id) => toggleStep(s, id), EMPTY_JOURNEY);
-const stepsOf = (i: number) => STAGES[i].steps.map((s) => s.id);
+const a = (over: Partial<Answers>): Answers => ({ ...EMPTY_ANSWERS, ...over });
+const doAll = (ids: string[], from = EMPTY_JOURNEY) => ids.reduce((s, id) => toggleStep(s, id), from);
+const finished = (path: "investing" | "trading") =>
+  setInvestPath(applyAnswers(doAll(ALL_STEPS.map((x) => x.id)), a({ help: ["money"], currency: "USD" })), path);
+const idsOf = (stageId: Parameters<typeof getStage>[0]) => getStage(stageId).steps.map((s) => s.id);
 
-describe("recommendStart", () => {
-  it("starts people who run short each month with knowing their money", () => {
-    expect(recommendStart({ ...base, struggle: "month" })).toBe("know");
-    expect(recommendStart({ ...base, struggle: "start" })).toBe("know");
+describe("stages", () => {
+  it("has seven stages with the task counts from the plan", () => {
+    expect(STAGES.map((s) => s.steps.length)).toEqual([8, 10, 8, 10, 9, 1, 10]);
+    expect(getStage("invest").paths?.investing).toHaveLength(12);
+    expect(getStage("invest").paths?.trading).toHaveLength(16);
   });
-  it("puts a cushion before debt when there are no savings", () => {
-    expect(recommendStart({ ...base, debt: "stressful", savings: "none" })).toBe("safety");
-    expect(recommendStart({ ...base, debt: "stressful", savings: "months" })).toBe("debt");
+  it("keeps every step id from the first journey", () => {
+    for (const id of ["know-income", "know-bills", "know-budget", "safety-goal", "safety-fund", "safety-challenge", "debt-list", "debt-plan", "debt-track", "grow-hustle", "grow-invest", "grow-networth"]) {
+      expect(STEP_IDS).toContain(id);
+    }
   });
-  it("sends a steady base to growing wealth", () => {
-    expect(recommendStart({ ...base, savings: "months", debt: "none", goal: "invest" })).toBe("grow");
-  });
-  it("suggests a safety net for thin savings", () => {
-    expect(recommendStart(base)).toBe("safety");
+  it("gives every task a real destination", () => {
+    for (const step of ALL_STEPS) {
+      expect(step.href.startsWith("/")).toBe(true);
+      const lesson = step.href.match(/^\/lessons\/(.+)$/);
+      if (lesson) expect(getLesson(lesson[1]), step.href).toBeDefined();
+    }
   });
 });
 
-describe("journey progress", () => {
-  it("counts stages and opens the flower step by step", () => {
-    const s = doAll(stepsOf(0));
+describe("recommendStart", () => {
+  it("offers stages 1 and 2 for bills and budgeting", () => {
+    expect(matchingStages(a({ help: ["bills"] })).slice(0, 2)).toEqual(["seed", "roots"]);
+    expect(recommendStart(a({ situation: "paycheque" }))).toBe("seed");
+    expect(recommendStart(a({ help: ["money"], experience: "budget" }))).toBe("roots");
+  });
+  it("matches each interest to its stage", () => {
+    expect(recommendStart(a({ help: ["saving"] }))).toBe("safety");
+    expect(recommendStart(a({ help: ["debt"] }))).toBe("debt");
+    expect(recommendStart(a({ help: ["hustle"] }))).toBe("income");
+    expect(recommendStart(a({ help: ["trade"] }))).toBe("invest");
+    expect(recommendStart(a({ situation: "comfortable" }))).toBe("bloom");
+  });
+  it("starts at the beginning when nothing is chosen", () => {
+    expect(recommendStart(EMPTY_ANSWERS)).toBe("seed");
+  });
+  it("lists every matching stage in journey order", () => {
+    expect(matchingStages(a({ help: ["invest", "debt", "saving"] }))).toEqual(["safety", "debt", "invest"]);
+  });
+});
+
+describe("progress", () => {
+  it("completes assessment and currency tasks from the answers", () => {
+    const s = applyAnswers(EMPTY_JOURNEY, a({ help: ["money"], currency: "JMD" }));
+    expect(stageProgress(s, getStage("seed"))).toMatchObject({ done: 2, total: 8, pct: 25 });
+  });
+  it("counts the chosen learning path in stage 6", () => {
+    const s = setInvestPath(EMPTY_JOURNEY, "trading");
+    expect(applicableSteps(s, getStage("invest"))).toHaveLength(17);
+    expect(stageProgress(s, getStage("invest")).done).toBe(1);
+    expect(applicableSteps(EMPTY_JOURNEY, getStage("invest"))).toHaveLength(13);
+  });
+  it("drops skipped tasks from the count", () => {
+    const s = setStepSkipped(EMPTY_JOURNEY, "roots-seven-day", true);
+    expect(stageProgress(s, getStage("roots")).total).toBe(9);
+  });
+  it("leaves a skipped stage out of overall progress instead of counting it done", () => {
+    const before = overallProgress(EMPTY_JOURNEY).total;
+    const s = setStageSkipped(EMPTY_JOURNEY, "debt", true);
+    expect(overallProgress(s).total).toBe(before - 10);
+    expect(completedStages(s)).toBe(0);
+    expect(stageStatus(s, getStage("debt"))).toBe("skipped");
+    expect(badges(s).find((b) => b.key === "stage-debt")?.earned).toBe(true);
+    expect(setStageSkipped(s, "seed", true).skippedStages).toEqual(["debt"]);
+  });
+  it("moves on to the next stage", () => {
+    const s = doAll(idsOf("seed"), applyAnswers(EMPTY_JOURNEY, a({ currency: "USD" })));
     expect(completedStages(s)).toBe(1);
-    expect(bloomFraction(s)).toBeCloseTo(3 / TOTAL_STEPS);
-    expect(currentStage(s)?.id).toBe("safety");
+    expect(currentStage(s)?.id).toBe("roots");
+    expect(stageStatus(s, getStage("seed"))).toBe("completed");
+    expect(stageStatus(s, getStage("roots"))).toBe("recommended");
   });
-
-  it("follows the suggested starting stage first", () => {
-    const s = applyAnswers(EMPTY_JOURNEY, { ...base, debt: "stressful", savings: "months" });
-    expect(currentStage(s)?.id).toBe("debt");
-    expect(nextStep(s)?.step.id).toBe("debt-list");
+  it("follows the suggested start, then wraps round to earlier stages", () => {
+    let s = applyAnswers(EMPTY_JOURNEY, a({ help: ["bills"], situation: "debt" }));
+    s = { ...s, startStage: "bloom" };
+    s = doAll(idsOf("bloom"), s);
+    expect(currentStage(s)?.id).toBe("seed");
   });
-
-  it("skips the debt stage for debt-free members, and can bring it back", () => {
-    const s = applyAnswers(EMPTY_JOURNEY, { ...base, debt: "none" });
-    expect(s.skippedStages).toEqual(["debt"]);
-    expect(completedStages(s)).toBe(1);
-    expect(setStageSkipped(s, "debt", false).skippedStages).toEqual([]);
-    expect(setStageSkipped(s, "know", true).skippedStages).toEqual(["debt"]);
-  });
-
-  it("unticks a step when tapped twice", () => {
-    expect(toggleStep(toggleStep(EMPTY_JOURNEY, "know-income"), "know-income").doneSteps).toEqual([]);
-    expect(toggleStep(EMPTY_JOURNEY, "made-up").doneSteps).toEqual([]);
-  });
-
   it("finishes in full bloom", () => {
-    const s = doAll(STAGES.flatMap((st) => st.steps.map((x) => x.id)));
+    const s = finished("investing");
     expect(currentStage(s)).toBeNull();
     expect(bloomFraction(s)).toBe(1);
-    expect(badges(s).find((b) => b.key === "full-bloom")?.earned).toBe(true);
+    expect(badges(s).every((b) => b.key === "challenge" || b.earned)).toBe(true);
+  });
+  it("unticks on a second tap and ignores unknown or automatic tasks", () => {
+    expect(toggleStep(toggleStep(EMPTY_JOURNEY, "know-income"), "know-income").doneSteps).toEqual([]);
+    expect(toggleStep(EMPTY_JOURNEY, "made-up").doneSteps).toEqual([]);
+    expect(toggleStep(EMPTY_JOURNEY, "seed-assessment").doneSteps).toEqual([]);
+  });
+  it("never records a completion twice", () => {
+    const s = completeStep(completeStep(EMPTY_JOURNEY, "know-bills"), "know-bills");
+    expect(s.doneSteps).toEqual(["know-bills"]);
+  });
+  it("keeps ticked tasks when the assessment is retaken", () => {
+    const s = applyAnswers(doAll(["know-income", "debt-list"]), a({ help: ["invest"] }));
+    expect(s.doneSteps).toEqual(["know-income", "debt-list"]);
+    expect(s.startStage).toBe("invest");
+  });
+});
+
+describe("Continue My Journey", () => {
+  it("opens the next unfinished task of the current stage", () => {
+    const s = applyAnswers(EMPTY_JOURNEY, a({ help: ["saving"] }));
+    expect(nextStep(s)?.step.id).toBe("safety-learn");
+  });
+  it("returns to the last task she opened if it's unfinished", () => {
+    const s = openStep(applyAnswers(EMPTY_JOURNEY, a({ help: ["saving"] })), "safety-fund");
+    expect(nextStep(s)?.step.id).toBe("safety-fund");
+    expect(nextStep(completeStep(s, "safety-fund"))?.step.id).toBe("safety-learn");
+  });
+  it("lists the first three tasks for the results screen", () => {
+    expect(firstSteps(EMPTY_JOURNEY, getStage("roots")).map((x) => x.id)).toEqual(["roots-learn", "know-budget", "roots-method"]);
   });
 });
 
 describe("pansyMessage", () => {
   it("welcomes a new member", () => {
-    expect(pansyMessage(EMPTY_JOURNEY, "Sarah")).toContain("Hi Sarah, I'm Pansy!");
+    expect(pansyMessage(EMPTY_JOURNEY, "Sarah")).toBe("Welcome, Sarah! Let's take your first small step together.");
   });
-  it("tells a returning member where she stopped", () => {
-    const s = doAll(["know-income", "know-bills"]);
-    expect(pansyMessage(s, "Sarah")).toBe(
-      "Welcome back, Sarah! You've completed 2 of 3 steps in this stage. Let's finish your budget today. You're doing beautifully!",
-    );
+  it("tells a returning member how far she's come", () => {
+    const s = doAll(["roots-learn", "know-budget", "roots-method", "roots-recurring"], { ...EMPTY_JOURNEY, startStage: "roots" });
+    expect(pansyMessage(s, "Sarah")).toBe("Welcome back, Sarah! You've completed 4 of 10 steps in Grow Your Roots. Ready to continue?");
   });
   it("celebrates the end", () => {
-    const s = doAll(STAGES.flatMap((st) => st.steps.map((x) => x.id)));
+    const s = finished("trading");
     expect(pansyMessage(s, null)).toContain("full bloom");
   });
 });
@@ -98,25 +172,36 @@ describe("weekly challenge", () => {
   it("picks one of the challenges and can be marked done", () => {
     const c = weeklyChallenge(new Date(2026, 11, 13));
     expect(WEEKLY_CHALLENGES).toContain(c.text);
-    const s = toggleChallenge(EMPTY_JOURNEY, c.key);
-    expect(badges(s).find((b) => b.key === "challenge")?.earned).toBe(true);
+    expect(badges(toggleChallenge(EMPTY_JOURNEY, c.key)).find((b) => b.key === "challenge")?.earned).toBe(true);
   });
 });
 
 describe("normalizeJourney", () => {
-  it("reads a saved row and drops anything unknown", () => {
+  it("carries progress over from the first four-stage journey", () => {
     const s = normalizeJourney({
-      answers: { ...base, struggle: "nonsense" },
+      answers: { struggle: "month", savings: "none", debt: "stressful", income: "later", invested: "little", goal: "debtfree" },
       start_stage: "grow",
-      done_steps: ["know-income", "bogus", 4, "know-income"],
+      done_steps: ["know-income", "bogus", 4, "know-income", "grow-invest"],
       skipped_stages: ["debt", "know"],
       challenges_done: ["2026-W50", "x"],
     });
-    expect(s.answers).toBeNull();
-    expect(s.startStage).toBe("grow");
-    expect(s.doneSteps).toEqual(["know-income"]);
+    expect(s.answers?.help).toEqual(["money", "debt"]);
+    expect(s.answers?.goal).toBe("debtfree");
+    expect(s.startStage).toBe("income");
+    expect(s.doneSteps).toEqual(["know-income", "grow-invest"]);
     expect(s.skippedStages).toEqual(["debt"]);
     expect(s.challengesDone).toEqual(["2026-W50"]);
+  });
+  it("reads a new row and drops anything unknown", () => {
+    const s = normalizeJourney({
+      answers: { help: ["saving", "nope"], currency: "jmd", goal: "own", goalCustom: "  Buy a car  ", time: "99" },
+      start_stage: "roots",
+      skipped_steps: ["roots-daily", "nope"],
+      invest_path: "trading",
+      last_step: "roots-daily",
+    });
+    expect(s.answers).toMatchObject({ help: ["saving"], currency: null, goal: "own", goalCustom: "Buy a car", time: null });
+    expect(s).toMatchObject({ startStage: "roots", skippedSteps: ["roots-daily"], investPath: "trading", lastStep: "roots-daily" });
   });
   it("handles empty input", () => {
     expect(normalizeJourney(null)).toEqual(EMPTY_JOURNEY);

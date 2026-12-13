@@ -1,0 +1,146 @@
+{
+  "budget": {
+    "svg": "svg/budget.svg",
+    "png": "png/budget.png",
+    "background": "#fadde1",
+    "group": "dashboard"
+  },
+  "savings": {
+    "svg": "svg/savings.svg",
+    "png": "png/savings.png",
+    "background": "#e1efda",
+    "group": "dashboard"
+  },
+  "debt-payoff": {
+    "svg": "svg/debt-payoff.svg",
+    "png": "png/debt-payoff.png",
+    "background": "#fff0c9",
+    "group": "dashboard"
+  },
+  "investing": {
+    "svg": "svg/investing.svg",
+    "png": "png/investing.png",
+    "background": "#ebdcf7",
+    "group": "dashboard"
+  },
+  "goals": {
+    "svg": "svg/goals.svg",
+    "png": "png/goals.png",
+    "background": "#ffe2d7",
+    "group": "dashboard"
+  },
+  "learn": {
+    "svg": "svg/learn.svg",
+    "png": "png/learn.png",
+    "background": "#dceaf6",
+    "group": "dashboard"
+  },
+  "side-hustles": {
+    "svg": "svg/side-hustles.svg",
+    "png": "png/side-hustles.png",
+    "background": "#fadde1",
+    "group": "dashboard"
+  },
+  "bill-tracker": {
+    "svg": "svg/bill-tracker.svg",
+    "png": "png/bill-tracker.png",
+    "background": "#e1efda",
+    "group": "dashboard"
+  },
+  "emergency-fund": {
+    "svg": "svg/emergency-fund.svg",
+    "png": "png/emergency-fund.png",
+    "background": "#fff0c9",
+    "group": "dashboard"
+  },
+  "net-worth": {
+    "svg": "svg/net-worth.svg",
+    "png": "png/net-worth.png",
+    "background": "#ebdcf7",
+    "group": "dashboard"
+  },
+  "savings-challenges": {
+    "svg": "svg/savings-challenges.svg",
+    "png": "png/savings-challenges.png",
+    "background": "#ffe2d7",
+    "group": "dashboard"
+  },
+  "calculators": {
+    "svg": "svg/calculators.svg",
+    "png": "png/calculators.png",
+    "background": "#dceaf6",
+    "group": "dashboard"
+  },
+  "plant-the-seed": {
+    "svg": "svg/plant-the-seed.svg",
+    "png": "png/plant-the-seed.png",
+    "background": "#fadde1",
+    "group": "journey"
+  },
+  "grow-your-roots": {
+    "svg": "svg/grow-your-roots.svg",
+    "png": "png/grow-your-roots.png",
+    "background": "#e1efda",
+    "group": "journey"
+  },
+  "build-your-safety-net": {
+    "svg": "svg/build-your-safety-net.svg",
+    "png": "png/build-your-safety-net.png",
+    "background": "#fff0c9",
+    "group": "journey"
+  },
+  "break-free-from-debt": {
+    "svg": "svg/break-free-from-debt.svg",
+    "png": "png/break-free-from-debt.png",
+    "background": "#ebdcf7",
+    "group": "journey"
+  },
+  "increase-your-income": {
+    "svg": "svg/increase-your-income.svg",
+    "png": "png/increase-your-income.png",
+    "background": "#ffe2d7",
+    "group": "journey"
+  },
+  "learn-to-invest-and-trade": {
+    "svg": "svg/learn-to-invest-and-trade.svg",
+    "png": "png/learn-to-invest-and-trade.png",
+    "background": "#dceaf6",
+    "group": "journey"
+  },
+  "in-full-bloom": {
+    "svg": "svg/in-full-bloom.svg",
+    "png": "png/in-full-bloom.png",
+    "background": "#fadde1",
+    "group": "journey"
+  },
+  "home": {
+    "svg": "svg/home.svg",
+    "png": "png/home.png",
+    "background": "#ffffff",
+    "group": "navigation"
+  },
+  "my-journey": {
+    "svg": "svg/my-journey.svg",
+    "png": "png/my-journey.png",
+    "background": "#ffffff",
+    "group": "navigation"
+  },
+  "pansy": {
+    "svg": "svg/pansy.svg",
+    "png": "png/pansy.png",
+    "background": "#ffffff",
+    "group": "navigation"
+  },
+  "academy": {
+    "svg": "svg/academy.svg",
+    "png": "png/academy.png",
+    "background": "#ffffff",
+    "group": "navigation"
+  },
+  "profile": {
+    "svg": "svg/profile.svg",
+    "png": "png/profile.png",
+    "background": "#ffffff",
+    "group": "navigation"
+  }
+}

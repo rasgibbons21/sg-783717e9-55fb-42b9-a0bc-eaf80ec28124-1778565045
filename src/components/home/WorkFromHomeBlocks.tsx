@@ -10,7 +10,9 @@ export function WorkFromHomeBlocks({ limit }: { limit?: number }) {
     <section aria-labelledby="work-from-home-heading">
       {limit && (
         <div className="mb-3 flex items-end justify-between gap-3">
-          <h2 id="work-from-home-heading" className="text-xl font-semibold text-foreground">Work-from-home tutorials</h2>
+          <h2 id="work-from-home-heading" className="text-xl font-semibold text-foreground">
+            Work-from-home tutorials
+          </h2>
           <Link href="/work-from-home" className="flex items-center gap-1 text-sm font-semibold text-primary">
             See all {WORK_FROM_HOME.length}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

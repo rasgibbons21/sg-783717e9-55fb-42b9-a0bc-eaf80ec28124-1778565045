@@ -101,7 +101,7 @@ const EMOTIONS = ["😤 Frustrated", "😰 Anxious", "😐 Neutral", "🧘 Calm"
 
 function ScoreRing({ label, score, icon: Icon }: { label: string; score: number | null; icon: typeof Target }) {
   if (score == null) return null;
-  const color = score >= 80 ? "#6E3D6E" : score >= 55 ? "#FACC15" : "var(--bloom-alert)";
+  const color = score >= 80 ? "#570D39" : score >= 55 ? "#FACC15" : "var(--bloom-alert)";
   const pct = Math.min(100, score);
   const dash = 2 * Math.PI * 18;
   const offset = dash - (pct / 100) * dash;
@@ -529,7 +529,7 @@ function JournalAnalytics({ entries }: { entries: JournalEntry[] }) {
     }).join(" ");
     const zeroY = pad + ((max - 0) / range) * (h - pad * 2);
     const lastVal = cumPnl[cumPnl.length - 1];
-    const color = lastVal >= 0 ? "#6E3D6E" : "var(--bloom-alert)";
+    const color = lastVal >= 0 ? "#570D39" : "var(--bloom-alert)";
     return (
       <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-[50px]">
         <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgba(58,28,58,0.06)" strokeWidth="0.5" />
@@ -885,7 +885,7 @@ function PnlChart({ data }: { data: { date: string; cumPnl: number }[] }) {
   const polyline = points.map(p => `${p.x},${p.y}`).join(" ");
   const zeroY = pad + ((max - 0) / range) * (h - pad * 2);
   const last = vals[vals.length - 1];
-  const lineColor = last >= 0 ? "#6E3D6E" : "var(--bloom-alert)";
+  const lineColor = last >= 0 ? "#570D39" : "var(--bloom-alert)";
   const gradientId = "pnlGrad";
 
   const areaPath = `M${points[0].x},${zeroY} ` +
@@ -923,7 +923,7 @@ function GradeBar({ grades }: { grades: Record<string, number> }) {
   const total = Object.values(grades).reduce((a, b) => a + b, 0);
   if (total === 0) return null;
 
-  const colors: Record<string, string> = { A: "#6E3D6E", B: "#6E3D6E", C: "#FACC15", D: "#F97316", F: "var(--bloom-alert)" };
+  const colors: Record<string, string> = { A: "#570D39", B: "#570D39", C: "#FACC15", D: "#F97316", F: "var(--bloom-alert)" };
 
   return (
     <div className="rounded-xl p-3" style={{ background: "rgba(58,28,58,0.02)", border: "1px solid rgba(58,28,58,0.05)" }}>
@@ -1009,35 +1009,35 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
           label="Win Rate"
           value={`${s.winRate}%`}
           sub={`${s.wins}W / ${s.losses}L / ${s.breakeven}BE`}
-          color={s.winRate >= 50 ? "#6E3D6E" : "var(--bloom-alert)"}
+          color={s.winRate >= 50 ? "#570D39" : "var(--bloom-alert)"}
           icon={Target}
         />
         <StatTile
           label="Total P&L"
           value={`${s.totalPnl >= 0 ? "+" : "-"}$${Math.abs(s.totalPnl).toFixed(2)}`}
           sub={`${s.totalTrades} trades`}
-          color={s.totalPnl >= 0 ? "#6E3D6E" : "var(--bloom-alert)"}
+          color={s.totalPnl >= 0 ? "#570D39" : "var(--bloom-alert)"}
           icon={TrendingUp}
         />
         <StatTile
           label="Profit Factor"
           value={s.profitFactor === Infinity ? "∞" : s.profitFactor.toFixed(2)}
           sub={s.profitFactor >= 1.5 ? "Strong edge" : s.profitFactor >= 1 ? "Slight edge" : "Negative edge"}
-          color={s.profitFactor >= 1.5 ? "#6E3D6E" : s.profitFactor >= 1 ? "#FACC15" : "var(--bloom-alert)"}
+          color={s.profitFactor >= 1.5 ? "#570D39" : s.profitFactor >= 1 ? "#FACC15" : "var(--bloom-alert)"}
           icon={Zap}
         />
         <StatTile
           label="Expectancy"
           value={`${expectancy >= 0 ? "+" : ""}$${Math.abs(expectancy).toFixed(2)}`}
           sub="Avg $/trade"
-          color={expectancy >= 0 ? "#6E3D6E" : "var(--bloom-alert)"}
+          color={expectancy >= 0 ? "#570D39" : "var(--bloom-alert)"}
           icon={ArrowUpRight}
         />
       </div>
 
       {/* Avg win vs avg loss */}
       <div className="grid grid-cols-2 gap-2">
-        <StatTile label="Avg Win" value={`+$${Math.abs(s.avgWin).toFixed(2)}`} color="#6E3D6E" />
+        <StatTile label="Avg Win" value={`+$${Math.abs(s.avgWin).toFixed(2)}`} color="#570D39" />
         <StatTile label="Avg Loss" value={`-$${Math.abs(s.avgLoss).toFixed(2)}`} color="var(--bloom-alert)" />
       </div>
 
@@ -1067,14 +1067,14 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
       {/* Duration & Discipline */}
       <div className="grid grid-cols-2 gap-2">
         {s.avgDuration != null && (
-          <StatTile label="Avg Duration" value={fmtDuration(s.avgDuration)} color="#6E3D6E" icon={Clock} />
+          <StatTile label="Avg Duration" value={fmtDuration(s.avgDuration)} color="#570D39" icon={Clock} />
         )}
         {s.avgDiscipline != null && (
           <StatTile
             label="Discipline"
             value={`${s.avgDiscipline}/100`}
             sub={s.avgDiscipline >= 70 ? "Consistent" : "Needs work"}
-            color={s.avgDiscipline >= 70 ? "#6E3D6E" : "#F59E0B"}
+            color={s.avgDiscipline >= 70 ? "#570D39" : "#F59E0B"}
             icon={ShieldCheck}
           />
         )}
@@ -1089,10 +1089,10 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
           <p className="text-[8px] uppercase tracking-wider text-primary font-bold mb-0.5">Current</p>
           {s.currentStreak > 0 ? (
             <>
-              <p className="text-lg font-bold" style={{ color: s.currentStreakType === "win" ? "#6E3D6E" : "var(--bloom-alert)" }}>
+              <p className="text-lg font-bold" style={{ color: s.currentStreakType === "win" ? "#570D39" : "var(--bloom-alert)" }}>
                 {s.currentStreak}
               </p>
-              <p className="text-[9px]" style={{ color: s.currentStreakType === "win" ? "#6E3D6E80" : "#EF444480" }}>
+              <p className="text-[9px]" style={{ color: s.currentStreakType === "win" ? "#570D3980" : "#EF444480" }}>
                 {s.currentStreakType === "win" ? "wins" : "losses"}
               </p>
             </>
@@ -1204,7 +1204,7 @@ function StatsView({ onShareStats }: { onShareStats?: (data: { winRate: number; 
                     className="h-full rounded-full"
                     style={{
                       width: `${(t.trades / s.topTickers[0].trades) * 100}%`,
-                      background: t.pnl >= 0 ? "#6E3D6E" : "var(--bloom-alert)",
+                      background: t.pnl >= 0 ? "#570D39" : "var(--bloom-alert)",
                     }}
                   />
                 </div>

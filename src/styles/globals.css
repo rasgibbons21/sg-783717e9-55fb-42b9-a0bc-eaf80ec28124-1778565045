@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -13,73 +13,75 @@
 @layer base {
   :root {
     color-scheme: light;
-    --radius: 0.75rem;
+    --radius: 1.25rem;
 
-    /* She Blooms Wealth (Dec 2026): warm cream, deep plum ink and buttons, pastel blocks,
-       sage for gains, brick red for losses, a little gold for sparkle. */
-    --bloom-ivory: #FBF6F2;
+    /* She Blooms Wealth brand (Dec 13 2026 upgrade): warm ivory, deep plum, pastel blocks, muted gold. */
+    --bloom-ivory: #FFF9F5;
     --bloom-paper: #FFFFFF;
     --bloom-paper-raised: #FFFDFB;
-    --bloom-ink: #3A1C3A;
-    --bloom-plum: #6E3D6E;
-    --bloom-muted: #76667A;
-    --bloom-rule: rgba(58, 28, 58, 0.09);
+    --bloom-ink: #321329;
+    --bloom-plum: #570D39;
+    --bloom-burgundy: #681943;
+    --bloom-soft-plum: #805174;
+    --bloom-muted: #745F6D;
+    --bloom-rule: rgba(50, 19, 41, 0.09);
     --bloom-sage: #3E7B4E;
     --bloom-sage-text: #2F6B3F;
     --bloom-sage-soft: rgba(62, 123, 78, 0.12);
     --bloom-blush: #E8A0B4;
+    --bloom-blush-pink: #FADDE1;
     --bloom-alert: #C2413B;
     --bloom-alert-soft: rgba(194, 65, 59, 0.10);
     --bloom-blush-text: var(--bloom-alert);
     --bloom-blush-soft: rgba(232, 160, 180, 0.22);
-    --bloom-gold: #E9B949;
-    --bloom-shadow: 0 1px 2px rgba(58, 28, 58, 0.04), 0 8px 24px -10px rgba(58, 28, 58, 0.12);
-    --bloom-shadow-lift: 0 2px 4px rgba(58, 28, 58, 0.06), 0 18px 40px -14px rgba(58, 28, 58, 0.2);
+    --bloom-gold: #E9B34C;
+    --bloom-shadow: 0 1px 2px rgba(50, 19, 41, 0.04), 0 8px 24px -10px rgba(50, 19, 41, 0.12);
+    --bloom-shadow-lift: 0 2px 4px rgba(50, 19, 41, 0.06), 0 18px 40px -14px rgba(50, 19, 41, 0.2);
 
     /* Pastel block colours. */
-    --tile-pink: #FADCE3;
-    --tile-mint: #DDEFD9;
-    --tile-butter: #FCEDC8;
-    --tile-lavender: #E9DDF5;
-    --tile-peach: #FBE2D9;
-    --tile-sky: #D7E7F7;
+    --tile-pink: #FADDE1;
+    --tile-mint: #E1EFDA;
+    --tile-butter: #FFF0C9;
+    --tile-lavender: #EBDCF7;
+    --tile-peach: #FFE2D7;
+    --tile-sky: #DCEAF6;
 
-    --background: 27 53% 97%;
-    --foreground: 300 35% 17%;
+    --background: 24 100% 98%;
+    --foreground: 317 45% 14%;
 
     --card: 0 0% 100%;
-    --card-foreground: 300 35% 17%;
+    --card-foreground: 317 45% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 300 35% 17%;
+    --popover-foreground: 317 45% 14%;
 
-    --primary: 300 29% 34%;
+    --primary: 324 74% 20%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 323 27% 94%;
-    --secondary-foreground: 300 35% 17%;
+    --secondary: 352 74% 92%;
+    --secondary-foreground: 317 45% 14%;
 
-    --muted: 323 27% 94%;
-    --muted-foreground: 288 9% 44%;
+    --muted: 340 40% 94%;
+    --muted-foreground: 320 10% 41%;
 
-    --accent: 300 29% 34% / 0.1;
-    --accent-foreground: 300 35% 17%;
+    --accent: 324 74% 20% / 0.08;
+    --accent-foreground: 317 45% 14%;
 
     --rose: 343 61% 77%;
-    --rose-foreground: 300 35% 17%;
+    --rose-foreground: 317 45% 14%;
 
     --destructive: 3 53% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 300 35% 17% / 0.09;
-    --input: 323 27% 94%;
-    --ring: 300 29% 34%;
+    --border: 317 45% 14% / 0.1;
+    --input: 340 40% 94%;
+    --ring: 324 74% 20%;
 
     --chart-1: 136 33% 36%;
-    --chart-2: 300 29% 34%;
+    --chart-2: 324 74% 20%;
     --chart-3: 3 53% 50%;
-    --chart-4: 288 9% 44%;
-    --chart-5: 42 78% 60%;
+    --chart-4: 320 10% 41%;
+    --chart-5: 39 79% 61%;
 
     /* Legacy tokens, remapped by role */
     --r-bg: var(--bloom-ivory);
@@ -104,19 +106,19 @@
     @apply border-border;
   }
   h1, h2 {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-weight: 600;
     letter-spacing: -0.015em;
   }
   h3 {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
   body {
     @apply bg-background text-foreground;
     background-color: var(--bloom-ivory);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -132,6 +134,11 @@
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+  /* Visible focus for keyboard users everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--bloom-plum);
+    outline-offset: 2px;
   }
   .scrollbar-hide {
     -ms-overflow-style: none;
@@ -191,6 +198,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Respect people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

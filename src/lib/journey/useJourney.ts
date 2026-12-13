@@ -4,9 +4,11 @@ import { supabase as typedClient } from "@/integrations/supabase/client";
 import { EMPTY_JOURNEY, normalizeJourney, type JourneyState } from "./logic";
 
 const db = typedClient as unknown as SupabaseClient;
+// Naming every column means an older table without the new columns reads as "not ready", so device progress is never overwritten.
+const COLUMNS = "user_id, answers, start_stage, done_steps, skipped_stages, skipped_steps, challenges_done, invest_path, last_step";
 const deviceKey = (userId: string | null) => `sbw-journey-${userId ?? "guest"}`;
 
-/** "account" once the journey_progress table exists; "device" keeps progress in this browser until then. */
+/** "account" once the journey_progress table (with its Dec 13 columns) exists; "device" keeps progress in this browser until then. */
 export type JourneySaveMode = "account" | "device";
 
 function readDevice(userId: string | null): JourneyState | null {
@@ -32,7 +34,10 @@ const toRow = (userId: string, s: JourneyState) => ({
   start_stage: s.startStage,
   done_steps: s.doneSteps,
   skipped_stages: s.skippedStages,
+  skipped_steps: s.skippedSteps,
   challenges_done: s.challengesDone,
+  invest_path: s.investPath,
+  last_step: s.lastStep,
   updated_at: new Date().toISOString(),
 });
 
@@ -50,7 +55,7 @@ export function useJourney(userId: string | null) {
       let next = device ?? EMPTY_JOURNEY;
       let nextMode: JourneySaveMode = "device";
       if (userId) {
-        const { data, error } = await db.from("journey_progress").select("*").eq("user_id", userId).maybeSingle();
+        const { data, error } = await db.from("journey_progress").select(COLUMNS).eq("user_id", userId).maybeSingle();
         if (!error) {
           nextMode = "account";
           if (data) next = normalizeJourney(data);

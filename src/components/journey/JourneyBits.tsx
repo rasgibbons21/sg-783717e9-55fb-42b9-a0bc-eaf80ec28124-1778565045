@@ -44,11 +44,11 @@ export function ProgressBar({ value, label }: { value: number; label?: string })
   );
 }
 
-const PETAL_COLORS = ["#E9A6C0", "#9FD3B5", "#F2D47E", "#B9A3E3"];
+const PETAL_COLORS = ["#F4B6C6", "#B9D8B0", "#F5D98C", "#F7B9A2", "#A9C8EA", "#CDB6EC"];
 
 /**
  * A flower that opens as steps are finished: a closed bud at 0, all twelve petals out at 1.
- * Petals take the colour of the stage they belong to.
+ * Petals use the stage colours in turn.
  */
 export function BloomFlower({ fraction, size = 120 }: { fraction: number; size?: number }) {
   const f = Math.max(0, Math.min(1, fraction));
@@ -71,14 +71,14 @@ export function BloomFlower({ fraction, size = 120 }: { fraction: number; size?:
             cy={stemTop - 16 - len / 2 + 9}
             rx={open ? 9 : 5}
             ry={len / 2 + 4}
-            fill={PETAL_COLORS[Math.floor(i / 3)]}
+            fill={PETAL_COLORS[i % PETAL_COLORS.length]}
             opacity={open ? 0.95 : 0.45}
             transform={`rotate(${angle} 60 ${stemTop - 16})`}
             style={{ transition: "all 600ms ease" }}
           />
         );
       })}
-      <circle cx={60} cy={stemTop - 16} r={f >= 1 ? 11 : 8} fill="#C9A227" style={{ transition: "all 600ms ease" }} />
+      <circle cx={60} cy={stemTop - 16} r={f >= 1 ? 11 : 8} fill="#E9B34C" style={{ transition: "all 600ms ease" }} />
     </svg>
   );
 }

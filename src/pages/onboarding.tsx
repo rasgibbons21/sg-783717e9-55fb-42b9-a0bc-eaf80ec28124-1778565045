@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Eye, EyeOff, Loader2, MailCheck } from "lucide-react";
+import { ArrowRight, Check, Circle, Eye, EyeOff, Loader2, MailCheck } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { RiskNote } from "@/components/RiskNote";
@@ -11,6 +11,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { authService } from "@/services/authService";
 import { trackLogin, trackSignup } from "@/lib/analytics";
 import { postAuthPath } from "@/lib/postAuthPath";
+import { rememberGoalPick } from "@/lib/journey/goalPick";
+import { friendlyAuthError, isValidEmail, passwordChecks, passwordOk } from "@/lib/authChecks";
 
 type Mode = "signup" | "login";
 
@@ -40,11 +42,14 @@ export default function SignUpPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [checkEmail, setCheckEmail] = useState(false);
+  const [touched, setTouched] = useState({ email: false, password: false });
+  const [resent, setResent] = useState<"idle" | "sending" | "sent">("idle");
   const submitLock = useRef(false);
 
   useEffect(() => {
     if (!router.isReady) return;
     if (router.query.mode === "login") setMode("login");
+    rememberGoalPick(router.query.goal);
     (async () => {
       const {
         data: { session },
@@ -59,8 +64,11 @@ export default function SignUpPage() {
     if (submitLock.current) return;
     setError(null);
 
+    setTouched({ email: true, password: true });
     if (mode === "signup" && !name.trim()) return setError("Please tell us your first name.");
-    if (mode === "signup" && password.length < 8) return setError("Please choose a password with at least 8 characters.");
+    if (!isValidEmail(email)) return setError("Please check your email address. It should look like name@example.com.");
+    if (mode === "signup" && !passwordOk(password)) return setError("Please choose a password that meets the checks below it.");
+    if (mode === "login" && !password) return setError("Please enter your password.");
     if (mode === "signup" && !accepted) return setError("Please accept the Terms and Privacy Policy to continue.");
 
     submitLock.current = true;
@@ -69,7 +77,7 @@ export default function SignUpPage() {
       if (mode === "signup") {
         const { user, error: signUpError } = await authService.signUp(email.trim(), password, name.trim());
         if (signUpError || !user) {
-          setError(signUpError?.message ?? "Something went wrong. Please try again.");
+          setError(friendlyAuthError(signUpError?.message, "signup"));
           return;
         }
         trackSignup("email");
@@ -86,7 +94,7 @@ export default function SignUpPage() {
 
       const { user, error: loginError } = await authService.signIn(email.trim(), password);
       if (loginError || !user) {
-        setError(loginError?.message ?? "We couldn't sign you in. Please try again.");
+        setError(friendlyAuthError(loginError?.message, "login"));
         return;
       }
       trackLogin("email");
@@ -120,6 +128,29 @@ export default function SignUpPage() {
                 We sent a link to <strong className="text-foreground">{email}</strong>. Tap it and Pansy will be waiting to start your
                 journey.
               </p>
+              <p className="mt-3 text-sm text-muted-foreground">Can&apos;t find it? Check your spam or promotions folder.</p>
+              <button
+                type="button"
+                disabled={resent !== "idle"}
+                onClick={async () => {
+                  setResent("sending");
+                  await supabase.auth.resend({ type: "signup", email: email.trim() });
+                  setResent("sent");
+                }}
+                className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-primary px-5 text-sm font-semibold text-primary disabled:opacity-60"
+              >
+                {resent === "sent" ? "Sent again" : resent === "sending" ? "Sending..." : "Send the link again"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCheckEmail(false);
+                  setMode("login");
+                }}
+                className="mt-3 block w-full text-sm text-muted-foreground underline underline-offset-2"
+              >
+                Already confirmed? Sign in
+              </button>
             </section>
           ) : (
             <>
@@ -137,7 +168,7 @@ export default function SignUpPage() {
               )}
               <section className="rounded-3xl bg-card p-6 shadow-[var(--bloom-shadow)]">
                 <h1 className="text-3xl font-semibold leading-tight text-foreground">
-                  {mode === "signup" ? "Create your account" : "Welcome back"}
+                  {mode === "signup" ? "Create Your Account" : "Welcome back"}
                 </h1>
                 <p className="mt-2 text-base text-muted-foreground">
                   {mode === "signup"
@@ -159,9 +190,16 @@ export default function SignUpPage() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
+                      onBlur={() => setTouched((t) => ({ ...t, email: true }))}
                       autoComplete="email"
+                      aria-invalid={touched.email && !isValidEmail(email)}
                       required
                     />
+                    {touched.email && email && !isValidEmail(email) && (
+                      <span className="mt-1 block text-sm font-normal text-[var(--bloom-alert)]">
+                        That doesn&apos;t look like an email address yet.
+                      </span>
+                    )}
                   </label>
                   <label className="block text-sm font-medium text-foreground">
                     Password
@@ -171,6 +209,8 @@ export default function SignUpPage() {
                         type={showPassword ? "text" : "password"}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        onBlur={() => setTouched((t) => ({ ...t, password: true }))}
+                        aria-describedby={mode === "signup" ? "password-checks" : undefined}
                         autoComplete={mode === "signup" ? "new-password" : "current-password"}
                         required
                       />
@@ -183,6 +223,18 @@ export default function SignUpPage() {
                         {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                       </button>
                     </span>
+                    {mode === "signup" && (
+                      <ul id="password-checks" className="mt-2 space-y-1 text-sm font-normal">
+                        {passwordChecks(password).map((c) => (
+                          <li
+                            key={c.label}
+                            className={`flex items-center gap-2 ${c.ok ? "text-[var(--bloom-sage-text)]" : "text-muted-foreground"}`}
+                          >
+                            {c.ok ? <Check className="h-4 w-4" /> : <Circle className="h-3.5 w-3.5" />} {c.label}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </label>
 
                   {mode === "signup" && (
@@ -223,7 +275,7 @@ export default function SignUpPage() {
                       <Loader2 className="h-5 w-5 animate-spin" />
                     ) : mode === "signup" ? (
                       <span className="flex items-center gap-2">
-                        Start my journey <ArrowRight className="h-4 w-4" />
+                        Start My Journey <ArrowRight className="h-4 w-4" />
                       </span>
                     ) : (
                       "Sign in"
@@ -240,7 +292,7 @@ export default function SignUpPage() {
                       setMode(mode === "signup" ? "login" : "signup");
                     }}
                   >
-                    {mode === "signup" ? "Already a member? Sign in" : "New here? Start free"}
+                    {mode === "signup" ? "Already a member? Sign in" : "New here? Create a free account"}
                   </button>
                   {mode === "login" && (
                     <Link href="/forgot-password" className="underline underline-offset-2">

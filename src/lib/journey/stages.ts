@@ -1,198 +1,499 @@
-import type { Tint } from "@/config/homeBlocks";
+/**
+ * The seven-stage journey with Pansy. Stage and task ids are stored in journey_progress, so never rename one;
+ * add new ids instead. Ids from the first four-stage journey (know-*, safety-*, debt-*, grow-*) are kept here so
+ * members who already ticked them keep their progress.
+ */
 
-export type StageId = "know" | "safety" | "debt" | "grow";
+export type StageId = "seed" | "roots" | "safety" | "debt" | "income" | "invest" | "bloom";
+export type InvestPath = "investing" | "trading";
+export type StageIcon = "seed" | "sprout" | "jar" | "card" | "briefcase" | "chart" | "flower";
 
 export interface JourneyStep {
   id: string;
   label: string;
-  /** What Pansy calls this step in a sentence, e.g. "finish your budget". */
+  /** How Pansy says it in a sentence, e.g. "add your recurring bills". */
   today: string;
   href: string;
   cta: string;
+  /** Rough minutes for the step, shown as "about 5 minutes". */
+  minutes: number;
 }
 
 export interface JourneyBadge {
   key: string;
   title: string;
-  emoji: string;
   description: string;
+}
+
+export interface StageExtra {
+  name: string;
+  body: string;
 }
 
 export interface JourneyStage {
   id: StageId;
   number: number;
-  emoji: string;
+  icon: StageIcon;
   title: string;
-  short: string;
-  tint: Tint;
-  tip: string;
+  theme: string;
+  /** Card background. */
+  bg: string;
+  /** Stage 7 uses a plum card with light text. */
+  dark?: boolean;
+  intro: string;
+  outcome: string;
+  reward: string;
   skippable: boolean;
   steps: JourneyStep[];
+  /** Stage 6 only: modules for each learning path, on top of `steps`. */
+  paths?: Record<InvestPath, JourneyStep[]>;
+  tools: { label: string; href: string }[];
+  extras?: { title: string; items: StageExtra[] };
   badge: JourneyBadge;
 }
 
+const ask = (question: string) => `/ask-pansy?q=${encodeURIComponent(question)}`;
+const lesson = (slug: string) => `/lessons/${slug}`;
+
+const step = (id: string, label: string, today: string, href: string, cta: string, minutes: number): JourneyStep => ({
+  id,
+  label,
+  today,
+  href,
+  cta,
+  minutes,
+});
+
 export const STAGES: JourneyStage[] = [
   {
-    id: "know",
+    id: "seed",
     number: 1,
-    emoji: "🌱",
-    title: "Know your money",
-    short: "Track what comes in and goes out",
-    tint: "pink",
-    tip: "Start with what comes in and what goes out.",
+    icon: "seed",
+    title: "Plant the Seed",
+    theme: "Understanding your financial situation",
+    bg: "var(--tile-pink)",
+    intro: "You don't have to have everything figured out today. Let's start by understanding where your money goes.",
+    outcome: "You'll know what comes in, what goes out and the one goal you're working towards.",
+    reward: "Your seed is planted and begins to germinate.",
     skippable: false,
     steps: [
-      { id: "know-income", label: "Add your monthly income", today: "add your income", href: "/budget/setup", cta: "Add my income" },
-      { id: "know-bills", label: "List your bills and spending", today: "list your bills", href: "/tools/bills", cta: "List my bills" },
-      { id: "know-budget", label: "Build your first budget", today: "finish your budget", href: "/budget", cta: "Build my budget" },
+      step("seed-assessment", "Complete your financial assessment", "finish your assessment", "/journey/start", "Open my assessment", 3),
+      step("seed-currency", "Select your preferred currency", "choose your currency", "/journey/start", "Choose my currency", 1),
+      step("seed-sources", "Identify your income sources", "list where your money comes from", "/budget/setup", "List my income", 3),
+      step("know-income", "Enter your income or use an example", "enter your income", "/budget/setup", "Enter my income", 3),
+      step("know-bills", "List essential expenses", "list your essential expenses", "/tools/bills", "List my bills", 5),
+      step("seed-flexible", "Identify flexible expenses", "spot your flexible expenses", "/budget", "Open my budget", 4),
+      step("seed-goal", "Set your first financial goal", "set your first goal", "/tools/savings-goal", "Set my goal", 3),
+      step("seed-snapshot", "Review your financial snapshot", "review your snapshot", "/budget", "See my snapshot", 3),
     ],
-    badge: { key: "stage-know", title: "Money Aware", emoji: "🌱", description: "Finished Know your money" },
+    tools: [
+      { label: "Income tracker", href: "/budget/setup" },
+      { label: "Expense tracker", href: "/budget" },
+      { label: "Financial assessment", href: "/journey/start" },
+      { label: "Goal creator", href: "/tools/savings-goal" },
+    ],
+    badge: { key: "stage-seed", title: "My First Step", description: "Finished Plant the Seed" },
+  },
+  {
+    id: "roots",
+    number: 2,
+    icon: "sprout",
+    title: "Grow Your Roots",
+    theme: "Budgeting and everyday money management",
+    bg: "var(--tile-mint)",
+    intro: "Every beautiful garden needs strong roots. Your budget is where we'll begin building yours.",
+    outcome: "You'll have a budget that fits your life and a simple way to keep it up to date.",
+    reward: "Your plant grows its first leaves.",
+    skippable: false,
+    steps: [
+      step("roots-learn", "Learn how budgeting works", "learn how budgeting works", ask("How does budgeting work, in simple terms?"), "Ask Pansy", 3),
+      step("know-budget", "Create your first budget", "create your budget", "/budget", "Build my budget", 8),
+      step("roots-method", "Choose a budgeting method", "choose a budgeting method", "/journey?task=roots-method", "See the methods", 4),
+      step("roots-recurring", "Add recurring bills", "add your recurring bills", "/tools/bills", "Add my bills", 3),
+      step("roots-calendar", "Create a bill payment calendar", "set your bill due dates", "/tools/bills", "Set due dates", 4),
+      step("roots-daily", "Record daily expenses", "record today's spending", "/budget", "Log spending", 2),
+      step("roots-optional", "Identify optional spending", "spot your optional spending", "/budget", "Review spending", 4),
+      step("roots-seven-day", "Complete a seven-day spending challenge", "keep up your seven-day spending check", "/budget#challenges", "See challenges", 5),
+      step("roots-review", "Review budget performance", "review how your budget did", "/budget", "Review my budget", 5),
+      step("roots-adjust", "Adjust the budget", "adjust your budget", "/budget/setup", "Adjust my budget", 4),
+    ],
+    tools: [
+      { label: "Budget planner", href: "/budget" },
+      { label: "Bill tracker", href: "/tools/bills" },
+      { label: "Budget setup", href: "/budget/setup" },
+    ],
+    extras: {
+      title: "Budgeting methods",
+      items: [
+        { name: "Custom budget", body: "Set your own amount for each category, based on your real bills and spending." },
+        { name: "Percentage-based", body: "Split income by percentages you choose, such as needs, wants and savings. Change any percentage to fit you." },
+        { name: "Zero-based", body: "Give every unit of income a job until nothing is left unassigned, including savings." },
+        { name: "Envelope budgeting", body: "Set a fixed amount for each spending area, and stop when that envelope is empty." },
+        { name: "Pay yourself first", body: "Move a savings amount you choose as soon as you're paid, then budget the rest. Any amount counts." },
+        { name: "Irregular income", body: "Budget from your lowest typical month, and save the extra from bigger months to smooth the gaps." },
+      ],
+    },
+    badge: { key: "stage-roots", title: "Budget Builder", description: "Finished Grow Your Roots" },
   },
   {
     id: "safety",
-    number: 2,
-    emoji: "🌿",
-    title: "Build a safety net",
-    short: "Set an emergency savings goal",
-    tint: "mint",
-    tip: "Small amounts add up. Let's give your money a soft place to land.",
+    number: 3,
+    icon: "jar",
+    title: "Build Your Safety Net",
+    theme: "Savings and emergency preparedness",
+    bg: "var(--tile-butter)",
+    intro: "Every little bit counts. Let's create a savings plan that fits your current situation.",
+    outcome: "You'll have a savings target, a schedule and a tracker for your emergency fund.",
+    reward: "Your plant grows stronger and adds more leaves.",
     skippable: false,
     steps: [
-      { id: "safety-goal", label: "Set an emergency savings goal", today: "set your emergency goal", href: "/tools/emergency-fund", cta: "Set my goal" },
-      { id: "safety-fund", label: "Start your emergency fund", today: "start your emergency fund", href: "/tools/savings-goal", cta: "Start my fund" },
-      { id: "safety-challenge", label: "Complete a savings challenge", today: "finish a savings challenge", href: "/budget#challenges", cta: "Pick a challenge" },
+      step("safety-learn", "Learn why emergency savings matter", "learn why a safety net matters", ask("Why does an emergency fund matter, and how big should mine be?"), "Ask Pansy", 3),
+      step("safety-goal", "Choose a personal savings target", "choose your savings target", "/tools/emergency-fund", "Set my target", 3),
+      step("safety-schedule", "Set a savings schedule", "set your savings schedule", "/tools/savings-goal", "Set my schedule", 3),
+      step("safety-fund", "Create an emergency fund tracker", "set up your emergency fund tracker", "/tools/emergency-fund", "Open the tracker", 3),
+      step("safety-contribution", "Record a contribution or practise with an example", "record a savings contribution", "/tools/savings-goal", "Record a contribution", 2),
+      step("safety-challenge", "Choose a savings challenge", "choose a savings challenge", "/budget#challenges", "Pick a challenge", 3),
+      step("safety-review", "Review progress", "review your savings progress", "/tools/emergency-fund", "Review progress", 3),
+      step("safety-adjust", "Adjust the target when necessary", "check your savings target still fits", "/tools/emergency-fund", "Adjust my target", 2),
     ],
-    badge: { key: "stage-safety", title: "Safety Net", emoji: "🌿", description: "Finished Build a safety net" },
+    tools: [
+      { label: "Emergency fund", href: "/tools/emergency-fund" },
+      { label: "Savings goal", href: "/tools/savings-goal" },
+      { label: "Savings challenges", href: "/budget#challenges" },
+    ],
+    extras: {
+      title: "Savings challenges",
+      items: [
+        { name: "Seven-day challenge", body: "Save any small amount you choose every day for a week." },
+        { name: "Thirty-day challenge", body: "One small saving action a day for a month, in your own currency and amounts." },
+        { name: "Fifty-two-week challenge", body: "Save a little each week and raise it gently, or keep it flat. You set the amounts." },
+        { name: "No-spend weekend", body: "Spend only on essentials for one weekend and move what you didn't spend to savings." },
+        { name: "Small-change challenge", body: "Put aside spare change or round-ups whenever you can." },
+        { name: "Custom challenge", body: "Pick your own amount, length and reason." },
+        { name: "Emergency fund challenge", body: "Work towards a first starter target, such as one week of essential bills." },
+      ],
+    },
+    badge: { key: "stage-safety", title: "Safety Net Starter", description: "Finished Build Your Safety Net" },
   },
   {
     id: "debt",
-    number: 3,
-    emoji: "🌷",
-    title: "Tackle debt",
-    short: "Choose a payoff plan or skip",
-    tint: "butter",
-    tip: "One debt at a time. Pick the plan that feels doable for you.",
+    number: 4,
+    icon: "card",
+    title: "Break Free From Debt",
+    theme: "Debt education and repayment planning",
+    bg: "var(--tile-peach)",
+    intro: "Debt can feel overwhelming. We'll take it one step at a time, without judgement.",
+    outcome: "You'll understand your debts and have a repayment plan you can follow.",
+    reward: "Your plant grows a stronger stem.",
     skippable: true,
     steps: [
-      { id: "debt-list", label: "List your debts", today: "list your debts", href: "/tools/debt-payoff", cta: "List my debts" },
-      { id: "debt-plan", label: "Choose a repayment plan", today: "choose your payoff plan", href: "/tools/debt-payoff", cta: "Choose my plan" },
-      { id: "debt-track", label: "Update your progress after a payment", today: "update your debt progress", href: "/tools/debt-payoff", cta: "Update my progress" },
+      step("debt-types", "Understand different types of debt", "learn the different types of debt", ask("What are the main types of debt and how are they different?"), "Ask Pansy", 4),
+      step("debt-list", "Enter outstanding balances", "enter your balances", "/tools/debt-payoff", "Enter my balances", 4),
+      step("debt-rates", "Record interest rates", "record your interest rates", "/tools/debt-payoff", "Add interest rates", 3),
+      step("debt-minimums", "Record minimum payments", "record your minimum payments", "/tools/debt-payoff", "Add minimum payments", 3),
+      step("debt-snowball", "Learn about the debt snowball method", "learn the snowball method", ask("How does the debt snowball method work?"), "Ask Pansy", 3),
+      step("debt-avalanche", "Learn about the debt avalanche method", "learn the avalanche method", ask("How does the debt avalanche method work?"), "Ask Pansy", 3),
+      step("debt-compare", "Compare repayment scenarios", "compare repayment plans", "/tools/debt-payoff", "Compare plans", 5),
+      step("debt-plan", "Create a repayment plan", "create your repayment plan", "/tools/debt-payoff", "Create my plan", 5),
+      step("debt-track", "Track payment progress", "update your debt progress", "/tools/debt-payoff", "Update progress", 2),
+      step("debt-schedule", "Review the repayment schedule", "review your repayment schedule", "/tools/debt-payoff", "Review schedule", 3),
     ],
-    badge: { key: "stage-debt", title: "Debt Tamer", emoji: "🌷", description: "Finished or skipped Tackle debt" },
+    tools: [{ label: "Debt payoff planner", href: "/tools/debt-payoff" }],
+    badge: { key: "stage-debt", title: "Debt Plan Champion", description: "Made a repayment plan, or have no debt" },
   },
   {
-    id: "grow",
-    number: 4,
-    emoji: "🌸",
-    title: "Grow your wealth",
-    short: "Learn the basics of investing",
-    tint: "lavender",
-    tip: "Now let's help your money grow, one lesson at a time.",
+    id: "income",
+    number: 5,
+    icon: "briefcase",
+    title: "Increase Your Income",
+    theme: "Income development and entrepreneurship",
+    bg: "var(--tile-sky)",
+    intro: "Let's explore your talents, your available time and opportunities to earn additional income.",
+    outcome: "You'll have one income idea researched, a plan to try it and a way to track what it brings in.",
+    reward: "Your flower grows its first bud.",
     skippable: false,
     steps: [
-      { id: "grow-hustle", label: "Explore a side hustle", today: "explore a side hustle", href: "/work-from-home", cta: "Explore side hustles" },
-      { id: "grow-invest", label: "Learn the basics of investing", today: "start an investing lesson", href: "/lessons", cta: "Start learning" },
-      { id: "grow-networth", label: "Track your net worth", today: "track your net worth", href: "/tools/net-worth", cta: "Track my net worth" },
+      step("income-skills", "Complete a skills assessment", "list your skills", ask("Help me list skills I could earn extra income from."), "Ask Pansy", 5),
+      step("income-interests", "Identify interests and available resources", "note your interests and time", ask("Help me work out how much time and what tools I have for a side hustle."), "Ask Pansy", 4),
+      step("grow-hustle", "Explore side hustle categories", "explore side hustle ideas", "/work-from-home", "Explore ideas", 5),
+      step("income-pick", "Select an opportunity to research", "pick one idea to research", "/work-from-home", "Pick an idea", 5),
+      step("income-costs", "Learn startup cost considerations", "learn about startup costs", ask("What startup costs should I think about before starting a side hustle?"), "Ask Pansy", 3),
+      step("income-plan", "Create an income development plan", "write your income plan", ask("Help me write a simple plan to start a side hustle."), "Ask Pansy", 6),
+      step("income-goal", "Set a realistic income goal", "set a realistic income goal", "/tools/savings-goal", "Set my goal", 3),
+      step("income-track", "Track income and related expenses", "track your side income", "/budget", "Track income", 3),
+      step("income-review", "Review results", "review how it's going", "/budget", "Review results", 3),
     ],
-    badge: { key: "stage-grow", title: "Wealth Grower", emoji: "🌸", description: "Finished Grow your wealth" },
+    tools: [
+      { label: "Work-from-home tutorials", href: "/work-from-home" },
+      { label: "Budget planner", href: "/budget" },
+    ],
+    badge: { key: "stage-income", title: "Income Explorer", description: "Finished Increase Your Income" },
+  },
+  {
+    id: "invest",
+    number: 6,
+    icon: "chart",
+    title: "Learn to Invest and Trade",
+    theme: "Financial market education",
+    bg: "var(--tile-lavender)",
+    intro: "Let's explore how financial markets work and build your understanding through education and practice.",
+    outcome: "You'll understand how markets work and finish one learning path, practising only with pretend money.",
+    reward: "Your flower begins to open.",
+    skippable: false,
+    steps: [step("invest-path", "Choose your learning path", "choose investing or trading", "/journey?task=invest-path", "Choose my path", 1)],
+    paths: {
+      investing: [
+        step("grow-invest", "What is investing?", "learn what investing is", lesson("how-the-stock-market-works"), "Start lesson", 6),
+        step("inv-saving", "Saving versus investing", "compare saving and investing", ask("What's the difference between saving and investing?"), "Ask Pansy", 4),
+        step("inv-stocks", "Understanding stocks", "learn how stocks work", lesson("stocks-and-etfs"), "Start lesson", 6),
+        step("inv-bonds", "Understanding bonds", "learn about bonds", ask("Explain bonds simply. How do they work and what are the risks?"), "Ask Pansy", 4),
+        step("inv-etfs", "Understanding ETFs", "learn about ETFs", lesson("stocks-and-etfs"), "Start lesson", 6),
+        step("inv-compound", "Compound growth", "learn about compound growth", ask("Explain compound growth with a simple example."), "Ask Pansy", 4),
+        step("inv-diversify", "Diversification", "learn about diversification", ask("What is diversification and why does it matter?"), "Ask Pansy", 4),
+        step("inv-risk", "Understanding market risk", "learn about market risk", lesson("risk-management-basics"), "Start lesson", 6),
+        step("inv-fees", "Investment fees and expenses", "learn about investment fees", ask("What fees can investing have and why do they matter over time?"), "Ask Pansy", 4),
+        step("inv-longterm", "Long-term investing principles", "learn long-term investing principles", ask("What are the key principles of long-term investing?"), "Ask Pansy", 4),
+        step("inv-retirement", "Retirement planning fundamentals", "learn retirement basics", ask("What are the basics of planning for retirement?"), "Ask Pansy", 5),
+        step("inv-simulated", "Understanding simulated portfolios", "try a practice portfolio", "/practice", "Open practice", 8),
+      ],
+      trading: [
+        step("trd-markets", "How financial markets work", "learn how markets work", lesson("how-the-stock-market-works"), "Start lesson", 6),
+        step("trd-vs-investing", "Trading versus investing", "compare trading and investing", ask("What's the difference between trading and investing?"), "Ask Pansy", 4),
+        step("trd-candles", "Understanding candlesticks", "learn to read candlesticks", lesson("candles-and-volume"), "Start lesson", 8),
+        step("trd-timeframes", "Understanding timeframes", "learn about timeframes", lesson("timeframes"), "Start lesson", 6),
+        step("trd-trends", "Trends and market direction", "learn about trends", lesson("trend-and-swings"), "Start lesson", 8),
+        step("trd-sr", "Support and resistance", "learn support and resistance", lesson("support-and-resistance"), "Start lesson", 8),
+        step("trd-structure", "Market structure", "learn market structure", lesson("break-of-structure"), "Start lesson", 8),
+        step("trd-volume", "Volume", "learn about volume", lesson("relative-volume"), "Start lesson", 6),
+        step("trd-liquidity", "Liquidity", "learn about liquidity", lesson("where-liquidity-rests"), "Start lesson", 8),
+        step("trd-fvg", "Fair value gaps", "learn fair value gaps", lesson("fair-value-gaps"), "Start lesson", 8),
+        step("trd-ob", "Order blocks", "learn order blocks", lesson("order-blocks"), "Start lesson", 8),
+        step("trd-risk", "Risk management", "learn risk management", lesson("risk-management-basics"), "Start lesson", 6),
+        step("trd-psychology", "Trading psychology", "learn trading psychology", lesson("trading-psychology"), "Start lesson", 6),
+        step("trd-plan", "Developing a trading plan", "build your trading plan", lesson("the-execution-checklist"), "Start lesson", 8),
+        step("trd-paper", "Paper trading", "try a practice trade", "/practice", "Open practice", 10),
+        step("trd-review", "Reviewing simulated performance", "review your practice results", "/journal", "Open my journal", 5),
+      ],
+    },
+    tools: [
+      { label: "Lessons", href: "/lessons" },
+      { label: "Practice with pretend money", href: "/practice" },
+      { label: "Glossary", href: "/glossary" },
+    ],
+    badge: { key: "stage-invest", title: "Market Skills Graduate", description: "Finished a learning path" },
+  },
+  {
+    id: "bloom",
+    number: 7,
+    icon: "flower",
+    title: "In Full Bloom",
+    theme: "Long-term financial confidence and continued education",
+    bg: "var(--bloom-plum)",
+    dark: true,
+    intro: "Look how far you've come. Let's continue building healthy financial habits and celebrating your progress.",
+    outcome: "You'll have a personal plan for the year ahead and habits that keep you growing.",
+    reward: "Your flower is in full bloom.",
+    skippable: false,
+    steps: [
+      step("grow-networth", "Create a net worth overview", "create your net worth overview", "/tools/net-worth", "Open net worth", 6),
+      step("bloom-goals-review", "Review financial goals", "review your goals", "/tools/savings-goal", "Review goals", 3),
+      step("bloom-savings-review", "Review savings progress", "review your savings", "/tools/emergency-fund", "Review savings", 3),
+      step("bloom-debt-review", "Review debt progress where applicable", "review your debt progress", "/tools/debt-payoff", "Review debt", 3),
+      step("bloom-retirement", "Explore retirement planning education", "explore retirement planning", ask("What should I learn about retirement planning?"), "Ask Pansy", 5),
+      step("bloom-longterm", "Learn about long-term financial planning", "learn long-term planning", ask("How do I make a long-term financial plan?"), "Ask Pansy", 5),
+      step("bloom-monthly", "Complete a monthly financial review", "do your monthly review", "/budget", "Start my review", 10),
+      step("bloom-new-goals", "Create new financial goals", "set new goals", "/tools/savings-goal", "Set new goals", 4),
+      step("bloom-challenge", "Select an advanced challenge", "pick an advanced challenge", "/budget#challenges", "Pick a challenge", 3),
+      step("bloom-plan", "Create a personal financial development plan", "write your development plan", ask("Help me write a personal financial development plan for the next year."), "Ask Pansy", 10),
+    ],
+    tools: [
+      { label: "Net worth tracker", href: "/tools/net-worth" },
+      { label: "All tools", href: "/tools" },
+    ],
+    badge: { key: "stage-bloom", title: "In Full Bloom", description: "Finished every stage" },
   },
 ];
 
 export const STAGE_IDS = STAGES.map((s) => s.id);
-export const STEP_IDS = STAGES.flatMap((s) => s.steps.map((step) => step.id));
-export const TOTAL_STEPS = STEP_IDS.length;
+
+/** Every step in every stage and path, for checking saved ids. */
+export const ALL_STEPS: JourneyStep[] = STAGES.flatMap((s) => [...s.steps, ...(s.paths ? [...s.paths.investing, ...s.paths.trading] : [])]);
+export const STEP_IDS = Array.from(new Set(ALL_STEPS.map((s) => s.id)));
 
 export function getStage(id: StageId): JourneyStage {
   return STAGES.find((s) => s.id === id) ?? STAGES[0];
 }
 
+export function findStep(stepId: string): { stage: JourneyStage; step: JourneyStep } | null {
+  for (const stage of STAGES) {
+    const all = [...stage.steps, ...(stage.paths ? [...stage.paths.investing, ...stage.paths.trading] : [])];
+    const hit = all.find((s) => s.id === stepId);
+    if (hit) return { stage, step: hit };
+  }
+  return null;
+}
+
+/** Stage ids from the first four-stage journey, mapped to where those members now start. */
+export const LEGACY_STAGE: Record<string, StageId> = { know: "seed", safety: "safety", debt: "debt", grow: "income" };
+
 export const EXTRA_BADGES: JourneyBadge[] = [
-  { key: "brave-start", title: "Brave Start", emoji: "💌", description: "Told Pansy about your money" },
-  { key: "first-step", title: "First Step", emoji: "👣", description: "Ticked off your first step" },
-  { key: "challenge", title: "Challenge Champ", emoji: "⭐", description: "Finished a weekly challenge" },
-  { key: "full-bloom", title: "Full Bloom", emoji: "🌺", description: "Finished all four stages" },
+  { key: "brave-start", title: "Brave Start", description: "Told Pansy about your money" },
+  { key: "first-step", title: "First Task", description: "Finished your first task" },
+  { key: "challenge", title: "Challenge Champ", description: "Finished a weekly challenge" },
 ];
 
 export const WEEKLY_CHALLENGES = [
   "Have one no-spend day this week.",
-  "Move $10 into savings, or any amount that feels right.",
+  "Move a small amount into savings, any amount that feels right.",
   "Check every bill's due date and write them down.",
   "Cancel one subscription you don't use.",
   "Pack lunch three times this week.",
   "Write down every purchase for three days.",
   "Sell or give away one thing you no longer need.",
-  "Read one short investing lesson.",
+  "Read one short money lesson.",
 ];
 
 // ---- Assessment ----
 
-export type AnswerKey = "struggle" | "savings" | "debt" | "income" | "invested" | "goal";
+export type HelpTopic =
+  | "money"
+  | "saving"
+  | "debt"
+  | "bills"
+  | "income"
+  | "hustle"
+  | "invest"
+  | "trade"
+  | "retirement"
+  | "everything"
+  | "unsure";
+
+export interface Answers {
+  help: HelpTopic[];
+  situation: string | null;
+  experience: string | null;
+  /** ISO 4217 code, e.g. "JMD". */
+  currency: string | null;
+  incomeFrequency: string | null;
+  time: string | null;
+  goal: string | null;
+  /** Her own words, when she wrote her goal herself. */
+  goalCustom: string | null;
+}
+
+export type QuestionKey = "help" | "situation" | "experience" | "currency" | "incomeFrequency" | "time" | "goal";
 
 export interface Question {
-  key: AnswerKey;
+  key: QuestionKey;
   text: string;
+  multi?: boolean;
+  skippable: boolean;
   options: { value: string; label: string }[];
 }
 
+export const CURRENCIES = ["USD", "JMD", "CAD", "GBP", "EUR", "AUD", "TTD", "BBD", "NGN", "GHS", "KES", "ZAR", "INR", "NZD"];
+
 export const QUESTIONS: Question[] = [
   {
-    key: "struggle",
-    text: "What is your biggest financial struggle?",
+    key: "help",
+    text: "What would you like help with?",
+    multi: true,
+    skippable: false,
     options: [
-      { value: "month", label: "Making money last the month" },
-      { value: "saving", label: "Saving anything at all" },
-      { value: "debt", label: "Paying off debt" },
-      { value: "earning", label: "Not earning enough" },
-      { value: "start", label: "Not knowing where to start" },
+      { value: "money", label: "Managing my money" },
+      { value: "saving", label: "Saving more money" },
+      { value: "debt", label: "Getting out of debt" },
+      { value: "bills", label: "Paying my bills on time" },
+      { value: "income", label: "Increasing my income" },
+      { value: "hustle", label: "Starting a side hustle" },
+      { value: "invest", label: "Learning to invest" },
+      { value: "trade", label: "Learning to trade" },
+      { value: "retirement", label: "Preparing for retirement" },
+      { value: "everything", label: "Improving everything" },
+      { value: "unsure", label: "I'm unsure where to start" },
     ],
   },
   {
-    key: "savings",
-    text: "Do you currently have savings?",
+    key: "situation",
+    text: "How would you describe your current financial situation?",
+    skippable: true,
     options: [
-      { value: "none", label: "Not yet" },
-      { value: "little", label: "A little" },
-      { value: "months", label: "A few months of bills" },
+      { value: "paycheque", label: "I live from paycheque to paycheque" },
+      { value: "bills", label: "I struggle to manage my bills" },
+      { value: "debt", label: "I have outstanding debt" },
+      { value: "savings", label: "I have some savings" },
+      { value: "comfortable", label: "I am financially comfortable" },
+      { value: "ready-invest", label: "I am ready to learn about investing" },
     ],
   },
   {
-    key: "debt",
-    text: "Are you struggling with debt?",
+    key: "experience",
+    text: "How much experience do you have with money management?",
+    skippable: true,
     options: [
-      { value: "stressful", label: "Yes, it's stressful" },
-      { value: "manageable", label: "Some, but it's manageable" },
-      { value: "none", label: "No, I'm debt-free" },
+      { value: "beginner", label: "Complete beginner" },
+      { value: "basics", label: "I understand the basics" },
+      { value: "budget", label: "I already manage a budget" },
+      { value: "investing", label: "I have experience with investing" },
+      { value: "experienced", label: "I am an experienced learner" },
     ],
   },
   {
-    key: "income",
-    text: "Do you want to earn additional income?",
+    key: "currency",
+    text: "What currency do you primarily use?",
+    skippable: true,
+    options: CURRENCIES.map((c) => ({ value: c, label: c })),
+  },
+  {
+    key: "incomeFrequency",
+    text: "How often do you receive income?",
+    skippable: true,
     options: [
-      { value: "yes", label: "Yes, as soon as I can" },
-      { value: "later", label: "Maybe later" },
-      { value: "no", label: "Not right now" },
+      { value: "weekly", label: "Weekly" },
+      { value: "biweekly", label: "Every two weeks" },
+      { value: "semimonthly", label: "Twice monthly" },
+      { value: "monthly", label: "Monthly" },
+      { value: "irregular", label: "Irregular income" },
+      { value: "none", label: "No regular income" },
     ],
   },
   {
-    key: "invested",
-    text: "Have you ever invested?",
+    key: "time",
+    text: "How much time can you dedicate to your financial journey?",
+    skippable: true,
     options: [
-      { value: "never", label: "Never" },
-      { value: "little", label: "A little" },
-      { value: "regular", label: "Yes, regularly" },
+      { value: "5", label: "5 minutes daily" },
+      { value: "10", label: "10 minutes daily" },
+      { value: "15", label: "15 minutes daily" },
+      { value: "30", label: "30 minutes daily" },
+      { value: "own-pace", label: "At my own pace" },
     ],
   },
   {
     key: "goal",
     text: "What is your biggest financial goal?",
+    skippable: true,
     options: [
-      { value: "control", label: "Feel in control of my budget" },
+      { value: "control", label: "Feel in control of my money" },
+      { value: "bills", label: "Pay my bills on time, every time" },
       { value: "emergency", label: "Build an emergency fund" },
       { value: "debtfree", label: "Become debt-free" },
       { value: "earn", label: "Earn more money" },
       { value: "invest", label: "Start investing" },
+      { value: "home", label: "Save for a home" },
+      { value: "retire", label: "Retire comfortably" },
+      { value: "own", label: "Something else (I'll write it)" },
     ],
   },
 ];
 
-export type Answers = Record<AnswerKey, string>;
+export const EMPTY_ANSWERS: Answers = {
+  help: [],
+  situation: null,
+  experience: null,
+  currency: null,
+  incomeFrequency: null,
+  time: null,
+  goal: null,
+  goalCustom: null,
+};

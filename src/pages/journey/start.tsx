@@ -1,42 +1,152 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, Loader2 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { PansySays, ProgressBar } from "@/components/journey/JourneyBits";
-import { TINT_BG } from "@/config/homeBlocks";
+import { StageIcon } from "@/components/journey/StageIcon";
 import { useSubscription } from "@/contexts/SubscriptionContext";
-import { applyAnswers, recommendReason, recommendStart } from "@/lib/journey/logic";
-import { QUESTIONS, getStage, type AnswerKey, type Answers } from "@/lib/journey/stages";
+import { applicableSteps, applyAnswers, firstSteps, matchingStages, recommendReason, setStartStage } from "@/lib/journey/logic";
+import {
+  EMPTY_ANSWERS,
+  QUESTIONS,
+  STAGES,
+  getStage,
+  type Answers,
+  type HelpTopic,
+  type QuestionKey,
+  type StageId,
+} from "@/lib/journey/stages";
+import { GOAL_PICK_KEY } from "@/lib/journey/goalPick";
 import { useJourney } from "@/lib/journey/useJourney";
+
+const DRAFT_KEY = "sbw-journey-draft";
+
+/** Homepage goal cards map onto the first question's answers. */
+const GOAL_TO_HELP: Record<string, HelpTopic> = { manage: "money", debt: "debt", save: "saving", invest: "invest" };
+
+interface Draft {
+  index: number;
+  answers: Answers;
+}
+
+function readDraft(): Draft | null {
+  try {
+    const raw = window.localStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw) as Draft;
+    if (typeof d.index !== "number" || !d.answers || !Array.isArray(d.answers.help)) return null;
+    return { index: Math.max(0, Math.min(QUESTIONS.length - 1, d.index)), answers: { ...EMPTY_ANSWERS, ...d.answers } };
+  } catch {
+    return null;
+  }
+}
+
+const PROMPTS: Record<QuestionKey, string> = {
+  help: "I'm so happy you're here! Let's create a financial journey that works for you. Pick as many as you like.",
+  situation: "Thank you. There are no wrong answers here.",
+  experience: "That helps me pitch things at the right level.",
+  currency: "I'll show amounts in the currency you use.",
+  incomeFrequency: "This helps me plan around your paydays.",
+  time: "Small steps count. Any amount of time is enough.",
+  goal: "Last one. What would make the biggest difference for you?",
+};
 
 export default function JourneyStartPage() {
   const router = useRouter();
   const { userId, userName, isLoggedIn, isLoading } = useSubscription();
-  const { loaded, update } = useJourney(userId);
+  const { state, loaded, update } = useJourney(userId);
   const [index, setIndex] = useState(0);
-  const [picked, setPicked] = useState<Partial<Answers>>({});
+  const [answers, setAnswers] = useState<Answers>(EMPTY_ANSWERS);
+  const [finished, setFinished] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [otherCurrency, setOtherCurrency] = useState("");
   const firstName = userName?.trim().split(/\s+/)[0] ?? null;
 
-  const finished = index >= QUESTIONS.length;
-  const answers = finished ? (picked as Answers) : null;
-  const start = answers ? getStage(recommendStart(answers)) : null;
+  // Resume a half-finished assessment, or start from the goal she picked on the homepage.
+  useEffect(() => {
+    const draft = readDraft();
+    if (draft) {
+      setIndex(draft.index);
+      setAnswers(draft.answers);
+      return;
+    }
+    try {
+      const goal = window.localStorage.getItem(GOAL_PICK_KEY);
+      const topic = goal ? GOAL_TO_HELP[goal] : undefined;
+      if (topic) setAnswers((a) => ({ ...a, help: [topic] }));
+    } catch {
+      /* private mode: start fresh */
+    }
+  }, []);
 
-  const choose = (key: AnswerKey, value: string) => {
-    setPicked((p) => ({ ...p, [key]: value }));
-    setIndex((i) => i + 1);
+  useEffect(() => {
+    if (finished) return;
+    try {
+      window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ index, answers }));
+    } catch {
+      /* ignore */
+    }
+  }, [index, answers, finished]);
+
+  const q = QUESTIONS[index];
+  const value = q ? answers[q.key] : null;
+
+  const set = (key: QuestionKey, v: string) =>
+    setAnswers((a) => ({ ...a, [key]: v, ...(key === "goal" && v !== "own" ? { goalCustom: null } : {}) }));
+  const toggleHelp = (v: HelpTopic) =>
+    setAnswers((a) => ({ ...a, help: a.help.includes(v) ? a.help.filter((h) => h !== v) : [...a.help, v] }));
+
+  const finish = (final: Answers) => {
+    update((s) => applyAnswers(s, final));
+    try {
+      window.localStorage.removeItem(DRAFT_KEY);
+      window.localStorage.removeItem(GOAL_PICK_KEY);
+    } catch {
+      /* ignore */
+    }
+    setFinished(true);
+    window.scrollTo({ top: 0 });
   };
 
-  const begin = () => {
-    if (!answers) return;
-    update((s) => applyAnswers(s, answers));
-    void router.push("/journey");
+  const next = () => {
+    if (index < QUESTIONS.length - 1) setIndex((i) => i + 1);
+    else finish(answers);
+  };
+  const skip = () => {
+    if (!q) return;
+    const cleared = { ...answers, [q.key]: null, ...(q.key === "goal" ? { goalCustom: null } : {}) };
+    setAnswers(cleared);
+    if (index < QUESTIONS.length - 1) setIndex((i) => i + 1);
+    else finish(cleared);
+  };
+
+  const canContinue = !q
+    ? false
+    : q.key === "help"
+      ? answers.help.length > 0
+      : q.key === "goal" && value === "own"
+        ? Boolean(answers.goalCustom?.trim())
+        : Boolean(value);
+
+  const start = state.startStage ? getStage(state.startStage) : null;
+  const others = useMemo(
+    () => (state.answers ? matchingStages(state.answers).filter((id) => id !== state.startStage) : []),
+    [state.answers, state.startStage],
+  );
+
+  const choose = (id: StageId) => {
+    update((s) => setStartStage(s, id));
+    setPicking(false);
   };
 
   return (
     <>
-      <SEO title="Start your journey - She Blooms Wealth" description="Answer six quick questions and Pansy will suggest where to start." />
+      <SEO
+        title="Start your journey - She Blooms Wealth"
+        description="Answer seven quick questions and Pansy will suggest where to start."
+      />
       <Layout>
         <div className="mx-auto max-w-xl space-y-5 px-4 py-6">
           {isLoading || (isLoggedIn && !loaded) ? (
@@ -45,79 +155,233 @@ export default function JourneyStartPage() {
             </div>
           ) : !isLoggedIn ? (
             <div className="space-y-4">
-              <PansySays>Create a free account first, then I'll ask you a few quick questions.</PansySays>
-              <Link href="/onboarding" className="flex h-12 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground">
-                Start my journey
+              <PansySays>Create a free account first, then I&apos;ll ask you a few quick questions.</PansySays>
+              <Link
+                href="/onboarding"
+                className="flex h-12 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground"
+              >
+                Start My Free Journey
               </Link>
             </div>
-          ) : !finished ? (
+          ) : !finished && q ? (
             <>
-              <PansySays>
-                {index === 0
-                  ? `${firstName ? `Hi ${firstName}! ` : ""}Let's get to know your money. There are no wrong answers, and your answers stay private to your account.`
-                  : "Thank you. Next one:"}
-              </PansySays>
-              <ProgressBar value={index / QUESTIONS.length} label={`Question ${index + 1} of ${QUESTIONS.length}`} />
+              <ProgressBar value={(index + 1) / QUESTIONS.length} label={`Question ${index + 1} of ${QUESTIONS.length}`} />
+              <PansySays>{index === 0 && firstName ? `Hi ${firstName}! ${PROMPTS.help}` : PROMPTS[q.key]}</PansySays>
               <section className="rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]">
-                <h1 className="text-2xl leading-tight text-foreground">{QUESTIONS[index].text}</h1>
-                <div className="mt-4 space-y-2">
-                  {QUESTIONS[index].options.map((o) => (
-                    <button
-                      key={o.value}
-                      type="button"
-                      onClick={() => choose(QUESTIONS[index].key, o.value)}
-                      className={`w-full rounded-2xl border px-4 py-3 text-left text-base text-foreground transition hover:border-primary ${
-                        picked[QUESTIONS[index].key] === o.value ? "border-primary bg-accent" : "border-border"
-                      }`}
-                    >
-                      {o.label}
-                    </button>
-                  ))}
-                </div>
+                <h1 className="text-2xl leading-tight text-foreground">{q.text}</h1>
+                {q.key === "currency" ? (
+                  <>
+                    <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                      {q.options.map((o) => (
+                        <OptionButton key={o.value} selected={value === o.value} onClick={() => set("currency", o.value)} center>
+                          {o.label}
+                        </OptionButton>
+                      ))}
+                    </div>
+                    <label className="mt-3 block text-sm text-muted-foreground">
+                      Another currency (3-letter code)
+                      <input
+                        value={otherCurrency}
+                        maxLength={3}
+                        onChange={(e) => {
+                          const code = e.target.value.toUpperCase().replace(/[^A-Z]/g, "");
+                          setOtherCurrency(code);
+                          if (code.length === 3) set("currency", code);
+                        }}
+                        className="mt-1 h-12 w-full rounded-2xl border border-border bg-background px-4 text-base uppercase text-foreground"
+                        placeholder="e.g. XCD"
+                        aria-label="Other currency code"
+                      />
+                    </label>
+                  </>
+                ) : (
+                  <div className="mt-4 space-y-2">
+                    {q.options.map((o) =>
+                      q.key === "help" ? (
+                        <OptionButton
+                          key={o.value}
+                          selected={answers.help.includes(o.value as HelpTopic)}
+                          onClick={() => toggleHelp(o.value as HelpTopic)}
+                          multi
+                        >
+                          {o.label}
+                        </OptionButton>
+                      ) : (
+                        <OptionButton key={o.value} selected={value === o.value} onClick={() => set(q.key, o.value)}>
+                          {o.label}
+                        </OptionButton>
+                      ),
+                    )}
+                    {q.key === "goal" && value === "own" && (
+                      <input
+                        autoFocus
+                        value={answers.goalCustom ?? ""}
+                        maxLength={120}
+                        onChange={(e) => setAnswers((a) => ({ ...a, goalCustom: e.target.value }))}
+                        className="h-12 w-full rounded-2xl border border-border bg-background px-4 text-base text-foreground"
+                        placeholder="In your own words"
+                        aria-label="Your goal in your own words"
+                      />
+                    )}
+                  </div>
+                )}
               </section>
-              {index > 0 && (
-                <button type="button" onClick={() => setIndex((i) => i - 1)} className="inline-flex items-center gap-1 text-sm text-muted-foreground">
-                  <ArrowLeft className="h-4 w-4" /> Back
-                </button>
-              )}
+
+              <button
+                type="button"
+                onClick={next}
+                disabled={!canContinue}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-50"
+              >
+                {index === QUESTIONS.length - 1 ? "See my journey" : "Continue"} <ArrowRight className="h-4 w-4" />
+              </button>
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                {index > 0 ? (
+                  <button type="button" onClick={() => setIndex((i) => i - 1)} className="inline-flex min-h-[44px] items-center gap-1">
+                    <ArrowLeft className="h-4 w-4" /> Back
+                  </button>
+                ) : (
+                  <span />
+                )}
+                {q.skippable && (
+                  <button type="button" onClick={skip} className="min-h-[44px] underline underline-offset-2">
+                    {q.key === "situation" ? "I'd prefer not to say" : "Skip this question"}
+                  </button>
+                )}
+              </div>
+              <p className="text-center text-xs text-muted-foreground">
+                Your answers are saved as you go, so you can come back and finish later.
+              </p>
             </>
           ) : (
             start &&
-            answers && (
+            state.answers && (
               <>
+                <h1 className="text-3xl leading-tight text-foreground">Your Financial Journey Is Ready!</h1>
                 <PansySays>
-                  Thank you for sharing{firstName ? `, ${firstName}` : ""}. I suggest we start with{" "}
-                  <strong>{start.title.toLowerCase()}</strong>. {recommendReason(answers, start.id)}
+                  {firstName ? `${firstName}, b` : "B"}ased on what you&apos;ve shared, I recommend starting with{" "}
+                  <strong>{start.title}</strong>. {recommendReason(state.answers, start.id)}
                 </PansySays>
-                <section className="rounded-3xl p-5" style={{ background: TINT_BG[start.tint] }}>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    Stage {start.number} • Your starting point
-                  </p>
-                  <p className="mt-1 text-2xl text-foreground">
-                    {start.emoji} {start.title}
-                  </p>
-                  <ul className="mt-3 space-y-1 text-base text-foreground">
-                    {start.steps.map((s) => (
-                      <li key={s.id}>• {s.label}</li>
-                    ))}
-                  </ul>
+
+                <section className="rounded-3xl p-5 shadow-[var(--bloom-shadow)]" style={{ background: start.bg }}>
+                  <div className={`flex items-center gap-3 ${start.dark ? "text-white" : "text-foreground"}`}>
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-card">
+                      <StageIcon name={start.icon} size={42} />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide opacity-80">Stage {start.number} · Your starting point</p>
+                      <p className="font-serif text-2xl font-semibold leading-tight">{start.title}</p>
+                    </div>
+                  </div>
+                  <div className="mt-4 rounded-2xl bg-card p-4 text-foreground">
+                    <p className="text-sm font-semibold">Your first 3 tasks</p>
+                    <ol className="mt-2 space-y-1 text-base">
+                      {firstSteps(state, start).map((s, i) => (
+                        <li key={s.id}>
+                          {i + 1}. {s.label}
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
+                      <Clock className="h-4 w-4" /> About {applicableSteps(state, start).reduce((m, s) => m + s.minutes, 0)} minutes for the
+                      whole stage, at your own pace
+                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      <strong className="text-foreground">What you&apos;ll gain:</strong> {start.outcome}
+                    </p>
+                  </div>
                 </section>
+
+                {others.length > 0 && (
+                  <p className="text-sm text-muted-foreground">
+                    Also a good fit for you later: {others.map((id) => getStage(id).title).join(", ")}. Every stage stays open, so you can
+                    explore any of them.
+                  </p>
+                )}
+
                 <button
                   type="button"
-                  onClick={begin}
+                  onClick={() => {
+                    const first = firstSteps(state, start, 1)[0];
+                    void router.push(first ? `/journey?task=${first.id}` : "/journey");
+                  }}
                   className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground"
                 >
-                  Start my journey <ArrowRight className="h-4 w-4" />
+                  Begin My First Step <ArrowRight className="h-4 w-4" />
                 </button>
-                <button type="button" onClick={() => setIndex(QUESTIONS.length - 1)} className="inline-flex items-center gap-1 text-sm text-muted-foreground">
-                  <ArrowLeft className="h-4 w-4" /> Change an answer
-                </button>
-                <p className="text-xs text-muted-foreground">Pansy's suggestions are for learning and planning, not financial advice.</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    href="/journey"
+                    className="flex min-h-[48px] items-center justify-center rounded-full border-2 border-primary px-3 text-center text-sm font-semibold text-primary"
+                  >
+                    Explore All Stages
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setPicking((p) => !p)}
+                    className="min-h-[48px] rounded-full bg-secondary px-3 text-sm font-semibold text-foreground"
+                  >
+                    Change My Starting Point
+                  </button>
+                </div>
+
+                {picking && (
+                  <div className="space-y-2 rounded-3xl bg-card p-4 shadow-[var(--bloom-shadow)]">
+                    <p className="text-sm font-semibold text-foreground">Where would you like to start?</p>
+                    {STAGES.map((s) => (
+                      <OptionButton key={s.id} selected={s.id === start.id} onClick={() => choose(s.id)}>
+                        <span className="flex items-center gap-3">
+                          <StageIcon name={s.icon} size={28} />
+                          Stage {s.number}: {s.title}
+                        </span>
+                      </OptionButton>
+                    ))}
+                  </div>
+                )}
+
+                <p className="text-xs text-muted-foreground">
+                  Pansy is an AI companion. Her suggestions are for learning and planning, not financial advice.
+                </p>
               </>
             )
           )}
         </div>
       </Layout>
     </>
+  );
+}
+
+function OptionButton({
+  selected,
+  onClick,
+  children,
+  multi,
+  center,
+}: {
+  selected: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+  multi?: boolean;
+  center?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      role={multi ? "checkbox" : "radio"}
+      aria-checked={selected}
+      onClick={onClick}
+      className={`flex min-h-[48px] w-full items-center gap-3 rounded-2xl border-2 px-4 py-2 text-base text-foreground transition ${
+        center ? "justify-center" : "text-left"
+      } ${selected ? "border-primary bg-accent" : "border-border hover:border-primary/50"}`}
+    >
+      {multi && (
+        <span
+          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
+        >
+          {selected && <Check className="h-3.5 w-3.5" />}
+        </span>
+      )}
+      <span className="min-w-0 flex-1">{children}</span>
+    </button>
   );
 }

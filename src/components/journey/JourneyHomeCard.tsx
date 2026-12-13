@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { BloomFlower, PansyAvatar, ProgressBar } from "@/components/journey/JourneyBits";
+import { ArrowRight, Clock } from "lucide-react";
+import { BloomFlower, PansyAvatar } from "@/components/journey/JourneyBits";
+import { StageIcon } from "@/components/journey/StageIcon";
 import { useSubscription } from "@/contexts/SubscriptionContext";
-import { bloomFraction, completedStages, hasStarted, nextStep, pansyMessage } from "@/lib/journey/logic";
+import { bloomFraction, hasStarted, nextStep, pansyMessage, stageProgress } from "@/lib/journey/logic";
 import { STAGES } from "@/lib/journey/stages";
 import { useJourney } from "@/lib/journey/useJourney";
 
-/** The My Journey card at the top of the signed-in home page. */
+/** The Continue My Journey card at the top of the signed-in home page. It always opens the exact next task. */
 export function JourneyHomeCard() {
   const { userId, userName } = useSubscription();
   const { state, loaded } = useJourney(userId);
@@ -14,35 +15,51 @@ export function JourneyHomeCard() {
   if (!loaded) return <div className="h-40 animate-pulse rounded-3xl bg-card" aria-hidden />;
 
   const started = hasStarted(state);
-  const stagesDone = completedStages(state);
   const next = nextStep(state);
-  const href = state.answers ? "/journey" : "/journey/start";
+  const p = next ? stageProgress(state, next.stage) : null;
+  const href = !state.answers ? "/journey/start" : next ? `/journey?task=${next.step.id}` : "/journey";
 
   return (
     <section className="rounded-3xl bg-primary p-5 text-primary-foreground shadow-[var(--bloom-shadow)]">
       <div className="flex items-start gap-3">
         <PansyAvatar size={52} />
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wide opacity-80">My journey</p>
+          <p className="text-xs font-semibold uppercase tracking-wide opacity-80">{started ? "Continue my journey" : "My journey"}</p>
           <p className="mt-1 text-base leading-snug">{pansyMessage(state, firstName)}</p>
         </div>
         {started && <BloomFlower fraction={bloomFraction(state)} size={48} />}
       </div>
-      {started && (
-        <div className="mt-4 rounded-2xl bg-card p-3 text-foreground">
-          <ProgressBar value={bloomFraction(state)} label={`${stagesDone} of ${STAGES.length} stages complete`} />
-          {next && (
-            <p className="mt-1 text-sm text-foreground">
-              Next: {next.stage.emoji} {next.step.label}
-            </p>
-          )}
+      {started && next && p && (
+        <div className="mt-4 rounded-2xl bg-card p-4 text-foreground">
+          <div className="flex items-center gap-3">
+            <StageIcon name={next.stage.icon} size={36} />
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Stage {next.stage.number} of {STAGES.length}
+              </p>
+              <p className="font-serif text-lg font-semibold leading-tight">{next.stage.title}</p>
+            </div>
+            <span className="text-sm font-semibold text-primary">{p.pct}%</span>
+          </div>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary" aria-hidden>
+            <div className="h-full rounded-full bg-primary" style={{ width: `${p.pct}%` }} />
+          </div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            You&apos;ve completed {p.done} of {p.total} steps.
+          </p>
+          <p className="mt-1 text-sm">
+            <strong>Next:</strong> {next.step.label}
+          </p>
+          <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+            <Clock className="h-3.5 w-3.5" /> About {next.step.minutes} {next.step.minutes === 1 ? "minute" : "minutes"}
+          </p>
         </div>
       )}
       <Link
         href={href}
         className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-card font-semibold text-foreground"
       >
-        {started ? "Continue my journey" : "Start my journey"} <ArrowRight className="h-4 w-4" />
+        {!state.answers ? "Start My Journey" : next ? "Continue My Journey" : "See my journey"} <ArrowRight className="h-4 w-4" />
       </Link>
     </section>
   );
