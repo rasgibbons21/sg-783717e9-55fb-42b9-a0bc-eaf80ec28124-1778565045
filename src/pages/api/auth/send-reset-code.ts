@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { resend } from "@/lib/resend";
+import { findAuthUserByEmail } from "@/lib/auth/authUsers";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -16,10 +17,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   const normalizedEmail = email.toLowerCase().trim();
 
-  const { data: users } = await supabaseAdmin.auth.admin.listUsers();
-  const user = (users?.users ?? []).find(
-    (u: any) => u.email?.toLowerCase() === normalizedEmail
-  );
+  const user = await findAuthUserByEmail(supabaseAdmin, normalizedEmail);
 
   if (!user) {
     return res.status(200).json({ sent: true });

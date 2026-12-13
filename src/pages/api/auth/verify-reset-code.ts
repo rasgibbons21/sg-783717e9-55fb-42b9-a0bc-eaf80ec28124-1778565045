@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createClient } from "@supabase/supabase-js";
+import { findAuthUserByEmail } from "@/lib/auth/authUsers";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -21,10 +22,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   const normalizedEmail = email.toLowerCase().trim();
 
-  const { data: users } = await supabaseAdmin.auth.admin.listUsers();
-  const user = (users?.users ?? []).find(
-    (u: any) => u.email?.toLowerCase() === normalizedEmail
-  );
+  const user = await findAuthUserByEmail(supabaseAdmin, normalizedEmail);
 
   if (!user) {
     return res.status(400).json({ error: "Invalid code" });
@@ -36,8 +34,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     .eq("id", user.id)
     .single();
 
-  if (!profile?.verification_code || profile.verification_code !== code) {
+  if (!profile?.verification_code) {
     return res.status(400).json({ error: "Invalid code" });
+  }
+
+  // One guess per code: a wrong code cancels it, so the 6 digits can't be guessed by trying many.
+  if (profile.verification_code !== String(code).trim()) {
+    await supabaseAdmin
+      .from("profiles")
+      .update({ verification_code: null, verification_sent_at: null })
+      .eq("id", user.id);
+    return res.status(400).json({ error: "That code didn't match. Please request a new code." });
   }
 
   const sentAt = new Date(profile.verification_sent_at).getTime();

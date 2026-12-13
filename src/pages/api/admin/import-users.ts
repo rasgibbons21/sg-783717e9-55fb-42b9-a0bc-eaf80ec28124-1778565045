@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { requireAdminUser, sendAuthError } from "@/lib/requireProUser";
 import { sendWelcomeEmail } from "@/lib/resend";
+import { findAuthUserByEmail } from "@/lib/auth/authUsers";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -43,10 +44,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     try {
-      const { data: existing } = await supabaseAdmin.auth.admin.listUsers();
-      const alreadyExists = (existing?.users ?? []).some(
-        (eu: { email?: string }) => eu.email?.toLowerCase() === email
-      );
+      const alreadyExists = (await findAuthUserByEmail(supabaseAdmin, email)) !== null;
 
       if (alreadyExists) {
         results.push({ email, status: "exists" });

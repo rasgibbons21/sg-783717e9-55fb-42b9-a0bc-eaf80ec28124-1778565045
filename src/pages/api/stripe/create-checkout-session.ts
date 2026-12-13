@@ -1,5 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import Stripe from 'stripe';
+import { requireLoggedInUser, sendAuthError } from '@/lib/requireProUser';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2025-02-24.acacia',
@@ -11,11 +12,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  try {
-    const { priceId, userId, email, tier } = req.body;
+  const auth = await requireLoggedInUser(req);
+  if (auth.error) return sendAuthError(res, auth.error);
+  const userId = auth.user.id;
+  const email = auth.user.email;
 
-    if (!priceId) {
-      return res.status(400).json({ error: 'Price ID is required' });
+  try {
+    const { priceId, tier } = req.body ?? {};
+
+    // Only prices listed in STRIPE_ALLOWED_PRICE_IDS (comma-separated) can be bought here.
+    const allowed = (process.env.STRIPE_ALLOWED_PRICE_IDS || '').split(',').map((p) => p.trim()).filter(Boolean);
+    if (!priceId || !allowed.includes(priceId)) {
+      return res.status(400).json({ error: 'This plan is not available' });
     }
 
     const resolvedTier = tier === "pro" ? "pro" : "desk";

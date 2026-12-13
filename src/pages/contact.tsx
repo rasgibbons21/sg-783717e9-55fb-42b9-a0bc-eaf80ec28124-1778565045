@@ -21,36 +21,36 @@ export default function Contact() {
             <h2 className="font-serif text-2xl font-semibold text-primary mb-4">Get in Touch</h2>
             
             <div className="flex items-start gap-3">
-              <Building2 className="w-5 h-5 text-accent mt-0.5" shrink-0 />
-              <div>
+              <Building2 className="w-5 h-5 shrink-0 text-accent mt-0.5" />
+              <div className="min-w-0">
                 <p className="font-medium text-foreground">Company</p>
                 <p className="text-muted-foreground">Cinder Vault Enterprise LLC</p>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <Mail className="w-5 h-5 text-accent mt-0.5" shrink-0 />
-              <div>
+              <Mail className="w-5 h-5 shrink-0 text-accent mt-0.5" />
+              <div className="min-w-0">
                 <p className="font-medium text-foreground">General Inquiries</p>
-                <a href="mailto:cindervaultenterprisesllc@gmail.com" className="text-primary hover:underline">
+                <a href="mailto:cindervaultenterprisesllc@gmail.com" className="text-primary hover:underline break-all">
                   cindervaultenterprisesllc@gmail.com
                 </a>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <Mail className="w-5 h-5 text-accent mt-0.5" shrink-0 />
-              <div>
+              <Mail className="w-5 h-5 shrink-0 text-accent mt-0.5" />
+              <div className="min-w-0">
                 <p className="font-medium text-foreground">Support</p>
-                <a href="mailto:cindervaultenterprisesllc@gmail.com" className="text-primary hover:underline">
+                <a href="mailto:cindervaultenterprisesllc@gmail.com" className="text-primary hover:underline break-all">
                   cindervaultenterprisesllc@gmail.com
                 </a>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <Globe className="w-5 h-5 text-accent mt-0.5" shrink-0 />
-              <div>
+              <Globe className="w-5 h-5 shrink-0 text-accent mt-0.5" />
+              <div className="min-w-0">
                 <p className="font-medium text-foreground">Website</p>
                 <a href="https://shebloomswealth.app" className="text-primary hover:underline">
                   shebloomswealth.app
@@ -59,8 +59,8 @@ export default function Contact() {
             </div>
 
             <div className="flex items-start gap-3">
-              <Clock className="w-5 h-5 text-accent mt-0.5" shrink-0 />
-              <div>
+              <Clock className="w-5 h-5 shrink-0 text-accent mt-0.5" />
+              <div className="min-w-0">
                 <p className="font-medium text-foreground">Response Time</p>
                 <p className="text-muted-foreground">Within 24-48 hours</p>
               </div>

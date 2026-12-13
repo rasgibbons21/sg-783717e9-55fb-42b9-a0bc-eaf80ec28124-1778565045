@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { requireAdminUser, sendAuthError } from "@/lib/requireProUser";
+import { listAllAuthUsers } from "@/lib/auth/authUsers";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
@@ -20,7 +21,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   try {
     // 1. Fetch all Supabase Auth Users
-    const { data: authData, error: authError } = await supabaseAdmin.auth.admin.listUsers();
+    const { data: authData, error: authError } = await listAllAuthUsers(supabaseAdmin);
     if (authError) throw authError;
 
     // 2. Fetch Public Users from profiles
