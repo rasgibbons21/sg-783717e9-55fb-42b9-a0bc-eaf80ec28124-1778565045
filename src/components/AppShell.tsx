@@ -65,6 +65,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <Link href="/work-from-home" className="hidden rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary sm:inline-flex">
+              Work from home
+            </Link>
             <Link href="/leaderboard" className="rounded-full px-2.5 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary sm:px-3">
               Leaderboard
             </Link>

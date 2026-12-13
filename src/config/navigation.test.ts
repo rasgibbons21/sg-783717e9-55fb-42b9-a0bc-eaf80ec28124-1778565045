@@ -9,8 +9,8 @@ describe("navigation", () => {
     expect(TAB_ITEMS.map((t) => t.href)).toEqual(["/home", "/lessons", "/practice", "/budget", "/ask-pansy"]);
   });
 
-  it("includes Leaderboard, Brokers and Profile in the header", () => {
-    expect(HEADER_ITEMS.map((t) => t.href)).toEqual(["/leaderboard", "/brokers", "/profile"]);
+  it("includes Work from home, Leaderboard, Brokers and Profile in the header", () => {
+    expect(HEADER_ITEMS.map((t) => t.href)).toEqual(["/work-from-home", "/leaderboard", "/brokers", "/profile"]);
   });
 
   it("never links to a retired route", () => {

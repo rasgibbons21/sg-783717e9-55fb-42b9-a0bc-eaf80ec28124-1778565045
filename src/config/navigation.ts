@@ -15,6 +15,7 @@ export const TAB_ITEMS: NavItem[] = [
 ];
 
 export const HEADER_ITEMS: NavItem[] = [
+  { href: "/work-from-home", label: "Work from home" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/brokers", label: "Brokers" },
   { href: "/profile", label: "Profile" },
