@@ -13,10 +13,9 @@ describe("RETIRED_ROUTES", () => {
 
   it("sources cover the spec", () => {
     for (const expected of [
-      "/scanner/:path*",
       "/signals",
       "/gap-and-go-scanner",
-      "/stock/:path*",
+      "/stock/:symbol",
       "/university/:path*",
       "/forex/:path*",
       "/academy/:path*",

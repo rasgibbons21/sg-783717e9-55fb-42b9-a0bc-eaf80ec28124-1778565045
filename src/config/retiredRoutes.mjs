@@ -1,7 +1,6 @@
 // Pages removed in the 2026 redesign. Each redirects permanently so existing
 // links and search traffic land somewhere useful. `:path*` also matches the bare path.
 const toLessons = [
-  "/scanner/:path*",
   "/signals",
   "/gap-scanner",
   "/gap-and-go-scanner",
@@ -9,7 +8,6 @@ const toLessons = [
   "/backtest",
   "/stock-alerts",
   "/discover",
-  "/stock/:path*",
   "/research",
   "/compare",
   "/earnings-calendar",
@@ -32,6 +30,8 @@ const toLessons = [
 const toHome = ["/subscription/:path*", "/subscription-offer", "/ebook-premium", "/ebook", "/ebook-preview", "/share", "/refer"];
 
 const toPractice = ["/paper-trader-v2"];
+// Old stock pages now live under Markets.
+const toMarkets = [{ source: "/stock/:symbol", destination: "/markets/:symbol" }];
 const toProfile = ["/certificate", "/more"];
 
 // The gold lessons from the first redesign. "support-and-resistance" is left out because the stock course reuses that address.
@@ -48,4 +48,5 @@ export const RETIRED_ROUTES = [
   ...toHome.map((source) => ({ source, destination: "/", permanent: true })),
   ...toPractice.map((source) => ({ source, destination: "/practice", permanent: true })),
   ...toProfile.map((source) => ({ source, destination: "/profile", permanent: true })),
+  ...toMarkets.map((route) => ({ ...route, permanent: true })),
 ];

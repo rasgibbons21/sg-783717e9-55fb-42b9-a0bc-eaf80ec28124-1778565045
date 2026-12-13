@@ -2,8 +2,8 @@ import { ReactNode } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronLeft } from "lucide-react";
-import { HEADER_ITEMS, TAB_ITEMS, isActiveTab } from "@/config/navigation";
+import { ChevronLeft, UserRound } from "lucide-react";
+import { HEADER_ITEMS, MOBILE_TAB_ITEMS, TAB_ITEMS, isActiveTab } from "@/config/navigation";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { RiskNote } from "@/components/RiskNote";
 import { ReviewPrompt, useAutoReviewPrompt } from "@/components/ReviewPrompt";
@@ -36,7 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 haptic();
                 router.back();
               }}
-              className="-ml-1 flex h-10 w-10 items-center justify-center rounded-full bg-secondary md:hidden"
+              className="-ml-1 flex h-10 w-10 items-center justify-center rounded-full bg-secondary lg:hidden"
               aria-label="Go back"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -45,10 +45,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <Link href="/home" className="flex items-center gap-2">
             <BloomMark size={32} />
-            <span className="text-lg font-semibold tracking-tight text-foreground">She Blooms <span className="text-primary">Wealth</span></span>
+            <span className="whitespace-nowrap text-base font-semibold tracking-tight text-foreground sm:text-lg">She Blooms <span className="text-primary">Wealth</span></span>
           </Link>
 
-          <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Main">
+          <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Main">
             {TAB_ITEMS.map((item) => (
               <Link
                 key={item.href}
@@ -70,23 +70,31 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {label}
               </Link>
             ))}
+            <Link
+              href="/profile"
+              aria-label="Profile"
+              className={cn("flex h-10 w-10 items-center justify-center rounded-full lg:hidden", path === "/profile" ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground")}
+            >
+              <UserRound className="h-5 w-5" />
+            </Link>
           </div>
         </div>
       </header>
 
-      <main className="w-full flex-1 pb-24 md:pb-8">
+      <main className="w-full flex-1 pb-24 lg:pb-8">
         {children}
         <RiskNote variant="footer" />
       </main>
 
       <nav
-        className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur lg:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
         aria-label="Main"
       >
         <div className="mx-auto grid h-16 max-w-lg grid-cols-5">
-          {TAB_ITEMS.map(({ href, label, icon: Icon, also }) => {
-            const active = isActiveTab(path, { href, label, also });
+          {MOBILE_TAB_ITEMS.map((item) => {
+            const { href, label, icon: Icon } = item;
+            const active = isActiveTab(path, item, true);
             return (
               <Link
                 key={href}

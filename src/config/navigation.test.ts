@@ -1,12 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { HEADER_ITEMS, TAB_ITEMS } from "./navigation";
+import { HEADER_ITEMS, MOBILE_TAB_ITEMS, TAB_ITEMS, isActiveTab } from "./navigation";
 import { RETIRED_ROUTES } from "./retiredRoutes.mjs";
 
 const retiredRoots = RETIRED_ROUTES.map((r) => r.source.replace("/:path*", ""));
 
 describe("navigation", () => {
-  it("has Home, Academy, Tools, Journal and Profile tabs", () => {
-    expect(TAB_ITEMS.map((t) => t.label)).toEqual(["Home", "Academy", "Tools", "Journal", "Profile"]);
+  it("has the seven sections from the spec", () => {
+    expect(TAB_ITEMS.map((t) => t.label)).toEqual(["Home", "Markets", "Scanner", "Tools", "Academy", "Journal", "Profile"]);
+  });
+
+  it("keeps five tabs on the phone, with Scanner under Markets", () => {
+    expect(MOBILE_TAB_ITEMS.map((t) => t.href)).toEqual(["/home", "/markets", "/tools", "/lessons", "/journal"]);
+    const markets = TAB_ITEMS.find((t) => t.href === "/markets")!;
+    expect(isActiveTab("/scanner", markets, true)).toBe(true);
+    expect(isActiveTab("/scanner", markets)).toBe(false);
   });
 
   it("keeps Brokers in the header", () => {

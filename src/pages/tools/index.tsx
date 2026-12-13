@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calculator, Landmark, MessageCircleHeart, Sprout, Trophy, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowRight, Calculator, Landmark, LineChart, MessageCircleHeart, ScanSearch, Sprout, Trophy, Wallet, type LucideIcon } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 
@@ -11,6 +11,9 @@ interface Tool {
 }
 
 const TOOLS: Tool[] = [
+  { href: "/tools/trade-planner", title: "Trade planner", body: "Work out your size, risk and reward before you trade.", icon: Calculator },
+  { href: "/markets", title: "Markets", body: "Charts and company facts for US stocks.", icon: LineChart },
+  { href: "/scanner", title: "Stock scanner", body: "Filter US stocks by price, volume and size.", icon: ScanSearch },
   { href: "/budget", title: "Budget & savings", body: "Pay yourself first and see where your money goes.", icon: Wallet },
   { href: "/ask-pansy", title: "Ask Pansy", body: "Ask about any term, chart or lesson in your own words.", icon: MessageCircleHeart },
   { href: "/leaderboard", title: "Leaderboards", body: "See who's learning and practising alongside you.", icon: Trophy },
@@ -51,10 +54,6 @@ export default function ToolsPage() {
             ))}
           </div>
 
-          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground">
-            <Calculator className="h-5 w-5 shrink-0" aria-hidden="true" />
-            The trade planner, market overview and stock scanner are being built next.
-          </div>
         </div>
       </Layout>
     </>

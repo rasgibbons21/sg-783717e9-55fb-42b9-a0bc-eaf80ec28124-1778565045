@@ -6,7 +6,7 @@ const ROOTS = ["src/pages", "src/components"];
 const SKIP = [/[\\/]api[\\/]/, /[\\/]ui[\\/]/, /refund-policy\.tsx$/, /\.test\.tsx?$/, /[\\/]admin/, /PansyStory\.tsx$/];
 
 // "Setup" is allowed now: the stock curriculum teaches named setups and Practice records which one was used.
-const BANNED_WORDS = /\b(signals?|scanners?|gap[- ]and[- ]go|screener|upgrade|free trial|go pro|pro plan|bloom pro|trading desk|watchlist)\b/i;
+const BANNED_WORDS = /\b(signals?|gap[- ]and[- ]go|upgrade|free trial|go pro|pro plan|bloom pro|trading desk|watchlist)\b/i;
 const OLD_THEMES = /#(07080C|0C1016|121821|171E28|0E1B30|06060a|F3EDE3|27B7C8|3F4F3E|EFD9D3|B98A72|C2A15A|E6ECE3|8A5B44)\b/i;
 
 function sourceFiles(dir: string): string[] {
@@ -28,7 +28,7 @@ function readableText(source: string): string[] {
 const files = ROOTS.flatMap(sourceFiles);
 
 describe("copy sweep", () => {
-  it("has no signal, scanner or paid wording in what members read", () => {
+  it("has no signal or paid wording in what members read", () => {
     const offenders = files.flatMap((file) =>
       readableText(fs.readFileSync(file, "utf8"))
         .filter((text) => BANNED_WORDS.test(text))
