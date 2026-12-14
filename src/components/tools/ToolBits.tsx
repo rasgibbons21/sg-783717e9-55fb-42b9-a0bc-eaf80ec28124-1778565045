@@ -3,6 +3,8 @@ import type { LucideIcon } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { TINT_BG, type Tint } from "@/config/homeBlocks";
+import { CURRENCIES } from "@/lib/calculators/currency";
+import { useCurrency } from "@/components/tools/useCurrency";
 
 export const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 
@@ -38,7 +40,23 @@ export function useDeviceState<T>(key: string, initial: T): [T, (v: T) => void] 
 
 export const newId = () => Math.random().toString(36).slice(2, 10);
 
-export function ToolPage({ title, intro, seo, icon: Icon, tint, children }: { title: string; intro: string; seo: string; icon: LucideIcon; tint: Tint; children: ReactNode }) {
+export function ToolPage({
+  title,
+  intro,
+  seo,
+  icon: Icon,
+  tint,
+  children,
+  withCurrency,
+}: {
+  title: string;
+  intro: string;
+  seo: string;
+  icon: LucideIcon;
+  tint: Tint;
+  children: ReactNode;
+  withCurrency?: boolean;
+}) {
   return (
     <>
       <SEO title={`${title} - She Blooms Wealth`} description={seo} />
@@ -51,15 +69,34 @@ export function ToolPage({ title, intro, seo, icon: Icon, tint, children }: { ti
             <h1 className="text-3xl leading-tight text-foreground">{title}</h1>
           </div>
           <p className="mt-2 text-base text-muted-foreground">{intro}</p>
+          {withCurrency && <CurrencyPicker className="mt-3" />}
           <div className="mt-5 space-y-4">{children}</div>
-          <p className="mt-6 text-xs text-muted-foreground">These numbers are simple estimates for learning and planning, not financial advice.</p>
+          <p className="mt-6 text-xs text-muted-foreground">
+            These numbers are simple estimates for learning and planning, not financial advice.
+          </p>
         </div>
       </Layout>
     </>
   );
 }
 
-export function Field({ label, value, onChange, hint, prefix, suffix, text }: { label: string; value: string; onChange: (v: string) => void; hint?: string; prefix?: string; suffix?: string; text?: boolean }) {
+export function Field({
+  label,
+  value,
+  onChange,
+  hint,
+  prefix,
+  suffix,
+  text,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  hint?: string;
+  prefix?: string;
+  suffix?: string;
+  text?: boolean;
+}) {
   return (
     <label className="block">
       <span className="text-sm font-medium text-foreground">{label}</span>
@@ -86,7 +123,33 @@ export function Stat({ label, value, tone }: { label: string; value: string; ton
   return (
     <div>
       <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className={`mt-0.5 text-xl font-semibold ${tone === "good" ? "text-[var(--bloom-sage-text)]" : tone === "bad" ? "text-[var(--bloom-alert)]" : "text-foreground"}`}>{value}</p>
+      <p
+        className={`mt-0.5 text-xl font-semibold ${tone === "good" ? "text-[var(--bloom-sage-text)]" : tone === "bad" ? "text-[var(--bloom-alert)]" : "text-foreground"}`}
+      >
+        {value}
+      </p>
     </div>
+  );
+}
+
+/** Picks the currency used across the money tools and calculators. */
+export function CurrencyPicker({ className = "" }: { className?: string }) {
+  const { currency, setCurrency } = useCurrency();
+  return (
+    <label className={`flex items-center gap-2 text-sm text-foreground ${className}`}>
+      <span className="font-medium">Currency</span>
+      <select
+        value={currency}
+        onChange={(e) => setCurrency(e.target.value)}
+        className="h-9 rounded-full border border-border bg-card px-3 text-sm text-foreground"
+      >
+        {!CURRENCIES.some((c) => c.code === currency) && <option value={currency}>{currency}</option>}
+        {CURRENCIES.map((c) => (
+          <option key={c.code} value={c.code}>
+            {c.code}, {c.name}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

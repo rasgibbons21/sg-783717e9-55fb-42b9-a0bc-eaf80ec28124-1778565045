@@ -46,7 +46,7 @@ export const HOME_SECTIONS: HomeSection[] = [
       { label: "Savings", href: "/budget#savings", icon: PiggyBank, bloomIcon: "savings", tint: "mint" },
       { label: "Debt Payoff", href: "/tools/debt-payoff", icon: CreditCard, bloomIcon: "debt-payoff", tint: "butter" },
       { label: "Investing", href: "/lessons?path=beginner", icon: Sprout, bloomIcon: "investing", tint: "lavender" },
-      { label: "Goals", href: "/tools/savings-goal", icon: Target, bloomIcon: "goals", tint: "peach" },
+      { label: "Goals", href: "/tools/goals", icon: Target, bloomIcon: "goals", tint: "peach" },
       { label: "Learn", href: "/lessons", icon: BookOpen, bloomIcon: "learn", tint: "sky" },
     ],
   },
@@ -58,7 +58,7 @@ export const HOME_SECTIONS: HomeSection[] = [
       { label: "Emergency Fund", href: "/tools/emergency-fund", icon: ShieldCheck, bloomIcon: "emergency-fund", tint: "butter" },
       { label: "Net Worth", href: "/tools/net-worth", icon: TrendingUp, bloomIcon: "net-worth", tint: "lavender" },
       { label: "Savings Challenges", href: "/budget#challenges", icon: Trophy, bloomIcon: "savings-challenges", tint: "peach" },
-      { label: "Calculators", href: "/tools", icon: Calculator, bloomIcon: "calculators", tint: "sky" },
+      { label: "Calculators", href: "/tools/calculators", icon: Calculator, bloomIcon: "calculators", tint: "sky" },
     ],
   },
   {

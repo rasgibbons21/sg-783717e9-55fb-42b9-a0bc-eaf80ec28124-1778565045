@@ -29,11 +29,10 @@ export type PayoffOutcome = PayoffResult | { ok: false; error: string };
  * highest rate first (avalanche) or smallest balance first (snowball).
  */
 export function planDebtPayoff(debts: Debt[], extra: number, method: PayoffMethod): PayoffOutcome {
-  const live = debts
-    .filter((d) => d.balance > 0)
-    .map((d) => ({ ...d, balance: round2(d.balance) }));
+  const live = debts.filter((d) => d.balance > 0).map((d) => ({ ...d, balance: round2(d.balance) }));
   if (live.length === 0) return { ok: false, error: "Add at least one debt with a balance." };
-  if (live.some((d) => !(d.apr >= 0) || !(d.minPayment > 0))) return { ok: false, error: "Each debt needs a rate of 0 or more and a minimum payment above 0." };
+  if (live.some((d) => !(d.apr >= 0) || !(d.minPayment > 0)))
+    return { ok: false, error: "Each debt needs a rate of 0 or more and a minimum payment above 0." };
   if (!(extra >= 0)) return { ok: false, error: "Extra payment can't be negative." };
 
   const budget = live.reduce((s, d) => s + d.minPayment, 0) + extra;
@@ -136,9 +135,39 @@ export interface Bill {
   dueDay: number;
   /** The month ("2026-12") it was last marked paid. */
   paidMonth?: string;
+  /** Monthly unless set. Bills saved before this field existed are monthly. */
+  frequency?: "monthly" | "yearly";
+  /** For a yearly bill, the month it's due, 1 to 12. */
+  dueMonth?: number;
+  category?: BillCategory;
 }
 
+export const BILL_CATEGORIES = [
+  "Housing",
+  "Utilities",
+  "Phone and internet",
+  "Transport",
+  "Insurance",
+  "Debt",
+  "Subscriptions",
+  "Childcare and school",
+  "Other",
+] as const;
+export type BillCategory = (typeof BILL_CATEGORIES)[number];
+
 export const monthKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+
+const isYearly = (b: Bill) => b.frequency === "yearly" && typeof b.dueMonth === "number" && b.dueMonth >= 1 && b.dueMonth <= 12;
+
+/** Is this bill due in the month of the given day? Monthly bills always are; yearly ones only in their month. */
+export function dueThisMonth(bill: Bill, today: Date): boolean {
+  return !isYearly(bill) || bill.dueMonth === today.getMonth() + 1;
+}
+
+/** What a bill costs per month on average: a yearly bill spread over 12 months. */
+export function monthlyShare(bill: Bill): number {
+  return isYearly(bill) ? round2(bill.amount / 12) : bill.amount;
+}
 
 /** The bill's due date this month, moved to the month's last day when the month is short. */
 export function dueDateThisMonth(bill: Bill, today: Date): Date {
@@ -146,19 +175,35 @@ export function dueDateThisMonth(bill: Bill, today: Date): Date {
   return new Date(today.getFullYear(), today.getMonth(), Math.min(bill.dueDay, last));
 }
 
+/** When a bill is next due: this month's date until it's ticked off (even if late), then the next month it falls in. */
+export function nextDueDate(bill: Bill, today: Date): Date {
+  for (let i = 0; i <= 12; i++) {
+    const probe = new Date(today.getFullYear(), today.getMonth() + i, 1);
+    if (!dueThisMonth(bill, probe)) continue;
+    if (i === 0 && bill.paidMonth === monthKey(today)) continue;
+    return dueDateThisMonth(bill, probe);
+  }
+  return dueDateThisMonth(bill, today);
+}
+
 export function billSummary(bills: Bill[], today: Date) {
   const month = monthKey(today);
-  const unpaid = bills.filter((b) => b.paidMonth !== month);
+  const thisMonth = bills.filter((b) => dueThisMonth(b, today));
+  const unpaid = thisMonth.filter((b) => b.paidMonth !== month);
   const dayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const overdue = unpaid.filter((b) => dueDateThisMonth(b, today) < dayStart);
-  const upcoming = unpaid
-    .filter((b) => dueDateThisMonth(b, today) >= dayStart)
-    .sort((a, b) => a.dueDay - b.dueDay);
+  const upcoming = unpaid.filter((b) => dueDateThisMonth(b, today) >= dayStart).sort((a, b) => a.dueDay - b.dueDay);
+  const in7 = new Date(dayStart.getFullYear(), dayStart.getMonth(), dayStart.getDate() + 7);
   return {
-    total: round2(bills.reduce((s, b) => s + b.amount, 0)),
+    /** Monthly bills plus a twelfth of each yearly bill. */
+    total: round2(bills.reduce((s, b) => s + monthlyShare(b), 0)),
     leftToPay: round2(unpaid.reduce((s, b) => s + b.amount, 0)),
+    /** A twelfth of the yearly bills, to put aside each month. */
+    setAside: round2(bills.filter(isYearly).reduce((s, b) => s + b.amount / 12, 0)),
     overdue,
     next: upcoming[0] ?? null,
+    /** Unpaid bills due in the next 7 days, today included. */
+    dueSoon: upcoming.filter((b) => dueDateThisMonth(b, today) < in7),
   };
 }
 
@@ -170,3 +215,82 @@ export function describeMonths(months: number): string {
   const parts = [y ? `${y} year${y === 1 ? "" : "s"}` : "", m ? `${m} month${m === 1 ? "" : "s"}` : ""].filter(Boolean);
   return parts.join(" ");
 }
+
+export interface Goal {
+  id: string;
+  name: string;
+  target: number;
+  saved: number;
+  /** What she plans to add each month. */
+  monthly: number;
+  /** Optional target date, yyyy-mm-dd. */
+  by?: string;
+}
+
+export interface GoalStatus {
+  percent: number;
+  left: number;
+  done: boolean;
+  /** Months to finish at the monthly amount, or null if it never finishes. */
+  months: number | null;
+  /** Monthly amount needed to finish by the target date, when one is set and still ahead. */
+  neededForDate: number | null;
+  onTrack: boolean | null;
+}
+
+/** Whole months from today until a yyyy-mm-dd date, at least 1 when the date is later this month. */
+export function monthsUntil(iso: string, today: Date): number | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return null;
+  const target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  if (Number.isNaN(target.getTime())) return null;
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  if (target <= start) return 0;
+  const months =
+    (target.getFullYear() - start.getFullYear()) * 12 +
+    (target.getMonth() - start.getMonth()) -
+    (target.getDate() < start.getDate() ? 1 : 0);
+  return Math.max(1, months);
+}
+
+export function goalStatus(goal: Goal, today: Date): GoalStatus {
+  const target = Math.max(0, goal.target);
+  const saved = Math.max(0, goal.saved);
+  const left = round2(Math.max(0, target - saved));
+  const done = target > 0 && left === 0;
+  const percent = target > 0 ? Math.min(100, Math.floor((saved / target) * 100)) : 0;
+  const months = done ? 0 : goal.monthly > 0 ? Math.ceil(round2(left / goal.monthly)) : null;
+  let neededForDate: number | null = null;
+  let onTrack: boolean | null = null;
+  if (goal.by && !done) {
+    const until = monthsUntil(goal.by, today);
+    if (until !== null && until > 0) {
+      neededForDate = Math.ceil((left / until) * 100) / 100;
+      onTrack = goal.monthly >= neededForDate;
+    } else if (until === 0) {
+      onTrack = false;
+    }
+  }
+  return { percent, left, done, months, neededForDate, onTrack };
+}
+
+/** Adds money to a goal (or takes it out with a negative amount), never below zero. */
+export function addToGoal(goals: Goal[], id: string, amount: number): Goal[] {
+  return goals.map((g) => (g.id === id ? { ...g, saved: round2(Math.max(0, g.saved + amount)) } : g));
+}
+
+export interface NetWorthSnapshot {
+  /** yyyy-mm-dd */
+  date: string;
+  assets: number;
+  debts: number;
+  net: number;
+}
+
+/** Saves today's totals, replacing any snapshot from the same day, oldest first, keeping the last 60. */
+export function addSnapshot(list: NetWorthSnapshot[], snap: NetWorthSnapshot): NetWorthSnapshot[] {
+  return [...list.filter((s) => s.date !== snap.date), snap].sort((a, b) => a.date.localeCompare(b.date)).slice(-60);
+}
+
+export const isoDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

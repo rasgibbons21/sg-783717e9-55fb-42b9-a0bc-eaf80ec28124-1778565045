@@ -170,7 +170,7 @@ export function todaysTask(input: TaskInput): TodayTask {
   return {
     title: "Review your savings goal",
     why: "A quick look keeps your goal in sight.",
-    href: "/tools/savings-goal",
+    href: "/tools/goals",
     action: "Review it",
     minutes: 3,
   };
