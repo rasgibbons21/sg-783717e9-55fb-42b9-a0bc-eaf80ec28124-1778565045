@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { ArrowRight, Check, ChevronDown, Clock, Loader2, X } from "lucide-react";
+import { ArrowRight, BookOpen, Check, ChevronRight, Clock, Loader2, Wrench, X } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
-import { BloomFlower, PansySays, ProgressBar } from "@/components/journey/JourneyBits";
+import { PansyPose } from "@/components/brand/PansyPose";
+import { GardenPlant } from "@/components/journey/GardenPlant";
+import { PansySays } from "@/components/journey/JourneyBits";
 import { StageIcon } from "@/components/journey/StageIcon";
 import { useSubscription } from "@/contexts/SubscriptionContext";
+import { gardenLevel } from "@/lib/dashboard/dashboard";
 import {
   AUTO_STEPS,
   applicableSteps,
@@ -18,7 +21,6 @@ import {
   isStepDone,
   nextStep,
   openStep,
-  overallProgress,
   pansyMessage,
   setInvestPath,
   setStageSkipped,
@@ -34,35 +36,33 @@ import {
 } from "@/lib/journey/logic";
 import { STAGES, findStep, getStage, type InvestPath, type JourneyStage, type JourneyStep, type StageId } from "@/lib/journey/stages";
 import { useJourney } from "@/lib/journey/useJourney";
-
-const STATUS_LABEL: Record<StageStatus, string> = {
-  recommended: "Recommended",
-  "in-progress": "In progress",
-  completed: "Completed",
-  skipped: "Skipped",
-  "not-started": "Not started",
-};
+import { STAGE_POSE, checklistWindow, stageLearning, stageSegments, stagesComplete } from "@/lib/journey/view";
 
 const minutesText = (m: number) => (m >= 60 ? `about ${Math.round(m / 60)} hr` : `about ${m} min`);
+
+/** The pale tile behind each stage icon in the list. In Full Bloom's own colour is deep plum, so its tile is lavender. */
+const tileOf = (stage: JourneyStage) => (stage.dark ? "var(--tile-lavender)" : stage.bg);
 
 export default function JourneyPage() {
   const router = useRouter();
   const { userId, userName, isLoggedIn, isLoading } = useSubscription();
   const { state, loaded, mode, update } = useJourney(userId);
-  const [openId, setOpenId] = useState<StageId | "none" | null>(null);
+  const [openId, setOpenId] = useState<StageId | null>(null);
   const [cheer, setCheer] = useState<string | null>(null);
   const firstName = userName?.trim().split(/\s+/)[0] ?? null;
   const challenge = useMemo(() => weeklyChallenge(new Date()), []);
   const taskId = typeof router.query.task === "string" ? router.query.task : null;
   const task = taskId ? findStep(taskId) : null;
-
   const current = currentStage(state);
-  const expanded = openId === "none" ? null : (openId ?? task?.stage.id ?? current?.id ?? null);
-  const overall = overallProgress(state);
 
   const openTask = (id: string) =>
     void router.push({ pathname: "/journey", query: { task: id } }, undefined, { shallow: true, scroll: false });
   const closeTask = () => void router.push("/journey", undefined, { shallow: true, scroll: false });
+
+  const showStage = (id: StageId) => {
+    setOpenId(id);
+    requestAnimationFrame(() => document.getElementById(`stage-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
 
   // Remember the task she opened, so Continue My Journey brings her straight back to it.
   useEffect(() => {
@@ -88,7 +88,7 @@ export default function JourneyPage() {
       <SEO title="My Journey with Pansy - She Blooms Wealth" description="Your seven-stage money journey with Pansy." />
       <Layout>
         <div className="mx-auto max-w-xl space-y-5 px-4 py-6">
-          <h1 className="text-3xl leading-tight text-foreground">My Journey with Pansy</h1>
+          <h1 className="text-center text-3xl leading-tight text-foreground sm:text-4xl">My Journey with Pansy</h1>
 
           {isLoading || (isLoggedIn && !loaded) ? (
             <div className="flex justify-center py-16">
@@ -106,8 +106,11 @@ export default function JourneyPage() {
             </div>
           ) : (
             <>
-              <PansySays pose={cheer ? "celebrating" : "encouraging"}>{cheer ?? pansyMessage(state, firstName)}</PansySays>
+              <GardenBanner state={state} />
 
+              {(cheer || !state.answers) && (
+                <PansySays pose={cheer ? "celebrating" : "encouraging"}>{cheer ?? pansyMessage(state, firstName)}</PansySays>
+              )}
               {!state.answers && (
                 <Link
                   href="/journey/start"
@@ -117,44 +120,36 @@ export default function JourneyPage() {
                 </Link>
               )}
 
-              <div className="flex items-center gap-4 rounded-3xl bg-card p-4 shadow-[var(--bloom-shadow)]">
-                <BloomFlower fraction={bloomFraction(state)} size={84} />
-                <div className="min-w-0 flex-1">
-                  <ProgressBar
-                    value={overall.total ? overall.done / overall.total : 0}
-                    label={`${overall.pct}% of your journey · ${overall.done} of ${overall.total} tasks`}
-                  />
-                  {state.skippedStages.length > 0 && (
-                    <p className="mt-1 text-xs text-muted-foreground">Skipped stages aren&apos;t counted.</p>
-                  )}
-                </div>
-              </div>
+              <CurrentStageCard
+                state={state}
+                stage={current}
+                onToggle={(id) => update((s) => toggleStep(s, id))}
+                onOpenTask={openTask}
+                onShowStage={showStage}
+              />
 
-              <ol className="relative space-y-4 pl-7" aria-label="Journey stages">
-                <span aria-hidden className="absolute bottom-8 left-[10px] top-8 w-[3px] rounded-full bg-[#B9D8B0]" />
-                {STAGES.map((stage) => (
-                  <li key={stage.id} className="relative">
-                    <span
-                      aria-hidden
-                      className={`absolute -left-7 top-8 flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-[#B9D8B0] ${
-                        stageProgress(state, stage).complete ? "bg-[#7FAE78] text-white" : "bg-card"
-                      }`}
-                    >
-                      {stageProgress(state, stage).complete && <Check className="h-3 w-3" />}
-                    </span>
-                    <StageCard
-                      stage={stage}
-                      state={state}
-                      status={stageStatus(state, stage)}
-                      open={expanded === stage.id}
-                      onOpen={() => setOpenId(expanded === stage.id ? "none" : stage.id)}
-                      onToggle={(id) => update((s) => toggleStep(s, id))}
-                      onOpenTask={openTask}
-                      onSkip={(skip) => update((s) => setStageSkipped(s, stage.id, skip))}
-                    />
-                  </li>
-                ))}
-              </ol>
+              <section aria-labelledby="all-stages" className="space-y-2 pt-1">
+                <h2 id="all-stages" className="text-3xl leading-tight text-foreground">
+                  All stages
+                </h2>
+                <ol className="space-y-2">
+                  {STAGES.map((stage) => (
+                    <li key={stage.id}>
+                      <StageRow
+                        stage={stage}
+                        state={state}
+                        status={stageStatus(state, stage)}
+                        isCurrent={current?.id === stage.id}
+                        open={openId === stage.id}
+                        onOpen={() => setOpenId(openId === stage.id ? null : stage.id)}
+                        onToggle={(id) => update((s) => toggleStep(s, id))}
+                        onOpenTask={openTask}
+                        onSkip={(skip) => update((s) => setStageSkipped(s, stage.id, skip))}
+                      />
+                    </li>
+                  ))}
+                </ol>
+              </section>
 
               <section className="rounded-3xl bg-[var(--tile-peach)] p-5">
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">This week&apos;s challenge</p>
@@ -174,8 +169,13 @@ export default function JourneyPage() {
                 </button>
               </section>
 
-              <section>
-                <h2 className="text-xl text-foreground">Your badges</h2>
+              <section id="badges" aria-labelledby="badges-title" className="scroll-mt-20">
+                <div className="flex items-end gap-3">
+                  <PansyPose pose="certificate" width={64} decorative className="shrink-0" />
+                  <h2 id="badges-title" className="pb-2 text-3xl leading-tight text-foreground">
+                    Your badges
+                  </h2>
+                </div>
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {badges(state).map((b) => (
                     <div
@@ -231,10 +231,204 @@ export default function JourneyPage() {
   );
 }
 
-function StageCard({
+/** Small leaf sprigs in the banner's corners, like the mockup. */
+function Sprig({ className }: { className: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 60 120" className={`pointer-events-none absolute ${className}`}>
+      <path d="M30 118 C28 84 32 46 30 6" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <path
+        d="M30 92 C16 86 8 90 4 98 C14 102 24 100 30 92Z M30 70 C44 62 52 66 56 74 C46 80 36 78 30 70Z M30 48 C18 40 10 44 6 52 C16 56 24 54 30 48Z M30 28 C40 20 48 22 52 30 C44 36 36 34 30 28Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function GardenBanner({ state }: { state: JourneyState }) {
+  const { complete, counted } = stagesComplete(state);
+  const segments = stageSegments(state);
+  const garden = gardenLevel(bloomFraction(state));
+  return (
+    <section
+      aria-labelledby="garden-title"
+      className="relative min-h-[164px] overflow-hidden rounded-3xl bg-primary p-5 text-primary-foreground shadow-[var(--bloom-shadow)]"
+    >
+      <Sprig className="-left-2 top-10 h-24 w-12 -rotate-12 text-[#B98AAE] opacity-50" />
+      <Sprig className="-right-1 top-2 h-24 w-12 rotate-12 text-[#B98AAE] opacity-50" />
+      <div className="relative z-10 pr-[30%]">
+        <h2 id="garden-title" className="whitespace-nowrap text-[1.75rem] leading-tight sm:text-4xl">
+          My Bloom Garden
+        </h2>
+        <p className="mt-1 text-base opacity-90">
+          {complete} of {counted} stages complete
+        </p>
+        <div
+          role="progressbar"
+          aria-label="Journey stages complete"
+          aria-valuemin={0}
+          aria-valuemax={counted}
+          aria-valuenow={complete}
+          aria-valuetext={`${complete} of ${counted} stages complete`}
+          className="mt-3 flex h-3.5 gap-[3px] overflow-hidden rounded-full"
+        >
+          {segments.map((s) => (
+            <span key={s.id} className={`relative h-full flex-1 bg-white/25 ${s.status === "skipped" ? "opacity-40" : ""}`}>
+              <span
+                className="absolute inset-y-0 left-0 bg-[var(--bloom-gold)] transition-[width] duration-700"
+                style={{ width: `${Math.round(s.fill * 100)}%` }}
+              />
+            </span>
+          ))}
+        </div>
+        <p className="mt-2 text-sm opacity-85">
+          Garden level {garden.level} of 8: {garden.name}
+        </p>
+      </div>
+      <div className="absolute -bottom-1 right-1 sm:right-6">
+        <GardenPlant level={garden.level} size={124} />
+      </div>
+    </section>
+  );
+}
+
+function Tick({ done }: { done: boolean }) {
+  return (
+    <span
+      className={`flex h-7 w-7 items-center justify-center rounded-full border-2 transition-colors ${
+        done ? "border-[var(--bloom-sage)] bg-[var(--bloom-sage)] text-white" : "border-foreground/70 bg-transparent"
+      }`}
+    >
+      {done && <Check className="h-4 w-4" strokeWidth={3} />}
+    </span>
+  );
+}
+
+function CurrentStageCard({
+  state,
+  stage,
+  onToggle,
+  onOpenTask,
+  onShowStage,
+}: {
+  state: JourneyState;
+  stage: JourneyStage | null;
+  onToggle: (id: string) => void;
+  onOpenTask: (id: string) => void;
+  onShowStage: (id: StageId) => void;
+}) {
+  if (!stage) {
+    return (
+      <section className="relative overflow-hidden rounded-3xl border border-[var(--bloom-gold)]/50 bg-[var(--tile-butter)] p-5 pr-[40%] shadow-[var(--bloom-shadow)]">
+        <span className="inline-block rounded-full bg-[var(--bloom-gold)]/35 px-3 py-1 text-xs font-bold uppercase tracking-wide text-foreground">
+          All seven stages done
+        </span>
+        <h2 className="mt-2 text-3xl leading-tight text-foreground">You&apos;re in full bloom</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Every stage is finished. Keep reviewing your plan each month.</p>
+        <Link
+          href="#badges"
+          className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-foreground"
+        >
+          See my badges <ArrowRight className="h-4 w-4" />
+        </Link>
+        <div className="pointer-events-none absolute bottom-0 right-0">
+          <PansyPose pose="certificate" width={140} />
+        </div>
+      </section>
+    );
+  }
+
+  const p = stageProgress(state, stage);
+  const steps = checklistWindow(state, stage);
+  const hit = nextStep(state);
+  const next = hit && hit.stage.id === stage.id ? hit.step : applicableSteps(state, stage).find((s) => !isStepDone(state, s.id));
+
+  return (
+    <section
+      aria-labelledby="current-stage"
+      className="relative rounded-3xl border border-[var(--bloom-gold)]/60 bg-[var(--tile-butter)] p-5 shadow-[var(--bloom-shadow)]"
+    >
+      <div className="pointer-events-none absolute bottom-0 right-0 z-10 flex w-[44%] items-end justify-end sm:w-[40%]">
+        <PansyPose
+          key={stage.id}
+          pose={STAGE_POSE[stage.id]}
+          width={210}
+          className="h-auto max-h-full w-auto max-w-full object-contain object-bottom drop-shadow-sm motion-safe:animate-[garden-grow_500ms_ease-out]"
+        />
+      </div>
+      <div className="relative">
+        <span className="flex items-center gap-2">
+          <StageIcon name={stage.icon} size={36} className="shrink-0 sm:hidden" />
+          <span className="inline-block rounded-full bg-[var(--bloom-gold)]/40 px-3 py-1 text-xs font-bold uppercase tracking-wide text-foreground">
+            Stage {stage.number} • {p.done > 0 ? "In progress" : "Up next"}
+          </span>
+        </span>
+        <h2 id="current-stage" className="mt-2 pr-[12%] text-[1.75rem] leading-tight text-foreground sm:text-3xl">
+          {stage.title}
+        </h2>
+        <p className="mt-1 pr-[30%] text-sm text-muted-foreground">
+          {p.done} of {p.total} tasks{p.minutesLeft ? ` · ${minutesText(p.minutesLeft)} left` : ""}
+        </p>
+      </div>
+
+      <div className="relative mt-3 flex items-start gap-3 pr-[42%] sm:gap-4 sm:pr-[38%]">
+        <StageIcon name={stage.icon} size={72} className="hidden shrink-0 sm:block" />
+        <ul className="min-w-0 flex-1 space-y-1" aria-label={`${stage.title} tasks`}>
+          {steps.map((step) => {
+            const done = isStepDone(state, step.id);
+            const auto = AUTO_STEPS.includes(step.id);
+            return (
+              <li key={step.id} className="flex items-center gap-1">
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={done}
+                  aria-label={step.label}
+                  disabled={auto}
+                  onClick={() => onToggle(step.id)}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full disabled:cursor-default"
+                >
+                  <Tick done={done} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenTask(step.id)}
+                  className={`min-w-0 flex-1 py-1 text-left text-[0.95rem] leading-snug ${done ? "text-muted-foreground" : "text-foreground"}`}
+                >
+                  {step.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="relative mt-4 space-y-2 sm:pr-[38%]">
+        {next && (
+          <button
+            type="button"
+            onClick={() => onOpenTask(next.id)}
+            className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-semibold text-primary-foreground shadow-sm transition-transform active:scale-[0.98] max-sm:w-[56%] max-sm:px-3 max-sm:text-[0.95rem]"
+          >
+            {next.cta} <ArrowRight className="h-5 w-5 shrink-0" />
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => onShowStage(stage.id)}
+          className="min-h-[44px] text-left text-sm font-semibold text-primary underline-offset-2 hover:underline max-sm:max-w-[56%]"
+        >
+          See all {p.total} tasks, tools and lessons
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function StageRow({
   stage,
   state,
   status,
+  isCurrent,
   open,
   onOpen,
   onToggle,
@@ -244,6 +438,7 @@ function StageCard({
   stage: JourneyStage;
   state: JourneyState;
   status: StageStatus;
+  isCurrent: boolean;
   open: boolean;
   onOpen: () => void;
   onToggle: (id: string) => void;
@@ -251,146 +446,187 @@ function StageCard({
   onSkip: (skip: boolean) => void;
 }) {
   const p = stageProgress(state, stage);
-  const steps = applicableSteps(state, stage);
-  const next = steps.find((s) => !isStepDone(state, s.id));
-  const dark = stage.dark;
-  const sub = dark ? "text-white/80" : "text-muted-foreground";
-
   return (
-    <section
+    <div
       id={`stage-${stage.id}`}
-      className={`scroll-mt-20 rounded-3xl p-4 shadow-[var(--bloom-shadow)] ${dark ? "text-white" : "text-foreground"}`}
-      style={{ background: stage.bg }}
+      className={`scroll-mt-20 overflow-hidden rounded-2xl border transition-colors ${
+        isCurrent ? "border-[var(--bloom-gold)] bg-[var(--tile-butter)]" : "border-border bg-card"
+      }`}
     >
-      <button type="button" onClick={onOpen} className="flex w-full items-start gap-3 text-left" aria-expanded={open}>
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card">
-          <StageIcon name={stage.icon} size={42} />
+      <button type="button" onClick={onOpen} aria-expanded={open} className="flex w-full items-center gap-3 p-2 pr-4 text-left">
+        <span className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl" style={{ background: tileOf(stage) }}>
+          <StageIcon name={stage.icon} size={46} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className={`flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide ${sub}`}>
-            Stage {stage.number}
-            <span className={`rounded-full px-2 py-0.5 normal-case tracking-normal ${dark ? "bg-white/15" : "bg-card/80"}`}>
-              {STATUS_LABEL[status]}
-            </span>
+          <span className="block text-base font-semibold leading-tight text-foreground sm:text-lg">
+            {stage.number}. {stage.title}
           </span>
-          <span className="mt-0.5 block font-serif text-xl font-semibold leading-tight">{stage.title}</span>
-          <span className={`block text-sm ${sub}`}>{stage.theme}</span>
-          {!p.skipped && (
-            <span className={`mt-1 block text-sm ${sub}`}>
-              {p.pct}% · {p.done} of {p.total} tasks{p.minutesLeft ? ` · ${minutesText(p.minutesLeft)} left` : ""}
+          {!p.complete && !p.skipped && p.done > 0 && (
+            <span className="block text-xs text-muted-foreground">
+              {p.done} of {p.total} tasks
             </span>
           )}
+          {p.skipped && <span className="block text-xs text-muted-foreground">Skipped</span>}
         </span>
-        <ChevronDown className={`mt-2 h-5 w-5 shrink-0 transition-transform ${sub} ${open ? "rotate-180" : ""}`} />
+        {isCurrent && (
+          <span className="shrink-0 rounded-full bg-[var(--bloom-gold)]/45 px-3 py-1 text-xs font-semibold text-foreground">Current</span>
+        )}
+        {status === "completed" ? (
+          <span
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bloom-sage)] text-white"
+            aria-label="Completed"
+          >
+            <Check className="h-5 w-5" strokeWidth={3} />
+          </span>
+        ) : (
+          <ChevronRight className={`h-5 w-5 shrink-0 text-foreground transition-transform ${open ? "rotate-90" : ""}`} aria-hidden />
+        )}
       </button>
+      {open && <StageDetails stage={stage} state={state} onToggle={onToggle} onOpenTask={onOpenTask} onSkip={onSkip} />}
+    </div>
+  );
+}
+
+function StageDetails({
+  stage,
+  state,
+  onToggle,
+  onOpenTask,
+  onSkip,
+}: {
+  stage: JourneyStage;
+  state: JourneyState;
+  onToggle: (id: string) => void;
+  onOpenTask: (id: string) => void;
+  onSkip: (skip: boolean) => void;
+}) {
+  const p = stageProgress(state, stage);
+  const steps = applicableSteps(state, stage);
+  const next = steps.find((s) => !isStepDone(state, s.id));
+  const learning = stageLearning(stage, state);
+
+  return (
+    <div className="space-y-3 border-t border-border/60 px-3 pb-4 pt-3">
+      <div className="flex items-end gap-2">
+        <PansyPose pose={STAGE_POSE[stage.id]} width={56} decorative className="shrink-0" />
+        <p className="min-w-0 flex-1 rounded-2xl rounded-bl-md bg-[var(--bloom-ivory)] px-4 py-3 text-sm leading-snug text-foreground">
+          <strong>Pansy:</strong> {stage.intro}
+        </p>
+      </div>
 
       {!p.skipped && (
-        <div className={`mt-3 h-2 overflow-hidden rounded-full ${dark ? "bg-white/20" : "bg-card/70"}`} aria-hidden>
-          <div className={`h-full rounded-full ${dark ? "bg-[var(--bloom-gold)]" : "bg-primary"}`} style={{ width: `${p.pct}%` }} />
-        </div>
-      )}
-
-      {open && (
-        <div className="mt-4 space-y-3">
-          <p className={`rounded-2xl px-4 py-3 text-sm leading-snug ${dark ? "bg-white/10" : "bg-card/80"}`}>
-            <strong>Pansy:</strong> {stage.intro}
-          </p>
-
-          {p.skipped ? (
-            <p className="text-sm">Skipped because you have no debt right now. Your other progress and badges are safe.</p>
-          ) : (
-            <ul className="space-y-2">
-              {steps.map((step) => {
-                const done = isStepDone(state, step.id);
-                const auto = AUTO_STEPS.includes(step.id);
-                return (
-                  <li key={step.id} className="flex items-center gap-1 rounded-2xl bg-card pr-3 text-foreground">
-                    <button
-                      type="button"
-                      role="checkbox"
-                      aria-checked={done}
-                      aria-label={step.label}
-                      disabled={auto}
-                      onClick={() => onToggle(step.id)}
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl disabled:cursor-default"
-                    >
-                      <span
-                        className={`flex h-6 w-6 items-center justify-center rounded-md border-2 ${done ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
-                      >
-                        {done && <Check className="h-4 w-4" />}
-                      </span>
-                    </button>
-                    <button type="button" onClick={() => onOpenTask(step.id)} className="min-w-0 flex-1 py-2 text-left">
-                      <span className={`block text-base leading-snug ${done ? "text-muted-foreground line-through" : ""}`}>
-                        {step.label}
-                      </span>
-                      <span className="text-xs text-muted-foreground">{step.minutes} min</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-
-          {stage.paths && !p.skipped && state.investPath && (
-            <p className={`text-sm ${sub}`}>
-              You&apos;re on the {defaultPath(state)} path.{" "}
-              <button type="button" className="min-h-[44px] underline underline-offset-2" onClick={() => onOpenTask("invest-path")}>
-                Change path
-              </button>
-            </p>
-          )}
-
-          {!p.skipped && next && (
-            <button
-              type="button"
-              onClick={() => onOpenTask(next.id)}
-              className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold ${
-                dark ? "bg-card text-foreground" : "bg-primary text-primary-foreground"
-              }`}
-            >
-              Next: {next.label} <ArrowRight className="h-4 w-4 shrink-0" />
-            </button>
-          )}
-          {p.complete && <p className="text-sm font-semibold">{stageCompleteMessage(stage)}</p>}
-
-          {stage.extras && (
-            <details className={`rounded-2xl px-4 py-3 ${dark ? "bg-white/10" : "bg-card/80"}`}>
-              <summary className="cursor-pointer text-sm font-semibold">{stage.extras.title}</summary>
-              <ul className="mt-2 space-y-2 text-sm">
-                {stage.extras.items.map((x) => (
-                  <li key={x.name}>
-                    <strong>{x.name}.</strong> <span className={sub}>{x.body}</span>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-
-          <div className="flex flex-wrap gap-2">
-            {stage.tools.map((t) => (
-              <Link
-                key={t.label}
-                href={t.href}
-                className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium ${dark ? "bg-white/15" : "bg-card"}`}
-              >
-                {t.label}
-              </Link>
-            ))}
+        <div>
+          <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden>
+            <div className="h-full rounded-full bg-[var(--bloom-sage)]" style={{ width: `${p.pct}%` }} />
           </div>
-
-          <p className={`text-xs ${sub}`}>
-            Badge: <strong>{stage.badge.title}</strong> · {stage.outcome}
+          <p className="mt-1 text-xs text-muted-foreground">
+            {p.pct}% · {p.done} of {p.total} tasks{p.minutesLeft ? ` · ${minutesText(p.minutesLeft)} left` : ""}
           </p>
-
-          {stage.skippable && (
-            <button type="button" onClick={() => onSkip(!p.skipped)} className={`min-h-[44px] text-sm underline underline-offset-2 ${sub}`}>
-              {p.skipped ? "I have debt to work on after all" : "I currently have no debt"}
-            </button>
-          )}
         </div>
       )}
-    </section>
+
+      {p.skipped ? (
+        <p className="text-sm">Skipped because you have no debt right now. Your other progress and badges are safe.</p>
+      ) : (
+        <ul className="space-y-1.5">
+          {steps.map((step) => {
+            const done = isStepDone(state, step.id);
+            const auto = AUTO_STEPS.includes(step.id);
+            return (
+              <li key={step.id} className="flex items-center gap-1 rounded-2xl bg-[var(--bloom-ivory)] pr-3 text-foreground">
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={done}
+                  aria-label={step.label}
+                  disabled={auto}
+                  onClick={() => onToggle(step.id)}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl disabled:cursor-default"
+                >
+                  <Tick done={done} />
+                </button>
+                <button type="button" onClick={() => onOpenTask(step.id)} className="min-w-0 flex-1 py-2 text-left">
+                  <span className={`block text-base leading-snug ${done ? "text-muted-foreground line-through" : ""}`}>{step.label}</span>
+                  <span className="text-xs text-muted-foreground">{step.minutes} min</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {stage.paths && !p.skipped && state.investPath && (
+        <p className="text-sm text-muted-foreground">
+          You&apos;re on the {defaultPath(state)} path.{" "}
+          <button type="button" className="min-h-[44px] underline underline-offset-2" onClick={() => onOpenTask("invest-path")}>
+            Change path
+          </button>
+        </p>
+      )}
+
+      {!p.skipped && next && (
+        <button
+          type="button"
+          onClick={() => onOpenTask(next.id)}
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground"
+        >
+          Next: {next.label} <ArrowRight className="h-4 w-4 shrink-0" />
+        </button>
+      )}
+      {p.complete && <p className="text-sm font-semibold text-foreground">{stageCompleteMessage(stage)}</p>}
+
+      {stage.extras && (
+        <details className="rounded-2xl bg-[var(--bloom-ivory)] px-4 py-3">
+          <summary className="cursor-pointer text-sm font-semibold">{stage.extras.title}</summary>
+          <ul className="mt-2 space-y-2 text-sm">
+            {stage.extras.items.map((x) => (
+              <li key={x.name}>
+                <strong>{x.name}.</strong> <span className="text-muted-foreground">{x.body}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <LinkGroup icon={<Wrench className="h-4 w-4" aria-hidden />} title="Tools for this stage" links={stage.tools} />
+      <LinkGroup icon={<BookOpen className="h-4 w-4" aria-hidden />} title="Learn" links={learning} />
+
+      <p className="text-xs text-muted-foreground">
+        Badge: <strong>{stage.badge.title}</strong> · {stage.outcome}
+      </p>
+
+      {stage.skippable && (
+        <button
+          type="button"
+          onClick={() => onSkip(!p.skipped)}
+          className="min-h-[44px] text-sm text-muted-foreground underline underline-offset-2"
+        >
+          {p.skipped ? "I have debt to work on after all" : "I currently have no debt"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function LinkGroup({ icon, title, links }: { icon: React.ReactNode; title: string; links: { label: string; href: string }[] }) {
+  if (links.length === 0) return null;
+  return (
+    <div>
+      <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        {icon} {title}
+      </p>
+      <div className="mt-1.5 flex flex-wrap gap-2">
+        {links.map((t) => (
+          <Link
+            key={t.label}
+            href={t.href}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground"
+          >
+            {t.label}
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }
 
