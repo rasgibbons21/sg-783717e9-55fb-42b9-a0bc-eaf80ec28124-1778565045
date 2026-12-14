@@ -17,6 +17,10 @@ import {
   type LucideIcon,
   Layers,
   Newspaper,
+  Flower2,
+  Sun,
+  ClipboardList,
+  CalendarDays,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
@@ -41,6 +45,11 @@ const TOOLS: Tool[] = [
   { href: "/tools/emergency-fund", title: "Emergency fund", body: "Set your safety cushion and track the gap.", icon: ShieldCheck },
   { href: "/tools/net-worth", title: "Net worth", body: "What you own minus what you owe, kept on this device.", icon: TrendingUp },
   { href: "/tools/bills", title: "Bill tracker", body: "List your bills, see what's due next and tick them off.", icon: CalendarCheck },
+  { href: "/garden", title: "My Bloom Garden", body: "Your garden, Bloom Points and badges grow as you learn and plan.", icon: Flower2 },
+  { href: "/challenges", title: "Money challenges", body: "Seven-day, thirty-day and no-spend challenges, or make your own.", icon: Trophy },
+  { href: "/today", title: "Today", body: "A daily check-in, tip, challenge and question in a few minutes.", icon: Sun },
+  { href: "/reviews/weekly", title: "Weekly review", body: "A short look back at your week and the bills coming up.", icon: ClipboardList },
+  { href: "/reviews/monthly", title: "Monthly report", body: "A kind report card on your habits, with ideas for next month.", icon: CalendarDays },
   { href: "/tools/trade-planner", title: "Trade planner", body: "Work out your size, risk and reward before you trade.", icon: Calculator },
   {
     href: "/tools/options",

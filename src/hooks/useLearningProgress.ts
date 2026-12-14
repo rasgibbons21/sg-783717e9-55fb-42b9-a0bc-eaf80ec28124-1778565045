@@ -7,11 +7,13 @@ import { flushPendingCompletions } from "@/lib/lessons/saveProgress";
 export function useLearningProgress() {
   const { userId } = useSubscription();
   const [completed, setCompleted] = useState<string[]>([]);
+  const [quizzes, setQuizzes] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!userId) {
       setCompleted([]);
+      setQuizzes([]);
       setLoading(false);
       return;
     }
@@ -19,10 +21,12 @@ export function useLearningProgress() {
     setLoading(true);
     // Any lesson that couldn't be saved earlier gets another try first.
     flushPendingCompletions()
-      .then(() => supabase.from("lesson_progress").select("lesson_id").eq("user_id", userId).eq("completed", true))
+      .then(() => supabase.from("lesson_progress").select("lesson_id, quiz_completed").eq("user_id", userId).eq("completed", true))
       .then(({ data }) => {
         if (!active) return;
-        setCompleted((data ?? []).map((row) => row.lesson_id as string));
+        const rows = (data ?? []) as { lesson_id: string; quiz_completed: boolean | null }[];
+        setCompleted(rows.map((row) => row.lesson_id));
+        setQuizzes(rows.filter((row) => row.quiz_completed).map((row) => row.lesson_id));
         setLoading(false);
       });
     return () => {
@@ -30,5 +34,5 @@ export function useLearningProgress() {
     };
   }, [userId]);
 
-  return { completed, loading };
+  return { completed, quizzes, loading };
 }

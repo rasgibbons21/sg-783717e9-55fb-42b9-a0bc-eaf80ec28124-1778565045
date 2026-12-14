@@ -57,7 +57,7 @@ export const HOME_SECTIONS: HomeSection[] = [
       { label: "Bill Tracker", href: "/tools/bills", icon: CalendarCheck, bloomIcon: "bill-tracker", tint: "mint" },
       { label: "Emergency Fund", href: "/tools/emergency-fund", icon: ShieldCheck, bloomIcon: "emergency-fund", tint: "butter" },
       { label: "Net Worth", href: "/tools/net-worth", icon: TrendingUp, bloomIcon: "net-worth", tint: "lavender" },
-      { label: "Savings Challenges", href: "/budget#challenges", icon: Trophy, bloomIcon: "savings-challenges", tint: "peach" },
+      { label: "Savings Challenges", href: "/challenges", icon: Trophy, bloomIcon: "savings-challenges", tint: "peach" },
       { label: "Calculators", href: "/tools/calculators", icon: Calculator, bloomIcon: "calculators", tint: "sky" },
     ],
   },

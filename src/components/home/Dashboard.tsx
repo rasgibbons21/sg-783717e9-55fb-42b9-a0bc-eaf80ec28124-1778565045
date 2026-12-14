@@ -249,8 +249,8 @@ function GardenCard({ journey, loaded }: { journey: JourneyState; loaded: boolea
             </p>
           </>
         )}
-        <Link href="/journey" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-          Grow my garden <ArrowRight className="h-4 w-4" aria-hidden />
+        <Link href="/garden" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+          Visit my garden <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
     </section>
@@ -278,6 +278,9 @@ function DailyChallengeCard({ journey, loaded, update, now }: { journey: Journey
       >
         <Check className="h-4 w-4" aria-hidden /> {done ? "Done for today" : "Mark as done"}
       </button>
+      <Link href="/today" className="ml-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+        More for today <ArrowRight className="h-4 w-4" aria-hidden />
+      </Link>
     </section>
   );
 }
@@ -287,7 +290,7 @@ function Achievements({ journey, loaded }: { journey: JourneyState; loaded: bool
   const earned = badges(journey).filter((b) => b.earned);
   return (
     <section aria-labelledby="achievements" className="space-y-3">
-      <SectionHeading href="/journey" linkLabel="All badges">
+      <SectionHeading href="/achievements" linkLabel="All badges">
         <span id="achievements">Recent achievements</span>
       </SectionHeading>
       {earned.length === 0 ? (
