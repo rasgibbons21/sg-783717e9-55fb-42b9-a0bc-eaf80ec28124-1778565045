@@ -159,11 +159,9 @@ export default function ProfilePage() {
               <Link href="/lessons" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-2">
                 Go to lessons
               </Link>
-              {hasFinishedCourse(completed) && (
-                <Link href="/app/certificate?course=stock-analysis-foundations&level=beginner" className="mt-4 flex items-center gap-2 rounded-2xl bg-card p-4 font-semibold text-foreground">
-                  <Award className="h-5 w-5 text-primary" /> See your certificate
-                </Link>
-              )}
+              <Link href="/certificates" className="mt-4 flex items-center gap-2 rounded-2xl bg-card p-4 font-semibold text-foreground">
+                <Award className="h-5 w-5 text-primary" /> {hasFinishedCourse(completed) ? "See your certificates" : "Certificates you can earn"}
+              </Link>
             </section>
 
             <section className="rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]" aria-labelledby="tests-heading">

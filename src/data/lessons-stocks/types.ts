@@ -20,6 +20,8 @@ export interface StrategyStep {
   focus: "pattern" | "context" | "volume" | "timeframe" | "entry" | "stop" | "target" | "skip";
 }
 
+export type ExploreWidget = "compound" | "diversify" | "fees" | "riskPerTrade" | "savingVsInvesting";
+
 export type BaseBlock =
   | { type: "text"; body: string }
   | { type: "pansy"; body: string }
@@ -60,6 +62,8 @@ export type BaseBlock =
       plan: { direction: "long" | "short"; entry: number; stop: number; target: number };
       steps: StrategyStep[];
     }
+  /** A hands-on explanation with sliders. Nothing is scored; every figure is worked out from what she sets. */
+  | { type: "explore"; widget: ExploreWidget; title: string; caption: string }
   /** Hands her to Practice with the setup and timeframe already picked. */
   | { type: "practiceCta"; setup: SetupType; timeframe: Timeframe; body: string };
 
@@ -76,6 +80,8 @@ export interface Lesson {
   blocks: LessonBlock[];
   /** One line saying what to try in Practice after this lesson. */
   practiceHint: string;
+  /** Where that hint is tried, when it isn't Practice. */
+  practiceHref?: string;
 }
 
 /** A lesson as written in a module file, before stages are attached. */

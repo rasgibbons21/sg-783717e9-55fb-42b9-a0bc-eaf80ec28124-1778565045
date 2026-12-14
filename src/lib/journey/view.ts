@@ -46,18 +46,18 @@ export function stageLearning(stage: JourneyStage, state: JourneyState): { label
     case "invest":
       return state.investPath === "trading"
         ? [
-            { label: "Active trading lessons", href: "/lessons?path=active" },
+            { label: "Trading foundations path", href: "/lessons?path=trading" },
             { label: "Chart skills course", href: "/lessons?path=chart" },
-            { label: "Beginner lessons", href: "/lessons?path=beginner" },
+            { label: "Active trading lessons", href: "/lessons?path=active" },
           ]
         : [
+            { label: "Long-term investing path", href: "/lessons?path=investing" },
             { label: "Beginner lessons", href: "/lessons?path=beginner" },
             { label: "Options lessons", href: "/lessons?path=options" },
-            { label: "Chart skills course", href: "/lessons?path=chart" },
           ];
     case "bloom":
       return [
-        { label: "Chart skills certificate", href: "/lessons?path=chart" },
+        { label: "My certificates", href: "/certificates" },
         { label: "Ask Pansy to review my plan", href: askPansy("Can you help me review my money plan?") },
       ];
   }

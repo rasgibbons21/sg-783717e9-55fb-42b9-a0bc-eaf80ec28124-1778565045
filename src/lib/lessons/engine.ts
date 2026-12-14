@@ -1,6 +1,6 @@
 import type { BaseBlock as LessonBlock, Lesson, Stage } from "@/data/lessons-stocks/types";
 
-const READING_BLOCKS: LessonBlock["type"][] = ["text", "pansy", "workedExample", "strategy", "practiceCta"];
+const READING_BLOCKS: LessonBlock["type"][] = ["text", "pansy", "workedExample", "explore", "strategy", "practiceCta"];
 
 export const STAGE_LABEL: Record<Stage, string> = { lesson: "Lesson", strategy: "Strategy", test: "Test", practice: "Practice" };
 

@@ -193,8 +193,20 @@ function PracticeDesk() {
   return (
     <div className="mx-auto max-w-2xl space-y-5 px-4 py-6">
       <header>
-        <h1 className="text-4xl leading-tight text-foreground">Practise what you just learned, with structure</h1>
-        <p className="mt-2 text-base text-muted-foreground">Simulated money on real US stocks. What matters here is the quality of your plan.</p>
+        <p className="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-foreground">Simulated · pretend money only</p>
+        <h1 className="mt-3 text-4xl leading-tight text-foreground">Practise what you just learned, with structure</h1>
+        <p className="mt-2 text-base text-muted-foreground">
+          Simulated money on real US stocks. Nothing here is a real trade, and practice results don&apos;t show what real trading would earn. What matters
+          is the quality of your plan.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href="/lessons/paper-trading?path=trading" className="inline-flex h-9 items-center rounded-full border border-primary px-4 text-sm font-semibold text-foreground">
+            How to paper trade
+          </Link>
+          <Link href="/lessons/reviewing-practice-results?path=trading" className="inline-flex h-9 items-center rounded-full border border-primary px-4 text-sm font-semibold text-foreground">
+            Review your practice
+          </Link>
+        </div>
       </header>
 
       <section className="grid grid-cols-3 gap-3 rounded-3xl border border-[var(--bloom-rule)] bg-card p-5">
@@ -203,7 +215,7 @@ function PracticeDesk() {
           <p className="font-serif text-2xl text-foreground">{money(balance)}</p>
         </div>
         <div>
-          <p className="text-xs text-muted-foreground">Results</p>
+          <p className="text-xs text-muted-foreground">Simulated results</p>
           <p className={cn("font-serif text-2xl", totalResult >= 0 ? "text-[var(--bloom-sage)]" : "text-[var(--bloom-blush)]")}>
             {totalResult >= 0 ? "+" : "-"}
             {money(Math.abs(totalResult))}

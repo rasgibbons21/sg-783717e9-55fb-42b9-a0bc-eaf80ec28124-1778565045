@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import type { LessonBlock } from "@/data/lessons-stocks/types";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,7 @@ export function QuizBlock({ block, onAnswered }: { block: QuizData; onAnswered: 
   const [picked, setPicked] = useState<number | null>(null);
   const [tries, setTries] = useState(0);
   const solved = picked === block.correct;
+  const askHref = `/ask-pansy?q=${encodeURIComponent(`Can you explain this lesson question: ${block.q}`)}`;
 
   const pick = (index: number) => {
     if (solved) return;
@@ -38,7 +40,18 @@ export function QuizBlock({ block, onAnswered }: { block: QuizData; onAnswered: 
         ))}
       </div>
       {picked !== null && (
-        <Feedback good={solved}>{solved ? block.explanation : "Not quite, and that's completely fine. Have another look and try again."}</Feedback>
+        <Feedback good={solved}>
+          {solved ? (
+            block.explanation
+          ) : (
+            <>
+              Not quite, and that&apos;s completely fine. Have another look and try again.{" "}
+              <Link href={askHref} className="font-semibold text-primary underline">
+                Ask Pansy to explain
+              </Link>
+            </>
+          )}
+        </Feedback>
       )}
     </div>
   );

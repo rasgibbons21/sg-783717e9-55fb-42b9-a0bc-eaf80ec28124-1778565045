@@ -49,7 +49,7 @@ describe("stages", () => {
   it("gives every task a real destination", () => {
     for (const step of ALL_STEPS) {
       expect(step.href.startsWith("/")).toBe(true);
-      const lesson = step.href.match(/^\/lessons\/(.+)$/);
+      const lesson = step.href.match(/^\/lessons\/([^?#]+)/);
       if (lesson) expect(getLesson(lesson[1]), step.href).toBeDefined();
     }
   });

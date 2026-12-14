@@ -6,6 +6,7 @@ import { M5_INSTITUTIONAL } from "./m5-institutional";
 import { M6_MODELS } from "./m6-models";
 import { M7_EXECUTION } from "./m7-execution";
 import { ACTIVE_LESSONS, BEGINNER_LESSONS, OPTIONS_LESSONS } from "./path-lessons";
+import { INVESTING_LESSONS, TRADING_LESSONS } from "./path-investing";
 import { stageConcept } from "./template";
 import type { Lesson, LessonModule, RawLesson } from "./types";
 
@@ -33,10 +34,12 @@ export const ALL_LESSONS: Lesson[] = [
 ].map(staged);
 
 /** Lessons written for the learning paths. They sit outside the chart course, so they don't change its certificate. */
-export const PATH_LESSONS: Lesson[] = [...BEGINNER_LESSONS, ...ACTIVE_LESSONS, ...OPTIONS_LESSONS].map(staged);
+export const PATH_LESSONS: Lesson[] = [...BEGINNER_LESSONS, ...ACTIVE_LESSONS, ...OPTIONS_LESSONS, ...INVESTING_LESSONS, ...TRADING_LESSONS].map(staged);
 
 export interface LearningPath {
-  id: "beginner" | "active" | "options" | "chart";
+  id: "investing" | "trading" | "beginner" | "active" | "options" | "chart";
+  /** Shown on the tab, when it differs from the title. */
+  short?: string;
   title: string;
   subtitle: string;
   slugs: string[];
@@ -44,6 +47,50 @@ export interface LearningPath {
 
 /** The Academy's paths. Beginner and Active trading also borrow lessons from the chart course. */
 export const LEARNING_PATHS: LearningPath[] = [
+  {
+    id: "investing",
+    title: "Long-term investing",
+    short: "Investing",
+    subtitle: "Twelve short lessons, from what investing is to retirement and a practice portfolio. Finish them for a certificate.",
+    slugs: [
+      "what-is-investing",
+      "saving-vs-investing",
+      "how-the-stock-market-works",
+      "understanding-bonds",
+      "stocks-and-etfs",
+      "compound-growth",
+      "diversification",
+      "market-risk",
+      "investment-fees",
+      "long-term-investing",
+      "retirement-basics",
+      "simulated-portfolios",
+    ],
+  },
+  {
+    id: "trading",
+    title: "Trading foundations",
+    short: "Trading",
+    subtitle: "Sixteen lessons from how markets work to reviewing your practice trades, all with pretend money. Finish them for a certificate.",
+    slugs: [
+      "how-the-stock-market-works",
+      "trading-vs-investing",
+      "candles-and-volume",
+      "timeframes",
+      "trend-and-swings",
+      "support-and-resistance",
+      "break-of-structure",
+      "relative-volume",
+      "where-liquidity-rests",
+      "fair-value-gaps",
+      "order-blocks",
+      "risk-management-basics",
+      "trading-psychology",
+      "the-execution-checklist",
+      "paper-trading",
+      "reviewing-practice-results",
+    ],
+  },
   {
     id: "beginner",
     title: "Beginner",
@@ -76,19 +123,25 @@ export function getLesson(slug: string): Lesson | undefined {
   return EVERY_LESSON.find((lesson) => lesson.slug === slug);
 }
 
-export function pathOf(slug: string): LearningPath | undefined {
+/** Which order a lesson's "next" follows when no path is named: the first written path that holds it, or the chart course. */
+const OWN_ORDER: LearningPath["id"][] = ["beginner", "active", "options", "investing", "trading"];
+
+export function pathOf(slug: string, preferred?: string): LearningPath | undefined {
+  const wanted = LEARNING_PATHS.find((path) => path.id === preferred && path.slugs.includes(slug));
+  if (wanted) return wanted;
   const own = PATH_LESSONS.some((lesson) => lesson.slug === slug);
-  return LEARNING_PATHS.find((path) => (own ? path.id !== "chart" : path.id === "chart") && path.slugs.includes(slug));
+  if (!own) return LEARNING_PATHS.find((path) => path.id === "chart" && path.slugs.includes(slug));
+  return OWN_ORDER.map((id) => LEARNING_PATHS.find((path) => path.id === id)).find((path) => path?.slugs.includes(slug));
 }
 
 export function pathLessons(path: LearningPath): Lesson[] {
   return path.slugs.map((slug) => getLesson(slug)).filter((lesson): lesson is Lesson => Boolean(lesson));
 }
 
-/** The next lesson in the same path. Chart course lessons keep the course order. */
-export function nextLesson(slug: string): Lesson | null {
-  const own = PATH_LESSONS.some((lesson) => lesson.slug === slug);
-  const order = own ? pathOf(slug)?.slugs ?? [] : ALL_LESSONS.map((lesson) => lesson.slug);
+/** The next lesson in the path she is following. With no path named, written lessons follow their own path and chart lessons the course. */
+export function nextLesson(slug: string, preferredPath?: string): Lesson | null {
+  const path = pathOf(slug, preferredPath);
+  const order = path?.slugs ?? [];
   const index = order.indexOf(slug);
   return index >= 0 && order[index + 1] ? getLesson(order[index + 1]) ?? null : null;
 }

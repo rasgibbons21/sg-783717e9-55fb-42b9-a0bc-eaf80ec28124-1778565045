@@ -18,6 +18,7 @@ import { ChartPlanBlock } from "./blocks/ChartPlanBlock";
 import { WorkedExampleBlock } from "./blocks/WorkedExampleBlock";
 import { StrategyBlock } from "./blocks/StrategyBlock";
 import { PracticeCtaBlock } from "./blocks/PracticeCtaBlock";
+import { ExploreBlock } from "./blocks/ExploreBlock";
 import { LessonComplete } from "./LessonComplete";
 import { StageBar } from "./StageBar";
 import { StageIntro } from "./StageIntro";
@@ -53,6 +54,8 @@ function Block({ block, onAnswered }: { block: LessonBlock; onAnswered: (firstTr
       return <StrategyBlock block={block} />;
     case "practiceCta":
       return <PracticeCtaBlock block={block} />;
+    case "explore":
+      return <ExploreBlock block={block} />;
   }
 }
 

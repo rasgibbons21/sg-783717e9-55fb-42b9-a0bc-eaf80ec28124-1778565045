@@ -16,6 +16,8 @@ export const BIAS_OPTIONS = ["Rising: higher highs and higher lows", "Falling: l
 
 export const text = (body: string): Block<"text"> => ({ type: "text", body });
 export const pansy = (body: string): Block<"pansy"> => ({ type: "pansy", body });
+export const explore = (widget: Block<"explore">["widget"], title: string, caption: string): Block<"explore"> => ({ type: "explore", widget, title, caption });
+export const quiz = (q: string, options: string[], correct: number, explanation: string): Block<"quiz"> => ({ type: "quiz", q, options, correct, explanation });
 
 export function find(built: Built<unknown>, prompt: string, answer: number[], explanation: string, bands?: ChartSpec["bands"]): Block<"chartFind"> {
   return { type: "chartFind", prompt, chart: { ...chart5m(built), ...(bands ? { bands } : {}) }, answer, explanation };
@@ -131,7 +133,7 @@ export function strategyFrom(parts: SetupParts): Block<"strategy"> {
  * everything is the test, including short explanations between questions, so the lesson reads Lesson then Test.
  */
 export function stageConcept(lesson: RawLesson): Lesson {
-  const reading = new Set<BaseBlock["type"]>(["text", "pansy", "workedExample"]);
+  const reading = new Set<BaseBlock["type"]>(["text", "pansy", "workedExample", "explore"]);
   const firstQuestion = lesson.blocks.findIndex((block) => !reading.has(block.type));
   return {
     ...lesson,

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useRouter } from "next/router";
 import { BloomMark } from "@/components/brand/BloomMark";
 import Link from "next/link";
 import confetti from "canvas-confetti";
@@ -8,8 +9,7 @@ import type { Lesson } from "@/data/lessons-stocks/types";
 import { lessonsInModule, nextLesson } from "@/data/lessons-stocks";
 import { RiskNote } from "@/components/RiskNote";
 import { useBrokerNotice } from "@/hooks/useBrokerNotice";
-
-export const POINTS_PER_LESSON = 5;
+import { POINTS } from "@/lib/engagement/engine";
 
 interface Props {
   lesson: Lesson;
@@ -20,7 +20,10 @@ interface Props {
 
 export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props) {
   const notice = useBrokerNotice();
-  const next = nextLesson(lesson.slug);
+  const router = useRouter();
+  const pathId = typeof router.query.path === "string" ? router.query.path : undefined;
+  const next = nextLesson(lesson.slug, pathId);
+  const practiceHref = lesson.practiceHref ?? "/practice";
   const moduleLessons = lessonsInModule(lesson.moduleId);
   const finishedModule = moduleLessons[moduleLessons.length - 1]?.slug === lesson.slug;
 
@@ -52,7 +55,7 @@ export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props)
 
       {saveState === "saved" && isNew && (
         <p className="mt-3 inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-foreground">
-          +{POINTS_PER_LESSON} points
+          +{POINTS.lesson} Bloom Points
         </p>
       )}
       {saveState === "saving" && (
@@ -72,7 +75,7 @@ export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props)
       <div className="mt-6 space-y-3 text-left">
         {next && (
           <Link
-            href={`/lessons/${next.slug}`}
+            href={pathId ? `/lessons/${next.slug}?path=${pathId}` : `/lessons/${next.slug}`}
             className="flex items-center justify-between rounded-3xl bg-primary p-5 text-primary-foreground transition-transform active:scale-[0.98]"
           >
             <span>
@@ -83,8 +86,8 @@ export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props)
           </Link>
         )}
 
-        <Link href="/practice" className="block rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)] transition-transform active:scale-[0.98]">
-          <span className="block font-serif text-lg font-semibold text-foreground">Practise this, safely</span>
+        <Link href={practiceHref} className="block rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)] transition-transform active:scale-[0.98]">
+          <span className="block font-serif text-lg font-semibold text-foreground">{practiceHref === "/practice" ? "Practise this, safely" : "Try it next"}</span>
           <span className="mt-1 block text-base text-muted-foreground">{lesson.practiceHint}</span>
         </Link>
 
