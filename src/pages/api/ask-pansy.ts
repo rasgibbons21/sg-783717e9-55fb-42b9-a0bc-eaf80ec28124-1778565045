@@ -5,6 +5,7 @@ import { rateLimit, RATE_LIMIT_RESPONSE } from "@/lib/rateLimit";
 import { rejectOversizedBody, validateMessage, sanitizeHistory } from "@/lib/validateInput";
 import { PANSY_GENERAL_PERSONA } from "@/lib/pansyPersona";
 import { scrubDirectives } from "@/lib/outputFilter";
+import { describePansyContext } from "@/lib/pansy/context";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -23,7 +24,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (limited) return res.status(429).json(RATE_LIMIT_RESPONSE);
 
   try {
-    const { message, history } = req.body;
+    const { message, history, context } = req.body;
 
     const validMessage = validateMessage(message);
     if (!validMessage || !validMessage.trim()) {
@@ -40,7 +41,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const result = await anthropic.messages.create({
       model: "claude-sonnet-4-5",
       max_tokens: 1024,
-      system: PANSY_GENERAL_PERSONA,
+      system: [PANSY_GENERAL_PERSONA, describePansyContext(context)].filter(Boolean).join("\n\n"),
       messages,
     });
 
@@ -48,6 +49,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(200).json({ reply: scrubDirectives(reply?.type === "text" ? reply.text : "") });
   } catch (error: unknown) {
     console.error("Ask Pansy route error:", error);
-    return res.status(500).json({ error: (error as Error).message || String(error) });
+    return res.status(500).json({ error: "Pansy couldn't answer just now. Please try again in a moment." });
   }
 }

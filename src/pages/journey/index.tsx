@@ -180,9 +180,9 @@ export default function JourneyPage() {
                   {badges(state).map((b) => (
                     <div
                       key={b.key}
-                      className={`flex items-center gap-2 rounded-2xl bg-card p-3 shadow-[var(--bloom-shadow)] ${b.earned ? "" : "opacity-50"}`}
+                      className={`flex items-center gap-2 rounded-2xl bg-card p-3 shadow-[var(--bloom-shadow)] ${b.earned ? "" : "bg-card/60"}`}
                     >
-                      <StageIcon name={b.stage ? getStage(b.stage).icon : "flower"} size={32} className={b.earned ? "" : "grayscale"} />
+                      <StageIcon name={b.stage ? getStage(b.stage).icon : "flower"} size={32} className={b.earned ? "" : "opacity-50 grayscale"} />
                       <div className="min-w-0">
                         <p className="text-sm font-semibold leading-tight text-foreground">{b.title}</p>
                         <p className="text-xs leading-tight text-muted-foreground">{b.earned ? "Earned" : b.description}</p>

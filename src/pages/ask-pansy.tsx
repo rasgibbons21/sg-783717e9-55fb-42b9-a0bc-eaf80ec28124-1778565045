@@ -9,6 +9,8 @@ import { BloomMark } from "@/components/brand/BloomMark";
 import { useSubscription } from "@/contexts/SubscriptionContext";
 import { trackPansyChat } from "@/lib/analytics";
 import { practiceFetch } from "@/lib/practice/api";
+import { useJourney } from "@/lib/journey/useJourney";
+import { pansyContextFromJourney, suggestedQuestions } from "@/lib/pansy/context";
 import { cn } from "@/lib/utils";
 
 interface Message {
@@ -29,7 +31,8 @@ const TROUBLE = "I'm having a little trouble answering just now. Please try agai
 
 export default function AskPansyPage() {
   const router = useRouter();
-  const { isLoggedIn, isLoading: authLoading } = useSubscription();
+  const { isLoggedIn, isLoading: authLoading, userId, userName } = useSubscription();
+  const { state: journey, loaded: journeyLoaded } = useJourney(userId);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
@@ -51,21 +54,21 @@ export default function AskPansyPage() {
       setSending(true);
       const { ok, data } = await practiceFetch<{ reply: string }>("/api/ask-pansy", {
         method: "POST",
-        body: JSON.stringify({ message, history }),
+        body: JSON.stringify({ message, history, context: journeyLoaded ? pansyContextFromJourney(journey, userName) : undefined }),
       });
       setMessages((current) => [...current, { role: "assistant", content: ok && data.reply ? data.reply : TROUBLE }]);
       setSending(false);
     },
-    [messages, sending],
+    [messages, sending, journey, journeyLoaded, userName],
   );
 
   useEffect(() => {
     const question = typeof router.query.q === "string" ? router.query.q : "";
-    if (question && isLoggedIn && !autoSent.current) {
+    if (question && isLoggedIn && journeyLoaded && !autoSent.current) {
       autoSent.current = true;
       send(question);
     }
-  }, [isLoggedIn, router.query.q, send]);
+  }, [isLoggedIn, journeyLoaded, router.query.q, send]);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -102,7 +105,7 @@ export default function AskPansyPage() {
                       Hello, I&apos;m Pansy. Ask me about reading stock charts, fair value gaps, structure, your lessons or what to learn next. I&apos;ll explain things in plain language. I don&apos;t give trade calls, but I&apos;ll happily teach you how to think things through.
                     </p>
                     <div className="mt-4 flex flex-col gap-2">
-                      {SUGGESTED.map((suggestion) => (
+                      {suggestedQuestions(journeyLoaded ? pansyContextFromJourney(journey, userName) : null, SUGGESTED).map((suggestion) => (
                         <motion.button
                           key={suggestion}
                           whileTap={{ scale: 0.98 }}

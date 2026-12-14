@@ -103,7 +103,7 @@ export default function DeleteAccount() {
 
                 <p className="text-sm text-muted-foreground">
                   Deletion requests are processed within <strong>30 days</strong>. If you change your mind, contact us at{" "}
-                  <a href="mailto:cindervaultenterprisesllc@gmail.com" className="text-primary hover:underline">
+                  <a href="mailto:cindervaultenterprisesllc@gmail.com" className="break-all text-primary underline">
                     cindervaultenterprisesllc@gmail.com
                   </a>{" "}
                   before processing is complete.

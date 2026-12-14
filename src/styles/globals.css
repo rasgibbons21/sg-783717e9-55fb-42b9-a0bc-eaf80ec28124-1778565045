@@ -32,7 +32,7 @@
     --bloom-blush-pink: #FADDE1;
     --bloom-alert: #C2413B;
     --bloom-alert-soft: rgba(194, 65, 59, 0.10);
-    --bloom-blush-text: var(--bloom-alert);
+    --bloom-blush-text: #A3302B;
     --bloom-blush-soft: rgba(232, 160, 180, 0.22);
     --bloom-gold: #E9B34C;
     --bloom-shadow: 0 1px 2px rgba(50, 19, 41, 0.04), 0 8px 24px -10px rgba(50, 19, 41, 0.12);

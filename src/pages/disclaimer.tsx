@@ -20,7 +20,7 @@ export default function Disclaimer() {
           <div className="flex items-start gap-4">
             <AlertTriangle className="h-6 w-6 shrink-0 text-destructive" />
             <div>
-              <h2 className="mb-2 font-serif text-xl font-semibold text-destructive">IMPORTANT - PLEASE READ CAREFULLY</h2>
+              <h2 className="mb-2 font-serif text-xl font-semibold text-red-800">IMPORTANT - PLEASE READ CAREFULLY</h2>
               <p className="text-sm text-foreground">
                 The following disclaimer contains critical information about the limitations of our services. By using Bloom, you acknowledge that you have read and understood this disclaimer.
               </p>

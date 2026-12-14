@@ -4,9 +4,12 @@ import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { RiskNote } from "@/components/RiskNote";
 import { BloomMark } from "@/components/brand/BloomMark";
+import { ALL_LESSONS, PATH_LESSONS } from "@/data/lessons-stocks";
+
+const LESSON_COUNT = new Set([...ALL_LESSONS, ...PATH_LESSONS].map((l) => l.slug)).size;
 
 const OFFERS = [
-  { icon: BookOpen, title: "Interactive lessons", body: "26 lessons from reading a chart to fair value gaps, order blocks and the full execution checklist." },
+  { icon: BookOpen, title: "Interactive lessons", body: `${LESSON_COUNT} short lessons, from money basics and long-term investing to reading a chart and the full execution checklist.` },
   { icon: LineChart, title: "Practice with structure", body: "Plan trades on real US stocks with simulated money, and get a process score for every one." },
   { icon: Trophy, title: "Leaderboards", body: "One for learning and one for practice gains, so progress is visible and shared." },
   { icon: Wallet, title: "Budget & savings with Pansy", body: "Pay yourself first, see the maths of your plan, log daily spending, and celebrate savings milestones." },

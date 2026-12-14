@@ -43,10 +43,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-5xl items-center gap-2 px-4">
+        <div className="mx-auto flex h-16 max-w-5xl items-center gap-2 px-3 sm:px-4">
           <Link href="/" className="flex items-center gap-2">
             <BloomMark size={32} />
-            <span className="hidden whitespace-nowrap font-serif text-lg font-semibold text-foreground min-[360px]:inline sm:text-xl">
+            <span className="hidden whitespace-nowrap font-serif text-base font-semibold text-foreground min-[340px]:inline sm:text-xl">
               She Blooms Wealth
             </span>
           </Link>
@@ -54,7 +54,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {!isLoading && !isLoggedIn && (
               <Link
                 href="/onboarding?mode=login"
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-full px-3 text-sm font-semibold text-foreground"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-full px-2 text-sm font-semibold text-foreground sm:px-3"
               >
                 Sign in
               </Link>
@@ -62,7 +62,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {!isLoading && (
               <Link
                 href={isLoggedIn ? "/home" : "/onboarding"}
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-transform active:scale-95"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-primary px-3 text-sm font-semibold sm:px-4 text-primary-foreground transition-transform active:scale-95"
               >
                 {isLoggedIn ? "Open the app" : "Start free"}
               </Link>
