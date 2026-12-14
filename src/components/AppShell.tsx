@@ -2,9 +2,12 @@ import { ReactNode } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, UserRound } from "lucide-react";
 import { HEADER_ITEMS, MOBILE_TAB_ITEMS, TAB_ITEMS, isActiveTab } from "@/config/navigation";
 import { BloomMark } from "@/components/brand/BloomMark";
+import { BloomIcon } from "@/components/brand/BloomIcon";
+import { PansyAvatar } from "@/components/journey/JourneyBits";
+import { NotificationBell } from "@/components/home/NotificationBell";
 import { RiskNote } from "@/components/RiskNote";
 import { ReviewPrompt, useAutoReviewPrompt } from "@/components/ReviewPrompt";
 import { cn } from "@/lib/utils";
@@ -45,17 +48,19 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <Link href="/home" className="flex items-center gap-2">
             <BloomMark size={32} />
-            <span className="whitespace-nowrap font-serif text-lg font-semibold tracking-tight text-foreground sm:text-xl">She Blooms <span className="text-primary">Wealth</span></span>
+            <span className="whitespace-nowrap font-serif text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+              She Blooms <span className="text-primary">Wealth</span>
+            </span>
           </Link>
 
-          <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="ml-4 hidden items-center gap-0.5 lg:flex" aria-label="Main">
             {TAB_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActiveTab(path, item) ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                  "whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors",
                   isActiveTab(path, item) ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary",
                 )}
               >
@@ -66,15 +71,27 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             {HEADER_ITEMS.map(({ href, label }) => (
-              <Link key={href} href={href} className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary">
+              <Link
+                key={href}
+                href={href}
+                className="hidden rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary sm:inline-flex"
+              >
                 {label}
               </Link>
             ))}
+            <NotificationBell />
+            <Link
+              href="/profile"
+              aria-label="My profile"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-foreground transition-transform active:scale-95"
+            >
+              <UserRound className="h-5 w-5" aria-hidden />
+            </Link>
           </div>
         </div>
       </header>
 
-      <main className="w-full flex-1 pb-24 lg:pb-8">
+      <main className="w-full flex-1 pb-28 lg:pb-8">
         {children}
         <RiskNote variant="footer" />
       </main>
@@ -84,24 +101,45 @@ export function AppShell({ children }: { children: ReactNode }) {
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
         aria-label="Main"
       >
-        <div className="mx-auto grid h-16 max-w-lg grid-cols-5">
+        <div className="mx-auto grid h-[68px] max-w-lg grid-cols-5 items-end pb-1.5">
           {MOBILE_TAB_ITEMS.map((item) => {
-            const { href, label, icon: Icon } = item;
+            const { href, label, bloomIcon } = item;
             const active = isActiveTab(path, item, true);
+            const centre = href === "/ask-pansy";
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className="flex flex-col items-center justify-center"
+                aria-label={centre ? "Ask Pansy" : undefined}
+                onClick={() => haptic()}
+                className="flex flex-col items-center justify-end"
               >
-                <motion.span
-                  whileTap={{ scale: 0.85 }}
-                  onClick={() => haptic()}
-                  className={cn("flex flex-col items-center gap-1", active ? "text-primary" : "text-muted-foreground")}
-                >
-                  {Icon && <Icon className="h-5 w-5" strokeWidth={active ? 2.25 : 1.75} />}
-                  <span className={cn("text-[11px] leading-tight", active ? "font-semibold" : "font-medium")}>{label}</span>
+                <motion.span whileTap={{ scale: 0.88 }} className="flex flex-col items-center gap-0.5">
+                  {centre ? (
+                    <span
+                      className={cn(
+                        "-mt-7 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-primary p-1 shadow-[var(--bloom-shadow)] ring-4 ring-background",
+                        active && "ring-[var(--tile-lavender)]",
+                      )}
+                    >
+                      <PansyAvatar size={52} pose="welcome" />
+                    </span>
+                  ) : (
+                    <span
+                      className={cn(
+                        "flex h-9 w-12 items-center justify-center rounded-full transition-colors",
+                        active ? "bg-[var(--tile-lavender)]" : "opacity-75",
+                      )}
+                    >
+                      {bloomIcon && <BloomIcon name={bloomIcon} size={28} />}
+                    </span>
+                  )}
+                  <span
+                    className={cn("text-[11px] leading-tight", active ? "font-bold text-primary" : "font-medium text-muted-foreground")}
+                  >
+                    {label}
+                  </span>
                 </motion.span>
               </Link>
             );

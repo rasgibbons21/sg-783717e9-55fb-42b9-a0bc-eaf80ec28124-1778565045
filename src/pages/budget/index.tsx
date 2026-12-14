@@ -190,6 +190,7 @@ function BudgetHome() {
         />
       )}
 
+      <div id="savings" className="scroll-mt-20">
       <SavingsCard
         balance={balance}
         currency={plan.currency}
@@ -199,6 +200,7 @@ function BudgetHome() {
         onAddSaving={() => openSheet("saving", null, view.split.save)}
         onWithdraw={() => openSheet("withdrawal")}
       />
+      </div>
 
       {view.nudge && (
         <NudgeCard

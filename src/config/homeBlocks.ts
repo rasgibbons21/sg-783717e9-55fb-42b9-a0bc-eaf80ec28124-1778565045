@@ -19,6 +19,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
+import type { BloomIconName } from "@/config/icons";
 
 export type Tint = "pink" | "mint" | "butter" | "lavender" | "peach" | "sky";
 
@@ -26,6 +27,8 @@ export interface HomeBlock {
   label: string;
   href: string;
   icon: LucideIcon;
+  /** Ras's illustrated icon. Blocks without one show the line icon. */
+  bloomIcon?: BloomIconName;
   tint: Tint;
 }
 
@@ -39,23 +42,23 @@ export const HOME_SECTIONS: HomeSection[] = [
   {
     title: "My money",
     blocks: [
-      { label: "Budget", href: "/budget", icon: Wallet, tint: "pink" },
-      { label: "Savings", href: "/budget#challenges", icon: PiggyBank, tint: "mint" },
-      { label: "Debt payoff", href: "/tools/debt-payoff", icon: CreditCard, tint: "butter" },
-      { label: "Investing", href: "/markets", icon: Sprout, tint: "lavender" },
-      { label: "Goals", href: "/tools/savings-goal", icon: Target, tint: "peach" },
-      { label: "Learn", href: "/lessons", icon: BookOpen, tint: "sky" },
+      { label: "Budget", href: "/budget", icon: Wallet, bloomIcon: "budget", tint: "pink" },
+      { label: "Savings", href: "/budget#savings", icon: PiggyBank, bloomIcon: "savings", tint: "mint" },
+      { label: "Debt Payoff", href: "/tools/debt-payoff", icon: CreditCard, bloomIcon: "debt-payoff", tint: "butter" },
+      { label: "Investing", href: "/lessons?path=beginner", icon: Sprout, bloomIcon: "investing", tint: "lavender" },
+      { label: "Goals", href: "/tools/savings-goal", icon: Target, bloomIcon: "goals", tint: "peach" },
+      { label: "Learn", href: "/lessons", icon: BookOpen, bloomIcon: "learn", tint: "sky" },
     ],
   },
   {
     title: "More tools",
     blocks: [
-      { label: "Side hustles", href: "/work-from-home", icon: Briefcase, tint: "pink" },
-      { label: "Bill tracker", href: "/tools/bills", icon: CalendarCheck, tint: "mint" },
-      { label: "Emergency fund", href: "/tools/emergency-fund", icon: ShieldCheck, tint: "butter" },
-      { label: "Net worth", href: "/tools/net-worth", icon: TrendingUp, tint: "lavender" },
-      { label: "Savings challenges", href: "/budget#challenges", icon: Trophy, tint: "peach" },
-      { label: "Calculators", href: "/tools", icon: Calculator, tint: "sky" },
+      { label: "Side Hustles", href: "/work-from-home", icon: Briefcase, bloomIcon: "side-hustles", tint: "pink" },
+      { label: "Bill Tracker", href: "/tools/bills", icon: CalendarCheck, bloomIcon: "bill-tracker", tint: "mint" },
+      { label: "Emergency Fund", href: "/tools/emergency-fund", icon: ShieldCheck, bloomIcon: "emergency-fund", tint: "butter" },
+      { label: "Net Worth", href: "/tools/net-worth", icon: TrendingUp, bloomIcon: "net-worth", tint: "lavender" },
+      { label: "Savings Challenges", href: "/budget#challenges", icon: Trophy, bloomIcon: "savings-challenges", tint: "peach" },
+      { label: "Calculators", href: "/tools", icon: Calculator, bloomIcon: "calculators", tint: "sky" },
     ],
   },
   {

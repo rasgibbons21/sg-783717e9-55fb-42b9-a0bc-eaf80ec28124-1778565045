@@ -118,7 +118,7 @@ export function normalizeJourney(raw: unknown): JourneyState {
     doneSteps: steps(r.doneSteps ?? r.done_steps),
     skippedSteps: steps(r.skippedSteps ?? r.skipped_steps),
     skippedStages: Array.from(new Set(skippedStages)),
-    challengesDone: Array.from(new Set(list(r.challengesDone ?? r.challenges_done).filter((k) => /^\d{4}-W\d{2}$/.test(k)))).slice(-60),
+    challengesDone: Array.from(new Set(list(r.challengesDone ?? r.challenges_done).filter((k) => /^\d{4}-(W\d{2}|\d{2}-\d{2})$/.test(k)))).slice(-400),
     investPath: isPath(path) ? path : null,
     lastStep: typeof last === "string" && STEP_IDS.includes(last) ? last : null,
   };

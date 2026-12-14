@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/router";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { ProgressLine } from "@/components/ProgressLine";
@@ -61,6 +62,12 @@ export default function LessonsPage() {
   const nextUp = firstIncomplete(completed);
   const finishedCount = ALL_LESSONS.filter((lesson) => done.has(lesson.slug)).length;
   const [pathId, setPathId] = useState<LearningPath["id"]>("beginner");
+  const router = useRouter();
+  // A Home block can open a path directly, such as /lessons?path=beginner for Investing.
+  useEffect(() => {
+    const wanted = router.query.path;
+    if (typeof wanted === "string" && LEARNING_PATHS.some((p) => p.id === wanted)) setPathId(wanted as LearningPath["id"]);
+  }, [router.query.path]);
   const activePath = LEARNING_PATHS.find((path) => path.id === pathId) ?? LEARNING_PATHS[0];
 
   return (

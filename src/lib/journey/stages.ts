@@ -339,7 +339,7 @@ export const LEGACY_STAGE: Record<string, StageId> = { know: "seed", safety: "sa
 export const EXTRA_BADGES: JourneyBadge[] = [
   { key: "brave-start", title: "Brave Start", description: "Told Pansy about your money" },
   { key: "first-step", title: "First Task", description: "Finished your first task" },
-  { key: "challenge", title: "Challenge Champ", description: "Finished a weekly challenge" },
+  { key: "challenge", title: "Challenge Champ", description: "Finished a daily or weekly challenge" },
 ];
 
 export const WEEKLY_CHALLENGES = [

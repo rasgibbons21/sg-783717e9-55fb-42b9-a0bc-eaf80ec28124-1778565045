@@ -3,7 +3,7 @@ import { ArrowRight, Clock } from "lucide-react";
 import { BloomFlower, PansyAvatar } from "@/components/journey/JourneyBits";
 import { StageIcon } from "@/components/journey/StageIcon";
 import { useSubscription } from "@/contexts/SubscriptionContext";
-import { bloomFraction, hasStarted, nextStep, pansyMessage, stageProgress } from "@/lib/journey/logic";
+import { bloomFraction, hasStarted, nextStep, pansyMessage, stageProgress, type JourneyState } from "@/lib/journey/logic";
 import { STAGES } from "@/lib/journey/stages";
 import { useJourney } from "@/lib/journey/useJourney";
 
@@ -12,6 +12,11 @@ export function JourneyHomeCard() {
   const { userId, userName } = useSubscription();
   const { state, loaded } = useJourney(userId);
   const firstName = userName?.trim().split(/\s+/)[0] ?? null;
+  return <JourneyHomeCardView state={state} loaded={loaded} firstName={firstName} />;
+}
+
+/** The same card, for a page that already holds her journey. */
+export function JourneyHomeCardView({ state, loaded, firstName }: { state: JourneyState; loaded: boolean; firstName: string | null }) {
   if (!loaded) return <div className="h-40 animate-pulse rounded-3xl bg-card" aria-hidden />;
 
   const started = hasStarted(state);
