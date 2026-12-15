@@ -49,3 +49,13 @@ None added in phase 1. Masterclass dates and EverPitch sign-up links are empty u
 - Phase 2: Bloom Product Lab first version (workspace, problem finder, idea scoring with "Insufficient Data" where data is missing, product builder, milestones).
 - Phase 3: research providers through official APIs only, with "Not Available" for missing metrics.
 - Phase 4 to 6: creation tools, plans and payments (not switched on without approval), admin, full testing and release. The `lab.shebloomswealth.app` subdomain and Play Store changes need approval first.
+
+## Bloom Product Lab, phase 2 (first version)
+
+Routes: `/lab` (landing and project list), `/lab/niches` (niche discovery), `/lab/project?id=` (workspace: Problems, Ideas, Build, Launch).
+
+- Projects are saved on the device per signed-in member (`sbw-lab-v1:<userId|guest>` in localStorage). No new tables yet.
+- Opportunity score (`src/lib/lab/model.ts`, `scoreProblem`) uses only what the member records: evidence notes, her pain and fit ratings, the number of similar products she counted, and whether she noted a gap. It shows "Insufficient Data" until it has 3 notes, both ratings and the count. No search volume, market size or trend figures are shown anywhere.
+- Idea starting points are built from her own problem text and a list of formats. The AI idea generator waits on a checked Anthropic key.
+- Milestones: Seed Planted, First Sprout, Growing Roots, Budding Creator, Product in Bloom, Ready to Launch, Blooming Entrepreneur.
+- Still to come: account sync, AI ideas, keyword and competition research through official APIs, plans and payments, the lab subdomain.
