@@ -277,7 +277,7 @@ export default function IncomeAcademyHub() {
               <div className="flex-1">
                 <p className="font-serif text-xl font-semibold">{current.name}</p>
                 <p className="text-sm text-muted-foreground">
-                  {next ? `${next.at - summary.lessonsDone} more lessons to reach ${next.name}.` : "You've reached full bloom. Beautiful work."}
+                  {next ? `${next.at - summary.lessonsDone} more lesson${next.at - summary.lessonsDone === 1 ? "" : "s"} to reach ${next.name}.` : "You've reached full bloom. Beautiful work."}
                 </p>
                 <dl className="mt-3 grid grid-cols-3 gap-3 text-center">
                   <div className="rounded-xl bg-secondary p-2">
