@@ -286,7 +286,12 @@ function PansyIdeas({ project, problem, onSave }: { project: LabProject; problem
           {busy ? "Pansy is thinking..." : ideas.length ? "Ask again" : "Ask Pansy"}
         </button>
       )}
-      {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-destructive">
+          {error}
+          {error.includes("Lab plans") && <> <Link href="/lab/plans" className="font-semibold underline">See plans</Link></>}
+        </p>
+      )}
       {ideas.length > 0 && (
         <ul className="mt-3 grid gap-2">
           {ideas.map((i) => (

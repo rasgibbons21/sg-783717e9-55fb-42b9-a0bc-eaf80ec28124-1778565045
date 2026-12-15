@@ -48,6 +48,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   console.log("Received Stripe event:", event.type);
 
+  // Bloom Product Lab purchases are handled by /api/lab/stripe-webhook, never here.
+  const obj = event.data.object as { metadata?: Stripe.Metadata | null };
+  if (obj?.metadata?.product === "lab") return res.status(200).json({ ignored: "lab" });
+
   try {
     switch (event.type) {
       case "checkout.session.completed": {

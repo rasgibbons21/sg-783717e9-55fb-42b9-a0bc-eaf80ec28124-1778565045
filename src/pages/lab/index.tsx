@@ -11,6 +11,7 @@ import { TINT_BG } from "@/config/homeBlocks";
 import { NICHES } from "@/data/lab/niches";
 import { newProject } from "@/lib/lab/model";
 import { useLab } from "@/lib/lab/useLab";
+import { useLabPlan } from "@/lib/lab/useLabPlan";
 
 const STEPS = [
   { icon: Search, title: "Find a real problem", body: "Start from what people actually struggle with, and write down where you saw it.", tint: "mint" as const },
@@ -22,8 +23,11 @@ export default function BloomProductLab() {
   const router = useRouter();
   const { state, ready, save, signedIn, mode } = useLab();
   const [name, setName] = useState("");
+  const { plan, limits } = useLabPlan();
+  const atLimit = state.projects.length >= limits.projects;
 
   const start = () => {
+    if (atLimit) return;
     const p = newProject(name || "My first product", null);
     save((s) => ({ projects: [p, ...s.projects] }));
     void router.push(`/lab/project?id=${p.id}`);
@@ -70,6 +74,12 @@ export default function BloomProductLab() {
               <SeedLoader />
             ) : (
               <>
+                {atLimit ? (
+                  <div className="mt-3 rounded-2xl bg-card p-4 shadow-[var(--bloom-shadow)]">
+                    <p className="text-sm">You have {state.projects.length} projects, the most on the {limits.name} plan. Delete one to start another{plan === "free" ? ", or see the plans for room for more." : "."}</p>
+                    {plan === "free" && <Link href="/lab/plans" className="mt-3 inline-block rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground">See Lab plans</Link>}
+                  </div>
+                ) : (
                 <form
                   className="mt-3 flex flex-col gap-2 rounded-2xl bg-card p-4 shadow-[var(--bloom-shadow)] sm:flex-row"
                   onSubmit={(e) => {
@@ -81,6 +91,7 @@ export default function BloomProductLab() {
                   <input id="lab-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Name your project, like Toddler routine planner" className="flex-1 rounded-xl border border-border bg-background px-3 py-2" />
                   <button type="submit" className="rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground">Start a project</button>
                 </form>
+                )}
                 {state.projects.length === 0 ? (
                   <div className="mt-4">
                     <PansySays pose="encouraging">No projects yet. Start one above, or explore niches if you're not sure where to begin.</PansySays>
@@ -106,6 +117,10 @@ export default function BloomProductLab() {
                   </ul>
                 )}
                 <p className="mt-3 text-xs text-muted-foreground">
+                  {limits.name} plan · {state.projects.length} of {limits.projects} projects ·{" "}
+                  <Link href="/lab/plans" className="font-semibold text-primary hover:underline">Plans</Link>
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
                   {mode === "account" ? "Your projects are saved to your account, so they follow you to any device." : signedIn ? "Your projects are saved on this device for your account." : "Your projects are saved on this device. Sign in to keep them with your account."}
                 </p>
               </>

@@ -7,14 +7,21 @@ import { PansySays } from "@/components/journey/JourneyBits";
 import { NICHES } from "@/data/lab/niches";
 import { newProject } from "@/lib/lab/model";
 import { useLab } from "@/lib/lab/useLab";
+import { useLabPlan } from "@/lib/lab/useLabPlan";
 
 export default function LabNiches() {
   const router = useRouter();
-  const { save } = useLab();
+  const { save, state } = useLab();
+  const { limits } = useLabPlan();
   const [q, setQ] = useState("");
   const shown = NICHES.filter((n) => `${n.title} ${n.who} ${n.examples.join(" ")}`.toLowerCase().includes(q.trim().toLowerCase()));
 
   const startWith = (id: string, title: string) => {
+    // At the plan's project limit, send her to the Lab home, which explains the limit.
+    if (state.projects.length >= limits.projects) {
+      void router.push("/lab#start");
+      return;
+    }
     const p = newProject(`${title} product`, id);
     save((s) => ({ projects: [p, ...s.projects] }));
     void router.push(`/lab/project?id=${p.id}`);

@@ -59,3 +59,31 @@ Routes: `/lab` (landing and project list), `/lab/niches` (niche discovery), `/la
 - Idea starting points are built from her own problem text and a list of formats. The AI idea generator waits on a checked Anthropic key.
 - Milestones: Seed Planted, First Sprout, Growing Roots, Budding Creator, Product in Bloom, Ready to Launch, Blooming Entrepreneur.
 - Still to come: account sync, AI ideas, keyword and competition research through official APIs, plans and payments, the lab subdomain.
+
+## Bloom Product Lab plans (phase 5 start)
+
+Plans and limits live in `src/lib/lab/plans.ts`:
+
+| Plan | Price | Projects | Ask Pansy idea sessions a day |
+|---|---|---|---|
+| Free | $0 | 3 | 5 |
+| Pro | $9.99 a month | 50 | 40 |
+| Founding Member Lifetime | $49 once | 50 | 25 |
+
+How it works:
+- `/lab/plans` shows the plans. `/api/lab/plan` tells the page the member's plan and whether checkout is open.
+- `/api/lab/checkout` starts Stripe Checkout (subscription for Pro, one-time payment for Founding). It never grants a plan itself.
+- `/api/lab/stripe-webhook` checks Stripe's signature and writes the plan to `lab_membership`. The main `/api/stripe/webhook` ignores Lab purchases, so a Lab purchase never turns on the app's own Pro.
+- Ask Pansy's daily limit follows the plan. The project limit is checked on the Lab pages; nothing is ever deleted when a limit is reached.
+- In the Android app (payment provider `google_play`) the checkout buttons are hidden, to keep to Google Play's payment rules.
+
+Safety switch: checkout only runs with a Stripe **test** key. A live key is refused until `LAB_PAYMENTS_LIVE=true` is set, and live webhook events are ignored until then.
+
+Setup for test mode:
+1. Run `supabase/migrations/20261215_lab_membership.sql` in the Supabase SQL editor (additive).
+2. In Stripe, switch to test mode and create a product "Bloom Product Lab Pro" with a $9.99 monthly price, and "Bloom Product Lab Founding Member" with a $49 one-time price.
+3. In Stripe test mode, add a webhook endpoint `https://shebloomswealth.app/api/lab/stripe-webhook` for `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`.
+4. In Vercel (project sbw-playstore), add: `LAB_STRIPE_SECRET_KEY` (the `sk_test_` key), `LAB_STRIPE_PRO_PRICE_ID`, `LAB_STRIPE_FOUNDING_PRICE_ID`, `LAB_STRIPE_WEBHOOK_SECRET` (the endpoint's `whsec_` secret). Redeploy.
+5. Buy each plan on `/lab/plans` with Stripe's test card 4242 4242 4242 4242.
+
+Going live later: swap in live keys, prices and a live webhook secret, then set `LAB_PAYMENTS_LIVE=true`. Only after Ras approves.
