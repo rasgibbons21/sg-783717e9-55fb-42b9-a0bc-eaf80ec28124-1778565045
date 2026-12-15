@@ -20,7 +20,7 @@ const STEPS = [
 
 export default function BloomProductLab() {
   const router = useRouter();
-  const { state, ready, save, signedIn } = useLab();
+  const { state, ready, save, signedIn, mode } = useLab();
   const [name, setName] = useState("");
 
   const start = () => {
@@ -106,7 +106,7 @@ export default function BloomProductLab() {
                   </ul>
                 )}
                 <p className="mt-3 text-xs text-muted-foreground">
-                  {signedIn ? "Your projects are saved on this device for your account." : "Your projects are saved on this device. Sign in to keep them separate from anyone else using it."}
+                  {mode === "account" ? "Your projects are saved to your account, so they follow you to any device." : signedIn ? "Your projects are saved on this device for your account." : "Your projects are saved on this device. Sign in to keep them with your account."}
                 </p>
               </>
             )}

@@ -19,6 +19,9 @@ import {
   type SourceKind,
 } from "@/lib/lab/model";
 import { useLab } from "@/lib/lab/useLab";
+import { practiceFetch } from "@/lib/practice/api";
+import type { AiIdea } from "@/lib/lab/aiIdeas";
+import { listingDraft } from "@/lib/lab/listing";
 
 const TABS = [
   { id: "problems", label: "1. Problems" },
@@ -248,6 +251,61 @@ function ProblemCard({ problem, set, remove }: { problem: Problem; set: (fn: (x:
 
 /* ---------------- Ideas ---------------- */
 
+function PansyIdeas({ project, problem, onSave }: { project: LabProject; problem: Problem; onSave: (title: string, f: ProductFormat) => void }) {
+  const { signedIn } = useLab();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [ideas, setIdeas] = useState<AiIdea[]>([]);
+
+  const ask = async () => {
+    setBusy(true);
+    setError("");
+    const { ok, data } = await practiceFetch<{ ideas: AiIdea[] }>("/api/lab/ideas", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        problem: problem.text,
+        who: problem.who,
+        niche: NICHES.find((n) => n.id === project.nicheId)?.title ?? "",
+        notes: problem.evidence.map((e) => e.note),
+      }),
+    });
+    setBusy(false);
+    if (ok && Array.isArray(data.ideas)) setIdeas(data.ideas);
+    else setError(data.error || "Pansy couldn't come up with ideas just now. Please try again.");
+  };
+
+  return (
+    <section className="rounded-2xl bg-secondary p-4">
+      <h3 className="font-semibold">Ask Pansy for ideas</h3>
+      <p className="text-sm text-muted-foreground">Pansy reads your problem and notes and suggests products you could make. She never adds made-up numbers.</p>
+      {!signedIn ? (
+        <Link href="/onboarding?mode=login" className="mt-2 inline-block text-sm font-semibold text-primary hover:underline">Sign in to ask Pansy</Link>
+      ) : (
+        <button type="button" onClick={ask} disabled={busy} className="mt-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">
+          {busy ? "Pansy is thinking..." : ideas.length ? "Ask again" : "Ask Pansy"}
+        </button>
+      )}
+      {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
+      {ideas.length > 0 && (
+        <ul className="mt-3 grid gap-2">
+          {ideas.map((i) => (
+            <li key={i.title} className="rounded-xl bg-card px-3 py-2 text-sm">
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-semibold">{i.title} <span className="font-normal text-muted-foreground">({PRODUCT_FORMATS.find((f) => f.id === i.format)?.label})</span></span>
+                <button type="button" onClick={() => onSave(i.title, i.format)} className="whitespace-nowrap rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">Save idea</button>
+              </div>
+              <p className="mt-1">{i.why}</p>
+              <p className="mt-1 text-muted-foreground"><span className="font-semibold">First step:</span> {i.firstStep}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-2 text-xs text-muted-foreground">Pansy is an AI and can be wrong. Check every idea against what real people told you.</p>
+    </section>
+  );
+}
+
 function IdeasTab({ project, update, onNext }: TabProps) {
   const [problemId, setProblemId] = useState(project.problems[0]?.id ?? "");
   const [own, setOwn] = useState("");
@@ -294,6 +352,8 @@ function IdeasTab({ project, update, onNext }: TabProps) {
           </form>
         </section>
       )}
+
+      {problem && <PansyIdeas project={project} problem={problem} onSave={addIdea} />}
 
       <section>
         <h3 className="font-semibold">Saved ideas</h3>
@@ -365,9 +425,35 @@ function BuildTab({ project, update, onNext }: TabProps) {
         </div>
         {field("notes", "Notes", "Tools, design ideas, anything you want to remember.", 4, 3000)}
       </div>
+      <ListingDraft project={project} />
       <PansySays pose="presenting">Make it yourself, in your own words. Look at other products to learn what's missing, never to copy them.</PansySays>
-      <button type="button" onClick={onNext} className="self-start rounded-full border border-primary px-5 py-2 font-semibold text-primary">Next: get ready to launch</button>
+      <div className="flex flex-wrap gap-3">
+        <Link href={`/lab/plan?id=${project.id}`} className="rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground">Print or save my plan</Link>
+      <button type="button" onClick={onNext} className="rounded-full border border-primary px-5 py-2 font-semibold text-primary">Next: get ready to launch</button>
+      </div>
     </div>
+  );
+}
+
+function ListingDraft({ project }: { project: LabProject }) {
+  const [copied, setCopied] = useState(false);
+  const draft = listingDraft(project);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return (
+    <section className="rounded-2xl bg-card p-4 shadow-[var(--bloom-shadow)]">
+      <h3 className="font-semibold">Listing draft</h3>
+      <p className="text-xs text-muted-foreground">Built from what you wrote above. Copy it into your store and polish it there.</p>
+      <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl bg-secondary p-3 font-sans text-sm">{draft}</pre>
+      <button type="button" onClick={copy} className="mt-2 rounded-full border border-primary px-4 py-1.5 text-sm font-semibold text-primary">{copied ? "Copied" : "Copy listing"}</button>
+    </section>
   );
 }
 

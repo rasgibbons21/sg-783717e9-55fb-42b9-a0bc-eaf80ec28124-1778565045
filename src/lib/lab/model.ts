@@ -219,3 +219,10 @@ export function normalizeLab(raw: unknown): LabState {
     });
   return { projects };
 }
+
+/** Projects from both places, keeping every project once. The account copy wins where both have the same project. */
+export function mergeLab(account: LabState, device: LabState): LabState {
+  const ids = new Set(account.projects.map((p) => p.id));
+  return { projects: [...account.projects, ...device.projects.filter((p) => !ids.has(p.id))] };
+}
+
