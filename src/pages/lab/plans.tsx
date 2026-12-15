@@ -57,8 +57,8 @@ export default function LabPlans() {
       <SEO title="Plans | Bloom Product Lab" description="Bloom Product Lab plans: start free, or go further with Pro or a Founding Member lifetime plan." />
       <Layout>
         <div className="mx-auto max-w-5xl px-4 py-6">
-          <Link href="/lab" className="text-sm font-semibold text-primary hover:underline">← Back to the Lab</Link>
-          <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide text-primary">
+          <Link href="/lab" className="inline-block text-sm font-semibold text-primary hover:underline">← Back to the Lab</Link>
+          <p className="mt-4 flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide text-primary">
             <Sprout className="h-4 w-4" aria-hidden /> Bloom Product Lab plans
           </p>
           <h1 className="font-serif text-3xl font-semibold">Start free. Grow when you're ready.</h1>
