@@ -87,3 +87,14 @@ Setup for test mode:
 5. Buy each plan on `/lab/plans` with Stripe's test card 4242 4242 4242 4242.
 
 Going live later: swap in live keys, prices and a live webhook secret, then set `LAB_PAYMENTS_LIVE=true`. Only after Ras approves.
+
+## Pansy's web scan (Bloom Product Lab)
+
+On each problem card, "Scan the web" has Pansy run a few web searches (Anthropic's web search tool, with the existing `ANTHROPIC_API_KEY`) for pages where people ask about the problem and for digital products already selling for it.
+
+- Honesty: the server keeps only pages that really came back from the search, and drops anything with figures in it. The score is worked out in code (`src/lib/lab/webScan.ts`) from those pages: people asking (up to 40), how recent the pages are (up to 30), room to sell from the number of products found (up to 30). Fewer than 2 pages of people asking gives Insufficient Data. No search volumes or sales figures are shown, because none are measured.
+- Sites whose terms don't allow their data to be collected for research (Etsy, Amazon) are blocked from the search.
+- Caps that keep the cost down: at most 4 searches a scan; a scan of the same topic in the last 7 days comes from the saved copy and doesn't count; daily scans per member by plan (`scansPerDay` in `src/lib/lab/plans.ts`: Free 1, Founding 5, Pro 10); and a daily limit for everyone together (`LAB_SCAN_DAILY_MAX`, default 30).
+- Model: `claude-opus-5-5` at low effort, with server-side fallbacks on. Change it with `LAB_SCAN_MODEL`.
+- Setup: run `supabase/migrations/20261215_lab_scans.sql` in the Supabase SQL editor (additive). Until it runs, the scan answers "Web scans aren't switched on yet." and nothing is spent.
+- Each scan's searches and tokens are logged in `lab_scans`, so the real cost can be checked.

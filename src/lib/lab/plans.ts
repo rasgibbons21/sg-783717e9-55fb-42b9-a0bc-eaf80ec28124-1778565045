@@ -10,6 +10,8 @@ export interface LabPlan {
   billing: "free" | "monthly" | "once";
   projects: number;
   ideasPerDay: number;
+  /** Live web scans by Pansy a day. Each one costs real money, so these stay small. */
+  scansPerDay: number;
   features: string[];
 }
 
@@ -21,10 +23,12 @@ export const LAB_PLANS: Record<LabPlanId, LabPlan> = {
     billing: "free",
     projects: 3,
     ideasPerDay: 5,
+    scansPerDay: 1,
     features: [
       "The full SheBlooms Income Academy",
       "Up to 3 Lab projects",
       "5 Ask Pansy idea sessions a day",
+      "1 Pansy web scan a day",
       "Problem scoring, listing draft and printable plan",
       "Business calculators",
     ],
@@ -36,10 +40,12 @@ export const LAB_PLANS: Record<LabPlanId, LabPlan> = {
     billing: "monthly",
     projects: 50,
     ideasPerDay: 40,
+    scansPerDay: 10,
     features: [
       "Everything in Free",
       "Up to 50 Lab projects",
       "40 Ask Pansy idea sessions a day",
+      "10 Pansy web scans a day",
       "New Pro tools as they are added",
       "Cancel any time",
     ],
@@ -51,10 +57,12 @@ export const LAB_PLANS: Record<LabPlanId, LabPlan> = {
     billing: "once",
     projects: 50,
     ideasPerDay: 25,
+    scansPerDay: 5,
     features: [
       "Everything in Free",
       "Up to 50 Lab projects",
       "25 Ask Pansy idea sessions a day, for as long as the Lab runs",
+      "5 Pansy web scans a day",
       "Founding member badge",
       "One payment, no subscription",
     ],

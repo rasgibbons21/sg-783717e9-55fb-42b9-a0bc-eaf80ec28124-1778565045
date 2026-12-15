@@ -22,6 +22,7 @@ import { useLab } from "@/lib/lab/useLab";
 import { practiceFetch } from "@/lib/practice/api";
 import type { AiIdea } from "@/lib/lab/aiIdeas";
 import { listingDraft } from "@/lib/lab/listing";
+import { scoreScan, type ScanAsker, type ScanResult } from "@/lib/lab/webScan";
 
 const TABS = [
   { id: "problems", label: "1. Problems" },
@@ -154,7 +155,7 @@ function ProblemsTab({ project, update, onNext }: TabProps) {
         <button type="submit" disabled={!text.trim()} className="mt-1 self-start rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground disabled:opacity-50">Add problem</button>
       </form>
 
-      {project.problems.map((pb) => <ProblemCard key={pb.id} problem={pb} set={(fn) => setProblem(pb.id, fn)} remove={() => removeProblem(pb.id)} />)}
+      {project.problems.map((pb) => <ProblemCard key={pb.id} niche={NICHES.find((n) => n.id === project.nicheId)?.title ?? ""} problem={pb} set={(fn) => setProblem(pb.id, fn)} remove={() => removeProblem(pb.id)} />)}
 
       {project.problems.length > 0 && (
         <button type="button" onClick={onNext} className="self-start rounded-full border border-primary px-5 py-2 font-semibold text-primary">Next: turn a problem into ideas</button>
@@ -163,7 +164,7 @@ function ProblemsTab({ project, update, onNext }: TabProps) {
   );
 }
 
-function ProblemCard({ problem, set, remove }: { problem: Problem; set: (fn: (x: Problem) => Problem) => void; remove: () => void }) {
+function ProblemCard({ niche, problem, set, remove }: { niche: string; problem: Problem; set: (fn: (x: Problem) => Problem) => void; remove: () => void }) {
   const [kind, setKind] = useState<SourceKind>("forum");
   const [where, setWhere] = useState("");
   const [note, setNote] = useState("");
@@ -245,7 +246,107 @@ function ProblemCard({ problem, set, remove }: { problem: Problem; set: (fn: (x:
           </>
         )}
       </section>
+
+      <WebScan niche={niche} problem={problem} set={set} />
     </article>
+  );
+}
+
+function WebScan({ niche, problem, set }: { niche: string; problem: Problem; set: (fn: (x: Problem) => Problem) => void }) {
+  const { signedIn } = useLab();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [scan, setScan] = useState<{ result: ScanResult; fromCache: boolean } | null>(null);
+  const score = scan ? scoreScan(scan.result) : null;
+
+  const run = async () => {
+    setBusy(true);
+    setError("");
+    const { ok, data } = await practiceFetch<{ result: ScanResult; fromCache: boolean }>("/api/lab/scan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ problem: problem.text, who: problem.who, niche }),
+    });
+    setBusy(false);
+    if (ok && data.result) setScan({ result: data.result, fromCache: !!data.fromCache });
+    else setError(data.error || "Pansy couldn't finish the scan. Please try again in a moment.");
+  };
+
+  const saved = (url: string) => problem.evidence.some((e) => e.where === url);
+  const keep = (a: ScanAsker) =>
+    set((x) => (x.evidence.some((e) => e.where === a.url) ? x : { ...x, evidence: [...x.evidence, { id: uid(), kind: "forum", where: a.url.slice(0, 200), note: a.said.slice(0, 500) }] }));
+
+  return (
+    <section className="mt-5 rounded-xl bg-secondary p-3">
+      <h4 className="text-sm font-semibold">Scan the web with Pansy</h4>
+      <p className="text-sm text-muted-foreground">Pansy runs a few web searches for people asking about this problem and for products already selling for it, then scores what she found. Every page she uses is listed so you can check it.</p>
+      {!signedIn ? (
+        <Link href="/onboarding?mode=login" className="mt-2 inline-block text-sm font-semibold text-primary hover:underline">Sign in to scan the web</Link>
+      ) : (
+        <button type="button" onClick={run} disabled={busy} className="mt-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">
+          {busy ? "Pansy is searching (up to a minute)..." : scan ? "Scan again" : "Scan the web"}
+        </button>
+      )}
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-destructive">
+          {error}
+          {error.includes("Lab plans") && <> <Link href="/lab/plans" className="font-semibold underline">See plans</Link></>}
+        </p>
+      )}
+      {scan && score && (
+        <div className="mt-3 grid gap-3" aria-live="polite">
+          <div className="rounded-xl bg-card p-3">
+            <h5 className="text-sm font-semibold">Web scan score</h5>
+            {score.status === "insufficient" ? (
+              <p className="text-sm"><span className="font-semibold">Insufficient Data.</span> {score.reason}</p>
+            ) : (
+              <>
+                <p className="font-serif text-2xl font-semibold text-primary">{score.total} <span className="text-base text-muted-foreground">out of 100</span></p>
+                <ul className="mt-1 grid gap-0.5 text-sm">
+                  {score.parts.map((p) => <li key={p.label}><span className="font-semibold">{p.label} {p.points}/{p.max}:</span> {p.why}</li>)}
+                </ul>
+              </>
+            )}
+            {scan.result.summary && <p className="mt-2 text-sm">{scan.result.summary}</p>}
+            {scan.result.gap && <p className="mt-1 text-sm"><span className="font-semibold">Possible gap:</span> {scan.result.gap}</p>}
+            <p className="mt-2 text-xs text-muted-foreground">
+              Scanned {new Date(scan.result.scannedAt).toLocaleDateString()}{scan.fromCache ? ", saved from an earlier scan of this topic, so it didn't use a scan" : ""}.
+            </p>
+          </div>
+
+          <div>
+            <h5 className="text-sm font-semibold">People asking ({scan.result.askers.length})</h5>
+            {scan.result.askers.length === 0 && <p className="text-sm text-muted-foreground">Pansy didn't find any. Try describing the problem in other words.</p>}
+            <ul className="mt-1 grid gap-1.5">
+              {scan.result.askers.map((a) => (
+                <li key={a.url} className="rounded-xl bg-card px-3 py-2 text-sm">
+                  <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-primary hover:underline">{a.title || a.site}</a>
+                  <span className="text-muted-foreground"> · {a.site}{a.pageAge ? ` · ${a.pageAge}` : ""}</span>
+                  <p className="mt-0.5">{a.said}</p>
+                  <button type="button" onClick={() => keep(a)} disabled={saved(a.url)} className="mt-1 rounded-full border border-primary px-3 py-0.5 text-xs font-semibold text-primary disabled:opacity-50">
+                    {saved(a.url) ? "In your evidence" : "Add to my evidence"}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="text-sm font-semibold">Products already selling ({scan.result.products.length})</h5>
+            {scan.result.products.length === 0 && <p className="text-sm text-muted-foreground">Pansy didn't find any for sale.</p>}
+            <ul className="mt-1 grid gap-1.5">
+              {scan.result.products.map((p) => (
+                <li key={p.url} className="rounded-xl bg-card px-3 py-2 text-sm">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-primary hover:underline">{p.name}</a>
+                  <span className="text-muted-foreground"> · {p.site}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+      <p className="mt-2 text-xs text-muted-foreground">Pansy is an AI and can miss things or misread a page, so open the links before you rely on them. This score counts the pages she found. It isn't a search volume or a sales prediction, and nothing here is a promise of income.</p>
+    </section>
   );
 }
 

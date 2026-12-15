@@ -39,5 +39,7 @@ describe("checkoutMode", () => {
   it("has sensible limits", () => {
     expect(LAB_PLANS.pro.projects).toBeGreaterThan(LAB_PLANS.free.projects);
     expect(LAB_PLANS.founding.ideasPerDay).toBeGreaterThan(LAB_PLANS.free.ideasPerDay);
+    expect(LAB_PLANS.free.scansPerDay).toBeGreaterThan(0);
+    expect(LAB_PLANS.pro.scansPerDay).toBeGreaterThan(LAB_PLANS.free.scansPerDay);
   });
 });
