@@ -11,6 +11,7 @@ import { rememberGoalPick, type GoalPick } from "@/lib/journey/goalPick";
 import { STAGES } from "@/lib/journey/stages";
 import { BudgetDemo } from "./BudgetDemo";
 import { HeroPreview } from "./HeroPreview";
+import { IncomeAcademyPromo } from "@/components/income-academy/IncomeAcademyPromo";
 
 const GOALS: { id: GoalPick; icon: IllustrationName; title: string; bg: string; preview: string[] }[] = [
   {
@@ -295,6 +296,11 @@ export function SignedOutHero() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* Income Academy */}
+      <section className="px-4 py-12">
+        <IncomeAcademyPromo />
       </section>
 
       {/* Investing, trading and practice */}

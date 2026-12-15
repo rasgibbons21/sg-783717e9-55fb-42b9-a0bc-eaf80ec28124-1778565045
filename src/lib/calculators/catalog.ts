@@ -1,7 +1,7 @@
 import type { BloomIconName } from "@/config/icons";
 import type { Tint } from "@/config/homeBlocks";
 
-export type CalcGroup = "Everyday money" | "Debt" | "Growing money" | "Quick maths";
+export type CalcGroup = "Everyday money" | "Debt" | "Growing money" | "Quick maths" | "Business";
 
 export interface CalcInfo {
   id: string;
@@ -204,10 +204,70 @@ export const CALC_INFO: CalcInfo[] = [
     assumptions: ["Answers are rounded to two decimal places."],
     askPansy: "How do I work out percentages in my head for discounts and price changes?",
   },
+  {
+    id: "startup-cost",
+    title: "Startup cost",
+    blurb: "What it takes to get a side business started.",
+    group: "Business",
+    icon: "plant-the-seed",
+    tint: "mint",
+    assumptions: ["Running costs are the same each month.", "The cushion is a percent of everything else, for surprises."],
+    askPansy: "How do I keep startup costs low when I start a side business?",
+  },
+  {
+    id: "product-revenue",
+    title: "Digital product revenue",
+    blurb: "What your chosen price and sales add up to after fees.",
+    group: "Business",
+    icon: "increase-your-income",
+    tint: "pink",
+    assumptions: ["You choose the number of sales; it isn't a prediction.", "Fees are a percent of sales plus any fixed fee per order."],
+    askPansy: "How do I think about pricing and fees for a digital product?",
+  },
+  {
+    id: "pricing",
+    title: "Product pricing",
+    blurb: "A price that covers costs, your time and some profit.",
+    group: "Business",
+    icon: "goals",
+    tint: "butter",
+    assumptions: ["Your creation time is shared across the sales you enter.", "Fees are taken from the final price."],
+    askPansy: "How do I decide what to charge for something I made?",
+  },
+  {
+    id: "pod-profit",
+    title: "Print on demand profit",
+    blurb: "What you keep per item after printing, shipping and fees.",
+    group: "Business",
+    icon: "side-hustles",
+    tint: "peach",
+    assumptions: ["Costs are per item.", "Check your supplier's and marketplace's current prices and fees."],
+    askPansy: "How do print on demand sellers work out their profit per item?",
+  },
+  {
+    id: "freelance-rate",
+    title: "Freelance rate",
+    blurb: "An hourly rate that covers your income goal, costs and tax.",
+    group: "Business",
+    icon: "learn",
+    tint: "lavender",
+    assumptions: ["A month is 52 weeks divided by 12.", "Only billable hours earn money; the rest is admin and finding clients."],
+    askPansy: "How do freelancers work out a fair hourly rate?",
+  },
+  {
+    id: "affiliate-sim",
+    title: "Affiliate example",
+    blurb: "A hypothetical example of how clicks, sales and commission connect.",
+    group: "Business",
+    icon: "net-worth",
+    tint: "sky",
+    assumptions: ["Every rate is your own guess.", "It ignores returns, reversed commissions and payout minimums."],
+    askPansy: "How does affiliate commission work and what affects it?",
+  },
 ];
 
 export const CALC_INFO_BY_ID: Record<string, CalcInfo> = Object.fromEntries(CALC_INFO.map((c) => [c.id, c]));
-export const CALC_GROUPS: CalcGroup[] = ["Everyday money", "Debt", "Growing money", "Quick maths"];
+export const CALC_GROUPS: CalcGroup[] = ["Everyday money", "Debt", "Growing money", "Business", "Quick maths"];
 
 export const PROJECTION_NOTE =
   "This is a hypothetical example, not a forecast. Returns are not guaranteed, and you could get back less than you put in.";
@@ -217,6 +277,6 @@ export const EDUCATION_NOTE = "For learning and planning only. These are simple 
 export function pansyPoseFor(id: string): "calculator" | "savings" | "chart" | "laptop" {
   if (["savings-goal", "emergency-fund", "goal-timeline"].includes(id)) return "savings";
   if (["compound-growth", "investment-growth", "retirement", "inflation"].includes(id)) return "chart";
-  if (id === "side-hustle") return "laptop";
+  if (id === "side-hustle" || ["startup-cost", "product-revenue", "pricing", "pod-profit", "freelance-rate", "affiliate-sim"].includes(id)) return "laptop";
   return "calculator";
 }

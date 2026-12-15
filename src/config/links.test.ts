@@ -11,7 +11,11 @@ function pageExists(href: string): boolean {
   if (clean.startsWith("/api/") || /\.[a-z0-9]+$/i.test(clean)) return true; // API routes and files are not pages
   if (fs.existsSync(`${PAGES}${clean}.tsx`) || fs.existsSync(`${PAGES}${clean}/index.tsx`)) return true;
   const dir = path.dirname(`${PAGES}${clean}`);
-  return fs.existsSync(dir) && fs.readdirSync(dir).some((f) => /^\[[^\]]+\]\.tsx$/.test(f));
+  // A dynamic route: either [slug].tsx or a [slug]/index.tsx folder beside the path.
+  return (
+    fs.existsSync(dir) &&
+    fs.readdirSync(dir).some((f) => /^\[[^\]]+\]\.tsx$/.test(f) || (/^\[[^\]]+\]$/.test(f) && fs.existsSync(path.join(dir, f, "index.tsx"))))
+  );
 }
 
 function walk(dir: string, out: string[] = []): string[] {

@@ -25,7 +25,7 @@ export const TAB_ITEMS: NavItem[] = [
   { href: "/markets", label: "Markets", icon: LineChart, also: ["/scanner"] },
   { href: "/tools", label: "Tools", icon: Wrench, also: ["/practice", "/budget", "/leaderboard"] },
   { href: "/ask-pansy", label: "Pansy", icon: Flower2, bloomIcon: "pansy", mobile: true },
-  { href: "/lessons", label: "Learn", icon: GraduationCap, bloomIcon: "academy", mobile: true, also: ["/work-from-home", "/glossary"] },
+  { href: "/lessons", label: "Learn", icon: GraduationCap, bloomIcon: "academy", mobile: true, also: ["/work-from-home", "/glossary", "/income-academy", "/lab"] },
   { href: "/journal", label: "Journal", icon: NotebookPen },
   { href: "/profile", label: "Profile", icon: UserRound, bloomIcon: "profile", mobile: true },
 ];

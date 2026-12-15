@@ -1,8 +1,9 @@
 /**
- * The maths behind the 15 calculators. Every function is deterministic: the same inputs give the same result.
+ * The maths behind the calculators (15 money calculators plus the Income Academy's business calculators). Every function is deterministic: the same inputs give the same result.
  * Amounts are in the person's own currency; growth figures are hypothetical and nothing here is advice.
  */
 import { planDebtPayoff, type PayoffOutcome } from "@/lib/moneyTools";
+import { BUSINESS_CALCS } from "./businessCalcs";
 import { addMonthsIso, describeMonths, round2, type CalcDef, type CalcOutput, type ParsedDebt, type Values } from "./engine";
 
 const MAX_MONTHS = 600;
@@ -719,6 +720,7 @@ export const CALCS: CalcDef[] = [
       };
     },
   },
+  ...BUSINESS_CALCS,
 ];
 
 export const CALC_BY_ID: Record<string, CalcDef> = Object.fromEntries(CALCS.map((c) => [c.id, c]));

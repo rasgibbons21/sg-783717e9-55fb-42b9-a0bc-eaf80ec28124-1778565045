@@ -9,6 +9,7 @@ import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { RiskNote } from "@/components/RiskNote";
 import { WorkFromHomeBlocks } from "@/components/home/WorkFromHomeBlocks";
+import { IncomeAcademyPromo } from "@/components/income-academy/IncomeAcademyPromo";
 import { ALL_LESSONS, LEARNING_PATHS, MODULES, allLessonSlugs, firstIncomplete, lessonsInModule, pathLessons, type LearningPath } from "@/data/lessons-stocks";
 import type { Lesson } from "@/data/lessons-stocks/types";
 import { useLearningProgress } from "@/hooks/useLearningProgress";
@@ -171,6 +172,10 @@ export default function LessonsPage() {
               </div>
             </div>
           )}
+
+          <div className="mt-10">
+            <IncomeAcademyPromo compact />
+          </div>
 
           <div className="mt-10">
             <WorkFromHomeBlocks limit={4} />

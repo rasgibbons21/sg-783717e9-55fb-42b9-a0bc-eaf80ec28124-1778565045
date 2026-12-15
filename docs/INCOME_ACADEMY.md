@@ -1,0 +1,51 @@
+# SheBlooms Income Academy and Bloom Product Lab
+
+Built on branch `feature/income-academy`. Backup tag of the starting point: `backup/pre-income-academy` (main at c44a9f4).
+
+## Audit summary (what was already there)
+
+- Next.js 15 Pages Router, TypeScript, Tailwind, Supabase auth and Postgres with row-level security, Anthropic SDK for Pansy.
+- Journey with 7 stages in `src/lib/journey/stages.ts`. Stage 5 "Increase Your Income" had 9 steps that linked to Ask Pansy, `/work-from-home`, the budget and a side hustle calculator.
+- Lessons (`/lessons`), work-from-home tutorials, 15 money calculators on a shared engine, certificates drawn in the browser.
+- Brand: cream, plum and pastel tiles, DM Sans and Playfair Display, Pansy poses and Ras's icons. The spec's green palette was a proposal; the existing brand is kept.
+
+## Phase 1: what was added
+
+Nothing existing was removed. Stage and step ids are unchanged.
+
+| Route | What it is |
+| --- | --- |
+| `/income-academy` | Hub: welcome, Side Hustle Finder, continue, Pansy's picks, 18 course cards with search and filters, business tools, masterclasses, achievements |
+| `/income-academy/finder` | 8 questions, 3 to 5 pathways with reasons and a "worth knowing" note. Rules only, no AI, no income claims |
+| `/income-academy/[course]` | Course overview, lessons, final assessment, practical tool, workbook, checklist, recommended tools, project |
+| `/income-academy/[course]/[lesson]` | Lesson player: objectives, sections, example, Pansy tip, mistakes, quick check, assignment (saved on the device), mark done |
+| `/income-academy/[course]/assessment` | One question per lesson, 70% to pass, retakes allowed, completion celebration (flagship: Launch Bloom Product Lab / View My Certificate) |
+| `/income-academy/[course]/workbook` | Printable workbook with her saved answers |
+| `/income-academy/[course]/certificate` | Certificate PDF drawn in the browser, only once the course is complete |
+| `/income-academy/tools/[id]` | 13 planners that go with the pathways (saved on the device, printable) |
+| `/tools/content-calendar`, `/tools/launch-planner`, `/tools/business-expenses` | Business tools (saved on the device, CSV export where useful) |
+| `/tools/calculators/startup-cost`, `product-revenue`, `pricing`, `pod-profit`, `freelance-rate`, `affiliate-sim` | Business calculators on the existing engine. The affiliate one is labelled as a hypothetical example |
+| `/lab` | Bloom Product Lab landing page for now, linking only to tools that work |
+
+Entry points: Learn tab, Home block (Side Hustles block now opens the Income Academy), journey stage 5 (finder, explore pathways, tools list), Learn page card, signed-out homepage section, Pansy's persona.
+
+## Data
+
+- Course content: `src/data/income-academy/courses/*.ts` (18 courses, 8 to 12 lessons each; the flagship has 12). Tests check every lesson is complete and that selling text makes no income promises.
+- Progress: `src/lib/income-academy/useIncomeAcademy.ts`. Saved to the `income_academy_progress` table when it exists and she's signed in, otherwise on the device. Device progress is copied up the first time the account row is empty.
+- Migration (additive, not yet run): `supabase/migrations/20261215_income_academy_progress.sql`. Until it runs, progress stays on the device and nothing breaks.
+- Assignment answers and planner answers stay on the device by design.
+
+## Environment
+
+No new environment variables for phase 1. Builds need the existing `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Pansy uses the existing `ANTHROPIC_API_KEY`.
+
+## External dependencies
+
+None added in phase 1. Masterclass dates and EverPitch sign-up links are empty until the team adds them in `src/data/income-academy/masterclasses.ts`; empty ones show "Date to be announced".
+
+## Still to do (later phases)
+
+- Phase 2: Bloom Product Lab first version (workspace, problem finder, idea scoring with "Insufficient Data" where data is missing, product builder, milestones).
+- Phase 3: research providers through official APIs only, with "Not Available" for missing metrics.
+- Phase 4 to 6: creation tools, plans and payments (not switched on without approval), admin, full testing and release. The `lab.shebloomswealth.app` subdomain and Play Store changes need approval first.

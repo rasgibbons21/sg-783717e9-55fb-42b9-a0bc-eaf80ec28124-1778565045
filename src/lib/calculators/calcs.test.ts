@@ -15,8 +15,8 @@ const ok = (out: CalcOutput) => {
 const stat = (out: CalcOutput, label: string) => ok(out).stats.find((s) => s.label === label)?.value;
 
 describe("calculator library", () => {
-  it("has the 15 calculators from the spec, each with its catalog entry", () => {
-    expect(CALCS).toHaveLength(15);
+  it("has the 15 money calculators plus 6 business calculators, each with its catalog entry", () => {
+    expect(CALCS).toHaveLength(21);
     expect(CALC_INFO.map((c) => c.id).sort()).toEqual(CALCS.map((c) => c.id).sort());
     for (const info of CALC_INFO) {
       expect(info.assumptions.length).toBeGreaterThan(0);

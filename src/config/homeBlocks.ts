@@ -53,7 +53,7 @@ export const HOME_SECTIONS: HomeSection[] = [
   {
     title: "More tools",
     blocks: [
-      { label: "Side Hustles", href: "/work-from-home", icon: Briefcase, bloomIcon: "side-hustles", tint: "pink" },
+      { label: "Income Academy", href: "/income-academy", icon: Briefcase, bloomIcon: "side-hustles", tint: "pink" },
       { label: "Bill Tracker", href: "/tools/bills", icon: CalendarCheck, bloomIcon: "bill-tracker", tint: "mint" },
       { label: "Emergency Fund", href: "/tools/emergency-fund", icon: ShieldCheck, bloomIcon: "emergency-fund", tint: "butter" },
       { label: "Net Worth", href: "/tools/net-worth", icon: TrendingUp, bloomIcon: "net-worth", tint: "lavender" },
