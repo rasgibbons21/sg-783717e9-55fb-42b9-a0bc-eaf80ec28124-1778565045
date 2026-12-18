@@ -61,10 +61,10 @@ export function BudgetDemo() {
       </dl>
       <p className="mt-3 text-sm text-muted-foreground" aria-live="polite">
         {over
-          ? `In this example the plan is ${money(-left)} short. Pansy would help you trim a bill or save a little less for now, and that's okay.`
+          ? <T values={{ amount: money(-left) }}>{"In this example the plan is {amount} short. Pansy would help you trim a bill or save a little less for now, and that's okay."}</T>
           : left < 150
-            ? "Tight but workable. Small, steady savings still add up."
-            : "Nice. Saving first means the money is set aside before spending starts."}
+            ? <T>Tight but workable. Small, steady savings still add up.</T>
+            : <T>Nice. Saving first means the money is set aside before spending starts.</T>}
       </p>
       <Link
         href="/onboarding"

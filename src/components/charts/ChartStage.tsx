@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { T } from "@/i18n";
 import { nudge, type NudgeKey } from "@/lib/charts/keyboard";
 import { riskReward } from "@/lib/charts/detectors";
 import { priceScale } from "@/lib/charts/scale";
@@ -406,7 +407,7 @@ export function ChartStage({
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-3 text-xs text-[var(--bloom-muted)]">
-        <span>{caption}</span>
+        <span><T>{caption}</T></span>
         {mode === "placeLevels" && rr !== null && (
           <span className="font-medium text-[var(--bloom-ink)]" aria-live="polite">
             Reward to risk 1 : {rr.toFixed(1)}

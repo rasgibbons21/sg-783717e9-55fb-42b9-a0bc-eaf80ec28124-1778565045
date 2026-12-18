@@ -13,7 +13,7 @@ import { trackLogin, trackSignup } from "@/lib/analytics";
 import { postAuthPath } from "@/lib/postAuthPath";
 import { rememberGoalPick } from "@/lib/journey/goalPick";
 import { friendlyAuthError, isValidEmail, passwordChecks, passwordOk } from "@/lib/authChecks";
-import { T } from "@/i18n";
+import { T, useT } from "@/i18n";
 
 type Mode = "signup" | "login";
 
@@ -32,6 +32,7 @@ async function finishAndGetPath(userId: string, returnTo: string | null): Promis
 
 export default function SignUpPage() {
   const router = useRouter();
+  const { t } = useT();
   const returnTo = typeof router.query.returnTo === "string" ? router.query.returnTo : null;
 
   const [mode, setMode] = useState<Mode>("signup");
@@ -216,7 +217,7 @@ export default function SignUpPage() {
                       <button
                         type="button"
                         onClick={() => setShowPassword((v) => !v)}
-                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        aria-label={t(showPassword ? "Hide password" : "Show password")}
                         className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground"
                       >
                         {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
