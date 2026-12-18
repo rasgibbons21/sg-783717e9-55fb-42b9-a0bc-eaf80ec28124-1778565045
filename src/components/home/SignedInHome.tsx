@@ -4,6 +4,7 @@ import { DashboardSections } from "@/components/home/Dashboard";
 import { JourneyHomeCardView } from "@/components/journey/JourneyHomeCard";
 import { useSubscription } from "@/contexts/SubscriptionContext";
 import { useJourney } from "@/lib/journey/useJourney";
+import { T } from "@/i18n";
 
 function greeting(): string {
   const hour = new Date().getHours();
@@ -22,7 +23,7 @@ export function SignedInHome() {
     <div className="mx-auto max-w-4xl space-y-7 px-4 py-6">
       <h1 className="flex items-start gap-1 text-4xl leading-tight text-foreground" suppressHydrationWarning>
         {greeting()}
-        {firstName ? `, ${firstName}` : ""}
+        <T>{firstName ? `, ${firstName}` : ""}</T>
         <Sparkle className="mt-1 h-6 w-6 shrink-0 fill-[var(--bloom-gold)] text-[var(--bloom-gold)]" aria-hidden />
       </h1>
       <AskPansyBanner />

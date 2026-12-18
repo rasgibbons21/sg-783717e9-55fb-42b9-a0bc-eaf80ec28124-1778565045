@@ -30,6 +30,13 @@ function getTurboRules() {
 
 const nextConfig = {
   reactStrictMode: true,
+  // English stays at the plain address; /es, /fr and /pt show the same pages translated.
+  // Visitors aren't moved automatically: they pick a language with the picker.
+  i18n: {
+    locales: ["en", "es", "fr", "pt"],
+    defaultLocale: "en",
+    localeDetection: false,
+  },
   experimental: {
     turbo: {
       rules: getTurboRules(),

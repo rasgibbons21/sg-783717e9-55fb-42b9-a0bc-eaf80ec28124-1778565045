@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp, GripVertical } from "lucide-react";
 import type { LessonBlock } from "@/data/lessons-stocks/types";
 import { isOrderCorrect, shuffleNotSolved } from "@/lib/lessons/engine";
 import { Feedback } from "./Feedback";
+import { T } from "@/i18n";
 
 type OrderData = Extract<LessonBlock, { type: "order" }>;
 
@@ -32,8 +33,8 @@ export function OrderBlock({ block, onAnswered }: { block: OrderData; onAnswered
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold leading-snug text-foreground">{block.prompt}</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Drag the cards, or use the arrows, to put them in order.</p>
+      <h2 className="text-2xl font-semibold leading-snug text-foreground"><T>{block.prompt}</T></h2>
+      <p className="mt-2 text-sm text-muted-foreground"><T>Drag the cards, or use the arrows, to put them in order.</T></p>
       <Reorder.Group
         axis="y"
         values={items}
@@ -52,7 +53,7 @@ export function OrderBlock({ block, onAnswered }: { block: OrderData; onAnswered
             className="flex cursor-grab touch-pan-x items-center gap-2 rounded-2xl border border-border bg-card p-3 text-base text-foreground active:cursor-grabbing"
           >
             <GripVertical className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span className="flex-1">{item}</span>
+            <span className="flex-1"><T>{item}</T></span>
             <span className="flex shrink-0 flex-col">
               <button type="button" className="p-1 disabled:opacity-30" aria-label={`Move "${item}" up`} disabled={index === 0 || solved} onClick={() => move(index, -1)}>
                 <ChevronUp className="h-5 w-5" />
@@ -71,11 +72,11 @@ export function OrderBlock({ block, onAnswered }: { block: OrderData; onAnswered
           onClick={check}
           className="mt-4 h-11 rounded-full border border-primary px-5 text-sm font-semibold text-primary"
         >
-          Check my order
+          <T>Check my order</T>
         </motion.button>
       )}
       {result && (
-        <Feedback good={solved}>{solved ? block.explanation : "Nearly there. Move a card or two and check again."}</Feedback>
+        <Feedback good={solved}><T>{solved ? block.explanation : "Nearly there. Move a card or two and check again."}</T></Feedback>
       )}
     </div>
   );

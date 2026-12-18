@@ -12,6 +12,7 @@ import { practiceFetch } from "@/lib/practice/api";
 import { useJourney } from "@/lib/journey/useJourney";
 import { pansyContextFromJourney, suggestedQuestions } from "@/lib/pansy/context";
 import { cn } from "@/lib/utils";
+import { T, useT } from "@/i18n";
 
 interface Message {
   role: "user" | "assistant";
@@ -31,6 +32,7 @@ const TROUBLE = "I'm having a little trouble answering just now. Please try agai
 
 export default function AskPansyPage() {
   const router = useRouter();
+  const { t, locale } = useT();
   const { isLoggedIn, isLoading: authLoading, userId, userName } = useSubscription();
   const { state: journey, loaded: journeyLoaded } = useJourney(userId);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -54,12 +56,12 @@ export default function AskPansyPage() {
       setSending(true);
       const { ok, data } = await practiceFetch<{ reply: string }>("/api/ask-pansy", {
         method: "POST",
-        body: JSON.stringify({ message, history, context: journeyLoaded ? pansyContextFromJourney(journey, userName) : undefined }),
+        body: JSON.stringify({ message, history, locale, context: journeyLoaded ? pansyContextFromJourney(journey, userName) : undefined }),
       });
-      setMessages((current) => [...current, { role: "assistant", content: ok && data.reply ? data.reply : TROUBLE }]);
+      setMessages((current) => [...current, { role: "assistant", content: ok && data.reply ? data.reply : t(TROUBLE) }]);
       setSending(false);
     },
-    [messages, sending, journey, journeyLoaded, userName],
+    [messages, sending, journey, journeyLoaded, userName, locale, t],
   );
 
   useEffect(() => {
@@ -83,17 +85,17 @@ export default function AskPansyPage() {
           <header className="flex items-center gap-3">
             <BloomMark size={48} />
             <div>
-              <h1 className="text-3xl font-semibold leading-tight text-foreground">Ask Pansy</h1>
-              <p className="text-base text-muted-foreground">Your learning companion. No question is too small.</p>
+              <h1 className="text-3xl font-semibold leading-tight text-foreground"><T>Ask Pansy</T></h1>
+              <p className="text-base text-muted-foreground"><T>Your learning companion. No question is too small.</T></p>
             </div>
           </header>
 
           {!authLoading && !isLoggedIn ? (
             <div className="mt-6 rounded-3xl bg-card p-6 text-center shadow-[var(--bloom-shadow)]">
-              <h2 className="text-xl font-semibold text-foreground">Pansy would love to meet you</h2>
-              <p className="mt-1 text-base text-muted-foreground">Join free and ask as many questions as you like.</p>
+              <h2 className="text-xl font-semibold text-foreground"><T>Pansy would love to meet you</T></h2>
+              <p className="mt-1 text-base text-muted-foreground"><T>Join free and ask as many questions as you like.</T></p>
               <Link href="/onboarding" className="mt-4 inline-flex h-11 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground">
-                Start free
+                <T>Start free</T>
               </Link>
             </div>
           ) : (
@@ -102,17 +104,17 @@ export default function AskPansyPage() {
                 {messages.length === 0 && (
                   <div className="rounded-3xl bg-accent/60 p-5">
                     <p className="text-base leading-relaxed text-foreground">
-                      Hello, I&apos;m Pansy. Ask me about reading stock charts, fair value gaps, structure, your lessons or what to learn next. I&apos;ll explain things in plain language. I don&apos;t give trade calls, but I&apos;ll happily teach you how to think things through.
+                      <T>Hello, I&apos;m Pansy. Ask me about reading stock charts, fair value gaps, structure, your lessons or what to learn next. I&apos;ll explain things in plain language. I don&apos;t give trade calls, but I&apos;ll happily teach you how to think things through.</T>
                     </p>
                     <div className="mt-4 flex flex-col gap-2">
                       {suggestedQuestions(journeyLoaded ? pansyContextFromJourney(journey, userName) : null, SUGGESTED).map((suggestion) => (
                         <motion.button
                           key={suggestion}
                           whileTap={{ scale: 0.98 }}
-                          onClick={() => send(suggestion)}
+                          onClick={() => send(t(suggestion))}
                           className="rounded-2xl border border-border bg-card p-3 text-left text-base text-foreground"
                         >
-                          {suggestion}
+                          {t(suggestion)}
                         </motion.button>
                       ))}
                     </div>
@@ -127,13 +129,13 @@ export default function AskPansyPage() {
                       message.role === "user" ? "ml-auto bg-primary text-primary-foreground" : "bg-card text-foreground shadow-[var(--bloom-shadow)]",
                     )}
                   >
-                    {message.content}
+                    <T>{message.content}</T>
                   </div>
                 ))}
 
                 {sending && (
                   <div className="flex w-fit items-center gap-2 rounded-3xl bg-card p-4 text-sm text-muted-foreground shadow-[var(--bloom-shadow)]">
-                    <Loader2 className="h-4 w-4 animate-spin" /> Pansy is thinking...
+                    <Loader2 className="h-4 w-4 animate-spin" /> <T>Pansy is thinking...</T>
                   </div>
                 )}
                 <div ref={endRef} />
@@ -143,8 +145,8 @@ export default function AskPansyPage() {
                 <input
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
-                  placeholder="Ask anything, in your own words"
-                  aria-label="Your question for Pansy"
+                  placeholder={t("Ask anything, in your own words")}
+                  aria-label={t("Your question for Pansy")}
                   className="h-11 min-w-0 flex-1 bg-transparent px-4 text-base text-foreground outline-none"
                 />
                 <motion.button
@@ -157,7 +159,7 @@ export default function AskPansyPage() {
                   <Send className="h-5 w-5" />
                 </motion.button>
               </form>
-              <p className="mt-3 text-center text-xs text-muted-foreground">Pansy is an AI, can make mistakes, and doesn&apos;t give financial advice.</p>
+              <p className="mt-3 text-center text-xs text-muted-foreground"><T>Pansy is an AI, can make mistakes, and doesn&apos;t give financial advice.</T></p>
             </>
           )}
         </div>

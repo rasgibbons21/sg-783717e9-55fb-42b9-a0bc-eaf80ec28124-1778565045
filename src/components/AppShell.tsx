@@ -11,6 +11,8 @@ import { NotificationBell } from "@/components/home/NotificationBell";
 import { RiskNote } from "@/components/RiskNote";
 import { ReviewPrompt, useAutoReviewPrompt } from "@/components/ReviewPrompt";
 import { cn } from "@/lib/utils";
+import { LanguagePicker } from "@/components/LanguagePicker";
+import { T } from "@/i18n";
 
 const haptic = (ms = 8) => {
   try {
@@ -49,7 +51,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/home" className="flex items-center gap-2">
             <BloomMark size={32} />
             <span className="whitespace-nowrap font-serif text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-              She Blooms <span className="text-primary">Wealth</span>
+              <T>She Blooms</T> <span className="text-primary"><T>Wealth</T></span>
             </span>
           </Link>
 
@@ -64,7 +66,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   isActiveTab(path, item) ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary",
                 )}
               >
-                {item.label}
+                <T>{item.label}</T>
               </Link>
             ))}
           </nav>
@@ -76,9 +78,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 href={href}
                 className="hidden rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary sm:inline-flex"
               >
-                {label}
+                <T>{label}</T>
               </Link>
             ))}
+            <LanguagePicker compact className="hidden sm:inline-flex" />
             <NotificationBell />
             <Link
               href="/profile"
@@ -138,7 +141,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <span
                     className={cn("text-[11px] leading-tight", active ? "font-bold text-primary" : "font-medium text-muted-foreground")}
                   >
-                    {label}
+                    <T>{label}</T>
                   </span>
                 </motion.span>
               </Link>

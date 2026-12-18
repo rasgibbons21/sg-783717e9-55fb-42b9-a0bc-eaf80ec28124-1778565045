@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { X, Share2, Plus, Check } from "lucide-react";
+import { T } from "@/i18n";
 
 export function InstallPrompt() {
   const [showPrompt, setShowPrompt] = useState(false);
@@ -139,10 +140,10 @@ export function InstallPrompt() {
 
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-foreground text-lg mb-1">
-                  Add She Blooms Wealth to your home screen
+                  <T>Add She Blooms Wealth to your home screen</T>
                 </h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Quick access to your lessons, practice and budget
+                  <T>Quick access to your lessons, practice and budget</T>
                 </p>
 
                 <div className="flex gap-2">
@@ -151,14 +152,14 @@ export function InstallPrompt() {
                     className="flex-1 bg-primary hover:bg-primary/90 text-white font-semibold h-12 rounded-xl cursor-pointer transition-all hover:scale-105 active:scale-95"
                     style={{ minHeight: '48px' }}
                   >
-                    Add to Home Screen
+                    <T>Add to Home Screen</T>
                   </Button>
                   <Button
                     onClick={handleDismiss}
                     variant="ghost"
                     className="text-muted-foreground hover:text-foreground h-12 rounded-xl"
                   >
-                    Not now
+                    <T>Not now</T>
                   </Button>
                 </div>
               </div>
@@ -189,10 +190,10 @@ export function InstallPrompt() {
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-foreground mb-2">
-                  Add She Blooms Wealth to Your Home Screen
+                  <T>Add She Blooms Wealth to Your Home Screen</T>
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                  Follow these 3 quick steps in Safari
+                  <T>Follow these 3 quick steps in Safari</T>
                 </p>
               </div>
             </div>
@@ -205,9 +206,9 @@ export function InstallPrompt() {
                   <Share2 className="w-6 h-6 text-primary" />
                 </div>
                 <div className="flex-1 pt-1">
-                  <div className="text-xs font-semibold text-accent mb-1">STEP 1</div>
+                  <div className="text-xs font-semibold text-accent mb-1"><T>STEP 1</T></div>
                   <p className="text-sm text-foreground leading-relaxed">
-                    Tap the <span className="font-semibold">Share button</span> at the bottom of your screen
+                    <T>Tap the</T> <span className="font-semibold"><T>Share button</T></span> <T>at the bottom of your screen</T>
                   </p>
                 </div>
               </div>
@@ -218,9 +219,9 @@ export function InstallPrompt() {
                   <Plus className="w-6 h-6 text-primary" />
                 </div>
                 <div className="flex-1 pt-1">
-                  <div className="text-xs font-semibold text-accent mb-1">STEP 2</div>
+                  <div className="text-xs font-semibold text-accent mb-1"><T>STEP 2</T></div>
                   <p className="text-sm text-foreground leading-relaxed">
-                    Scroll down and tap <span className="font-semibold">Add to Home Screen</span>
+                    <T>Scroll down and tap</T> <span className="font-semibold"><T>Add to Home Screen</T></span>
                   </p>
                 </div>
               </div>
@@ -231,9 +232,9 @@ export function InstallPrompt() {
                   <Check className="w-6 h-6 text-primary" />
                 </div>
                 <div className="flex-1 pt-1">
-                  <div className="text-xs font-semibold text-accent mb-1">STEP 3</div>
+                  <div className="text-xs font-semibold text-accent mb-1"><T>STEP 3</T></div>
                   <p className="text-sm text-foreground leading-relaxed">
-                    Tap <span className="font-semibold">Add</span> in the top right corner
+                    <T>Tap</T> <span className="font-semibold"><T>Add</T></span> <T>in the top right corner</T>
                   </p>
                 </div>
               </div>
@@ -244,7 +245,7 @@ export function InstallPrompt() {
               onClick={handleIOSModalClose}
               className="w-full bg-primary hover:bg-primary/90 text-white font-semibold h-12 rounded-xl"
             >
-              Got it
+              <T>Got it</T>
             </Button>
           </div>
         </DialogContent>

@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { Mail, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { T } from "@/i18n";
 
 export default function ForgotPassword() {
   const router = useRouter();
@@ -49,15 +50,15 @@ export default function ForgotPassword() {
               <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="font-serif text-2xl text-foreground">Check Your Email</CardTitle>
+              <CardTitle className="font-serif text-2xl text-foreground"><T>Check Your Email</T></CardTitle>
               <CardDescription className="text-base">
-                We've sent password reset instructions to <span className="font-semibold text-foreground">{email}</span>
+                <T>We've sent password reset instructions to</T> <span className="font-semibold text-foreground"><T>{email}</T></span>
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="p-4 bg-accent/10 border border-accent/20 rounded-xl">
                 <p className="text-sm text-foreground/90 leading-relaxed">
-                  Click the link in the email to reset your password. If you don't see it, check your spam folder 💛
+                  <T>Click the link in the email to reset your password. If you don't see it, check your spam folder 💛</T>
                 </p>
               </div>
               <Button
@@ -66,7 +67,7 @@ export default function ForgotPassword() {
                 className="w-full"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Sign In
+                <T>Back to Sign In</T>
               </Button>
             </CardContent>
           </Card>
@@ -81,21 +82,21 @@ export default function ForgotPassword() {
       <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background via-primary/5 to-accent/5">
         <Card className="w-full max-w-md border-border shadow-lg">
           <CardHeader className="text-center space-y-2">
-            <CardTitle className="font-serif text-2xl text-foreground">Reset Your Password</CardTitle>
+            <CardTitle className="font-serif text-2xl text-foreground"><T>Reset Your Password</T></CardTitle>
             <CardDescription>
-              Enter your email and we'll send you instructions to reset your password
+              <T>Enter your email and we'll send you instructions to reset your password</T>
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
                 <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-xl">
-                  <p className="text-sm text-destructive font-medium">{error}</p>
+                  <p className="text-sm text-destructive font-medium"><T>{error}</T></p>
                 </div>
               )}
 
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-foreground">Email Address</Label>
+                <Label htmlFor="email" className="text-foreground"><T>Email Address</T></Label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                   <Input
@@ -119,7 +120,7 @@ export default function ForgotPassword() {
                 {isLoading ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground mr-2" />
-                    Sending...
+                    <T>Sending...</T>
                   </>
                 ) : (
                   "Send Reset Link"
@@ -129,7 +130,7 @@ export default function ForgotPassword() {
               <div className="text-center">
                 <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   <ArrowLeft className="w-3 h-3 inline mr-1" />
-                  Back to Sign In
+                  <T>Back to Sign In</T>
                 </Link>
               </div>
             </form>

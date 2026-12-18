@@ -3,6 +3,7 @@ import { ChartStage } from "@/components/charts/ChartStage";
 import type { LessonBlock } from "@/data/lessons-stocks/types";
 import { emphasisFor } from "@/lib/lessons/screens";
 import { cn } from "@/lib/utils";
+import { T } from "@/i18n";
 
 type Data = Extract<LessonBlock, { type: "strategy" }>;
 
@@ -14,7 +15,7 @@ export function StrategyBlock({ block }: { block: Data }) {
 
   return (
     <div>
-      <h2 className="text-2xl leading-snug text-foreground">{block.title}</h2>
+      <h2 className="text-2xl leading-snug text-foreground"><T>{block.title}</T></h2>
       <div className="mt-4">
         <ChartStage
           timeframes={block.chart.timeframes}
@@ -43,11 +44,11 @@ export function StrategyBlock({ block }: { block: Data }) {
                     index === step ? "bg-[var(--bloom-gold)] text-[var(--bloom-ink)]" : "bg-secondary text-muted-foreground",
                   )}
                 >
-                  {index + 1}
+                  <T>{index + 1}</T>
                 </span>
-                <span className="text-base font-medium text-foreground">{item.label}</span>
+                <span className="text-base font-medium text-foreground"><T>{item.label}</T></span>
               </span>
-              {index === step && <span className="mt-2 block pl-10 text-base leading-relaxed text-foreground">{item.body}</span>}
+              {index === step && <span className="mt-2 block pl-10 text-base leading-relaxed text-foreground"><T>{item.body}</T></span>}
             </button>
           </li>
         ))}
@@ -59,7 +60,7 @@ export function StrategyBlock({ block }: { block: Data }) {
           disabled={step === 0}
           className="h-11 flex-1 rounded-full border border-border text-sm font-medium text-foreground disabled:opacity-40"
         >
-          Back
+          <T>Back</T>
         </button>
         <button
           type="button"
@@ -67,7 +68,7 @@ export function StrategyBlock({ block }: { block: Data }) {
           disabled={step === block.steps.length - 1}
           className="h-11 flex-1 rounded-full border border-border text-sm font-medium text-foreground disabled:opacity-40"
         >
-          Next step
+          <T>Next step</T>
         </button>
       </div>
     </div>

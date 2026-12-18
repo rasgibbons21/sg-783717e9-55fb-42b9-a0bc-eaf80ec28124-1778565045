@@ -5,6 +5,7 @@ import type { LessonBlock } from "@/data/lessons-stocks/types";
 import { cn } from "@/lib/utils";
 import { Feedback } from "./Feedback";
 import { useAttempt } from "./useAttempt";
+import { T } from "@/i18n";
 
 type Data = Extract<LessonBlock, { type: "chartTimeframe" }>;
 
@@ -16,8 +17,8 @@ export function ChartTimeframeBlock({ block, onAnswered }: { block: Data; onAnsw
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Line up the timeframes</p>
-      <h2 className="mt-1 text-2xl leading-snug text-foreground">{block.prompt}</h2>
+      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground"><T>Line up the timeframes</T></p>
+      <h2 className="mt-1 text-2xl leading-snug text-foreground"><T>{block.prompt}</T></h2>
       <div className="mt-4">
         <ChartStage
           timeframes={block.chart.timeframes}
@@ -30,10 +31,10 @@ export function ChartTimeframeBlock({ block, onAnswered }: { block: Data; onAnsw
       </div>
 
       {!visited ? (
-        <p className="mt-4 rounded-2xl bg-secondary p-4 text-base text-foreground">Switch to the {block.expectTimeframe} chart to answer.</p>
+        <p className="mt-4 rounded-2xl bg-secondary p-4 text-base text-foreground"><T>Switch to the</T> <T>{block.expectTimeframe}</T> <T>chart to answer.</T></p>
       ) : (
         <div className="mt-4">
-          <p className="text-lg text-foreground">{block.q}</p>
+          <p className="text-lg text-foreground"><T>{block.q}</T></p>
           <div className="mt-3 space-y-2">
             {block.options.map((option, index) => (
               <motion.button
@@ -49,14 +50,14 @@ export function ChartTimeframeBlock({ block, onAnswered }: { block: Data; onAnsw
                   picked === index && (index === block.correct ? "border-[var(--bloom-sage)]" : "border-[var(--bloom-blush)]"),
                 )}
               >
-                {option}
+                <T>{option}</T>
               </motion.button>
             ))}
           </div>
         </div>
       )}
       {result && (
-        <Feedback good={solved}>{solved ? block.explanation : `Not quite. Look again at the ${timeframe} chart and try another answer.`}</Feedback>
+        <Feedback good={solved}><T>{solved ? block.explanation : `Not quite. Look again at the ${timeframe} chart and try another answer.`}</T></Feedback>
       )}
     </div>
   );

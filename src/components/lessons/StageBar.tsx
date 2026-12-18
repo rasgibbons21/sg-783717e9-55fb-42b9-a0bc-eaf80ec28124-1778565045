@@ -1,6 +1,7 @@
 import type { Stage } from "@/data/lessons-stocks/types";
 import { STAGE_LABEL } from "@/lib/lessons/engine";
 import { cn } from "@/lib/utils";
+import { T } from "@/i18n";
 
 /** The lesson's stages as labelled segments. Finished stages are gold, and the current one fills as she goes. */
 export function StageBar({ stages, current, progress }: { stages: Stage[]; current: Stage; progress: number }) {
@@ -15,7 +16,7 @@ export function StageBar({ stages, current, progress }: { stages: Stage[]; curre
               <span className="block h-full rounded-full bg-[var(--bloom-gold)] transition-[width] duration-500" style={{ width: `${fill * 100}%` }} />
             </span>
             <span className={cn("mt-1.5 block text-xs", stage === current ? "font-semibold text-foreground" : "text-muted-foreground")}>
-              {STAGE_LABEL[stage]}
+              <T>{STAGE_LABEL[stage]}</T>
             </span>
           </li>
         );

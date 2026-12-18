@@ -13,6 +13,7 @@ import { trackLogin, trackSignup } from "@/lib/analytics";
 import { postAuthPath } from "@/lib/postAuthPath";
 import { rememberGoalPick } from "@/lib/journey/goalPick";
 import { friendlyAuthError, isValidEmail, passwordChecks, passwordOk } from "@/lib/authChecks";
+import { T } from "@/i18n";
 
 type Mode = "signup" | "login";
 
@@ -117,18 +118,17 @@ export default function SignUpPage() {
         <main className="relative mx-auto flex max-w-md flex-col">
           <Link href="/" className="mb-8 flex items-center gap-2 self-start">
             <BloomMark size={36} />
-            <span className="font-serif text-2xl font-semibold text-foreground">She Blooms Wealth</span>
+            <span className="font-serif text-2xl font-semibold text-foreground"><T>She Blooms Wealth</T></span>
           </Link>
 
           {checkEmail ? (
             <section className="rounded-3xl bg-card p-6 text-center shadow-[var(--bloom-shadow)]">
               <MailCheck className="mx-auto mb-3 h-8 w-8 text-primary" />
-              <h1 className="text-3xl font-semibold text-foreground">Check your email</h1>
+              <h1 className="text-3xl font-semibold text-foreground"><T>Check your email</T></h1>
               <p className="mt-3 text-base text-muted-foreground">
-                We sent a link to <strong className="text-foreground">{email}</strong>. Tap it and Pansy will be waiting to start your
-                journey.
+                <T>We sent a link to</T> <strong className="text-foreground"><T>{email}</T></strong><T>. Tap it and Pansy will be waiting to start your journey.</T>
               </p>
-              <p className="mt-3 text-sm text-muted-foreground">Can&apos;t find it? Check your spam or promotions folder.</p>
+              <p className="mt-3 text-sm text-muted-foreground"><T>Can&apos;t find it? Check your spam or promotions folder.</T></p>
               <button
                 type="button"
                 disabled={resent !== "idle"}
@@ -139,7 +139,7 @@ export default function SignUpPage() {
                 }}
                 className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-primary px-5 text-sm font-semibold text-primary disabled:opacity-60"
               >
-                {resent === "sent" ? "Sent again" : resent === "sending" ? "Sending..." : "Send the link again"}
+                <T>{resent === "sent" ? "Sent again" : resent === "sending" ? "Sending..." : "Send the link again"}</T>
               </button>
               <button
                 type="button"
@@ -149,7 +149,7 @@ export default function SignUpPage() {
                 }}
                 className="mt-3 block w-full text-sm text-muted-foreground underline underline-offset-2"
               >
-                Already confirmed? Sign in
+                <T>Already confirmed? Sign in</T>
               </button>
             </section>
           ) : (
@@ -157,10 +157,9 @@ export default function SignUpPage() {
               {mode === "signup" && (
                 <section className="mb-4 flex items-end gap-2 overflow-hidden rounded-3xl bg-primary pl-5 pt-5 text-primary-foreground shadow-[var(--bloom-shadow)]">
                   <div className="min-w-0 flex-1 pb-5">
-                    <p className="font-serif text-2xl font-semibold leading-tight">Hi, I&apos;m Pansy!</p>
+                    <p className="font-serif text-2xl font-semibold leading-tight"><T>Hi, I&apos;m Pansy!</T></p>
                     <p className="mt-1 text-sm leading-snug opacity-90">
-                      Wherever you are financially, you&apos;re welcome here. Together, we&apos;ll take small steps towards a more confident
-                      financial future.
+                      <T>Wherever you are financially, you&apos;re welcome here. Together, we&apos;ll take small steps towards a more confident financial future.</T>
                     </p>
                   </div>
                   <PansyPose pose="welcome" width={118} priority className="-mb-1 shrink-0" />
@@ -168,23 +167,23 @@ export default function SignUpPage() {
               )}
               <section className="rounded-3xl bg-card p-6 shadow-[var(--bloom-shadow)]">
                 <h1 className="text-3xl font-semibold leading-tight text-foreground">
-                  {mode === "signup" ? "Create Your Account" : "Welcome back"}
+                  <T>{mode === "signup" ? "Create Your Account" : "Welcome back"}</T>
                 </h1>
                 <p className="mt-2 text-base text-muted-foreground">
-                  {mode === "signup"
+                  <T>{mode === "signup"
                     ? "Free, with no card and nothing to pay. I'll guide you one step at a time."
-                    : "Sign in and pick up where you left off."}
+                    : "Sign in and pick up where you left off."}</T>
                 </p>
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
                   {mode === "signup" && (
                     <label className="block text-sm font-medium text-foreground">
-                      First name
+                      <T>First name</T>
                       <input className={`${inputClass} mt-1`} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
                     </label>
                   )}
                   <label className="block text-sm font-medium text-foreground">
-                    Email
+                    <T>Email</T>
                     <input
                       className={`${inputClass} mt-1`}
                       type="email"
@@ -197,12 +196,12 @@ export default function SignUpPage() {
                     />
                     {touched.email && email && !isValidEmail(email) && (
                       <span className="mt-1 block text-sm font-normal text-[var(--bloom-alert)]">
-                        That doesn&apos;t look like an email address yet.
+                        <T>That doesn&apos;t look like an email address yet.</T>
                       </span>
                     )}
                   </label>
                   <label className="block text-sm font-medium text-foreground">
-                    Password
+                    <T>Password</T>
                     <span className="relative mt-1 block">
                       <input
                         className={`${inputClass} pr-12`}
@@ -230,7 +229,7 @@ export default function SignUpPage() {
                             key={c.label}
                             className={`flex items-center gap-2 ${c.ok ? "text-[var(--bloom-sage-text)]" : "text-muted-foreground"}`}
                           >
-                            {c.ok ? <Check className="h-4 w-4" /> : <Circle className="h-3.5 w-3.5" />} {c.label}
+                            {c.ok ? <Check className="h-4 w-4" /> : <Circle className="h-3.5 w-3.5" />} <T>{c.label}</T>
                           </li>
                         ))}
                       </ul>
@@ -246,13 +245,13 @@ export default function SignUpPage() {
                         onChange={(e) => setAccepted(e.target.checked)}
                       />
                       <span>
-                        I agree to the{" "}
+                        <T>I agree to the</T><T>{" "}</T>
                         <Link href="/terms" className="underline underline-offset-2">
-                          Terms
-                        </Link>{" "}
-                        and{" "}
+                          <T>Terms</T>
+                        </Link><T>{" "}</T>
+                        <T>and</T><T>{" "}</T>
                         <Link href="/privacy" className="underline underline-offset-2">
-                          Privacy Policy
+                          <T>Privacy Policy</T>
                         </Link>
                         .
                       </span>
@@ -261,7 +260,7 @@ export default function SignUpPage() {
 
                   {error && (
                     <p role="alert" className="rounded-2xl bg-accent px-4 py-3 text-sm text-foreground">
-                      {error}
+                      <T>{error}</T>
                     </p>
                   )}
 
@@ -275,7 +274,7 @@ export default function SignUpPage() {
                       <Loader2 className="h-5 w-5 animate-spin" />
                     ) : mode === "signup" ? (
                       <span className="flex items-center gap-2">
-                        Start My Journey <ArrowRight className="h-4 w-4" />
+                        <T>Start My Journey</T> <ArrowRight className="h-4 w-4" />
                       </span>
                     ) : (
                       "Sign in"
@@ -292,11 +291,11 @@ export default function SignUpPage() {
                       setMode(mode === "signup" ? "login" : "signup");
                     }}
                   >
-                    {mode === "signup" ? "Already a member? Sign in" : "New here? Create a free account"}
+                    <T>{mode === "signup" ? "Already a member? Sign in" : "New here? Create a free account"}</T>
                   </button>
                   {mode === "login" && (
                     <Link href="/forgot-password" className="underline underline-offset-2">
-                      Forgot your password?
+                      <T>Forgot your password?</T>
                     </Link>
                   )}
                 </div>

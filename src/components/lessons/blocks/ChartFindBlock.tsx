@@ -5,6 +5,7 @@ import { gradeFind } from "@/lib/lessons/grading";
 import { CheckButton } from "./CheckButton";
 import { Feedback } from "./Feedback";
 import { useAttempt } from "./useAttempt";
+import { T } from "@/i18n";
 
 type Data = Extract<LessonBlock, { type: "chartFind" }>;
 
@@ -14,8 +15,8 @@ export function ChartFindBlock({ block, onAnswered }: { block: Data; onAnswered:
 
   return (
     <div>
-      <h2 className="text-2xl leading-snug text-foreground">{block.prompt}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Tap candles to select them. Tap again to deselect.</p>
+      <h2 className="text-2xl leading-snug text-foreground"><T>{block.prompt}</T></h2>
+      <p className="mt-1 text-sm text-muted-foreground"><T>Tap candles to select them. Tap again to deselect.</T></p>
       <div className="mt-4">
         <ChartStage
           timeframes={block.chart.timeframes}
@@ -30,7 +31,7 @@ export function ChartFindBlock({ block, onAnswered }: { block: Data; onAnswered:
         />
       </div>
       {!solved && <CheckButton onClick={() => check(gradeFind(selected, block.answer))} disabled={selected.length === 0} />}
-      {result && <Feedback good={solved}>{solved ? block.explanation : "Not quite yet. Have another look at the candles and try again."}</Feedback>}
+      {result && <Feedback good={solved}><T>{solved ? block.explanation : "Not quite yet. Have another look at the candles and try again."}</T></Feedback>}
     </div>
   );
 }

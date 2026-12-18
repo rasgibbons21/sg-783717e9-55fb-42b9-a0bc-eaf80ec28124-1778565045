@@ -20,6 +20,7 @@ import { useStoredValue } from "@/lib/dashboard/useStoredValue";
 import { badges, bloomFraction, nextStep, toggleChallenge, type JourneyState } from "@/lib/journey/logic";
 import type { Bill } from "@/lib/moneyTools";
 import { cn } from "@/lib/utils";
+import { T } from "@/i18n";
 
 type Update = (change: (s: JourneyState) => JourneyState) => void;
 
@@ -29,7 +30,7 @@ function SectionHeading({ children, href, linkLabel }: { children: React.ReactNo
       <h2 className="text-2xl leading-tight text-foreground sm:text-3xl">{children}</h2>
       {href && linkLabel && (
         <Link href={href} className="shrink-0 text-sm font-semibold text-primary">
-          {linkLabel}
+          <T>{linkLabel}</T>
         </Link>
       )}
     </div>
@@ -105,7 +106,7 @@ export function DashboardSections({
           today: now,
         })}
       />
-      {blocks}
+      <T>{blocks}</T>
       <GardenCard journey={journey} loaded={loaded} />
       <DailyChallengeCard journey={journey} loaded={loaded} update={update} now={now} />
       <Achievements journey={journey} loaded={loaded} />
@@ -119,20 +120,20 @@ function TodayTaskCard({ task, ready }: { task: ReturnType<typeof todaysTask>; r
   if (!ready) return <div className="h-28 animate-pulse rounded-3xl bg-card" aria-hidden />;
   return (
     <section aria-labelledby="today-task" className={cn(card, "bg-[var(--tile-butter)]")}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Today&apos;s task</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"><T>Today&apos;s task</T></p>
       <h2 id="today-task" className="mt-1 font-serif text-xl font-semibold leading-snug text-foreground">
-        {task.title}
+        <T>{task.title}</T>
       </h2>
-      <p className="mt-1 text-sm text-muted-foreground">{task.why}</p>
+      <p className="mt-1 text-sm text-muted-foreground"><T>{task.why}</T></p>
       <div className="mt-3 flex items-center justify-between gap-3">
         <span className="flex items-center gap-1 text-xs text-muted-foreground">
-          <Clock className="h-3.5 w-3.5" aria-hidden /> About {task.minutes} {task.minutes === 1 ? "minute" : "minutes"}
+          <Clock className="h-3.5 w-3.5" aria-hidden /> <T>About</T> <T>{task.minutes}</T> <T>{task.minutes === 1 ? "minute" : "minutes"}</T>
         </span>
         <Link
           href={task.href}
           className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
         >
-          {task.action} <ArrowRight className="h-4 w-4" aria-hidden />
+          <T>{task.action}</T> <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
     </section>
@@ -165,7 +166,7 @@ function MoneyOverview({ cards, currency, loading }: { cards: ReturnType<typeof 
     <section aria-labelledby="money-overview" className="space-y-3">
       <div className="flex items-end justify-between gap-3">
         <h2 id="money-overview" className="text-2xl leading-tight text-foreground sm:text-3xl">
-          Money overview
+          <T>Money overview</T>
         </h2>
         <button
           type="button"
@@ -174,7 +175,7 @@ function MoneyOverview({ cards, currency, loading }: { cards: ReturnType<typeof 
           className="flex h-10 items-center gap-2 rounded-full bg-secondary px-3 text-sm font-semibold text-foreground"
         >
           {hidden ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
-          {hidden ? "Show amounts" : "Hide amounts"}
+          <T>{hidden ? "Show amounts" : "Hide amounts"}</T>
         </button>
       </div>
       {loading ? (
@@ -185,7 +186,7 @@ function MoneyOverview({ cards, currency, loading }: { cards: ReturnType<typeof 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {filled.map((c) => (
                 <Link key={c.key} href={c.href} className={cn(card, "p-4 transition-transform active:scale-[0.98]")}>
-                  <span className="block text-xs font-semibold text-muted-foreground">{c.label}</span>
+                  <span className="block text-xs font-semibold text-muted-foreground"><T>{c.label}</T></span>
                   <span
                     className={cn(
                       "mt-1 block font-serif text-2xl font-semibold text-foreground",
@@ -194,7 +195,7 @@ function MoneyOverview({ cards, currency, loading }: { cards: ReturnType<typeof 
                   >
                     {hidden ? "••••" : formatAmount(c.value!, currency)}
                   </span>
-                  {c.note && <span className="mt-0.5 block text-xs text-muted-foreground">{c.note}</span>}
+                  {c.note && <span className="mt-0.5 block text-xs text-muted-foreground"><T>{c.note}</T></span>}
                 </Link>
               ))}
             </div>
@@ -202,19 +203,19 @@ function MoneyOverview({ cards, currency, loading }: { cards: ReturnType<typeof 
           {empty.length > 0 && (
             <div className={cn(card, "p-4")}>
               <p className="text-sm text-muted-foreground">
-                {filled.length === 0
+                <T>{filled.length === 0
                   ? "Your money picture fills in as you use the tools. Nothing here is made up."
-                  : "Add these when you're ready:"}
+                  : "Add these when you're ready:"}</T>
               </p>
               <ul className="mt-2 divide-y divide-border">
                 {empty.map((c) => (
                   <li key={c.key}>
                     <Link href={c.href} className="flex items-center gap-3 py-2.5">
                       <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-semibold text-foreground">{c.label}</span>
-                        <span className="block text-xs text-muted-foreground">{c.empty}</span>
+                        <span className="block text-sm font-semibold text-foreground"><T>{c.label}</T></span>
+                        <span className="block text-xs text-muted-foreground"><T>{c.empty}</T></span>
                       </span>
-                      <span className="shrink-0 text-sm font-semibold text-primary">{c.emptyAction}</span>
+                      <span className="shrink-0 text-sm font-semibold text-primary"><T>{c.emptyAction}</T></span>
                     </Link>
                   </li>
                 ))}
@@ -235,9 +236,9 @@ function GardenCard({ journey, loaded }: { journey: JourneyState; loaded: boolea
     <section aria-labelledby="garden" className={cn(card, "flex items-center gap-4 bg-[var(--tile-mint)]")}>
       <BloomFlower fraction={fraction} size={84} />
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">My Bloom Garden</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"><T>My Bloom Garden</T></p>
         <h2 id="garden" className="font-serif text-xl font-semibold leading-tight text-foreground">
-          Level {g.level} of 8: {g.name}
+          <T>Level</T> <T>{g.level}</T> <T>of 8:</T> <T>{g.name}</T>
         </h2>
         {g.level < 8 && (
           <>
@@ -245,12 +246,12 @@ function GardenCard({ journey, loaded }: { journey: JourneyState; loaded: boolea
               <div className="h-full rounded-full bg-[var(--bloom-sage)]" style={{ width: `${g.toNext}%` }} />
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
-              {g.toNext}% of the way to the next stage. It grows as you finish journey tasks.
+              <T>{g.toNext}</T><T>% of the way to the next stage. It grows as you finish journey tasks.</T>
             </p>
           </>
         )}
         <Link href="/garden" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-          Visit my garden <ArrowRight className="h-4 w-4" aria-hidden />
+          <T>Visit my garden</T> <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
     </section>
@@ -262,9 +263,9 @@ function DailyChallengeCard({ journey, loaded, update, now }: { journey: Journey
   const done = journey.challengesDone.includes(challenge.key);
   return (
     <section id="daily-challenge" aria-labelledby="daily-challenge-title" className={cn(card, "scroll-mt-20 bg-[var(--tile-peach)]")}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Today&apos;s challenge</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"><T>Today&apos;s challenge</T></p>
       <h2 id="daily-challenge-title" className="mt-1 font-serif text-xl font-semibold leading-snug text-foreground">
-        {challenge.text}
+        <T>{challenge.text}</T>
       </h2>
       <button
         type="button"
@@ -276,10 +277,10 @@ function DailyChallengeCard({ journey, loaded, update, now }: { journey: Journey
           done ? "bg-[var(--bloom-sage)] text-white" : "bg-card text-foreground",
         )}
       >
-        <Check className="h-4 w-4" aria-hidden /> {done ? "Done for today" : "Mark as done"}
+        <Check className="h-4 w-4" aria-hidden /> <T>{done ? "Done for today" : "Mark as done"}</T>
       </button>
       <Link href="/today" className="ml-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-        More for today <ArrowRight className="h-4 w-4" aria-hidden />
+        <T>More for today</T> <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
     </section>
   );
@@ -291,11 +292,11 @@ function Achievements({ journey, loaded }: { journey: JourneyState; loaded: bool
   return (
     <section aria-labelledby="achievements" className="space-y-3">
       <SectionHeading href="/achievements" linkLabel="All badges">
-        <span id="achievements">Recent achievements</span>
+        <span id="achievements"><T>Recent achievements</T></span>
       </SectionHeading>
       {earned.length === 0 ? (
         <p className={cn(card, "p-4 text-sm text-muted-foreground")}>
-          Your first badge comes with your money check-in. Every small step counts.
+          <T>Your first badge comes with your money check-in. Every small step counts.</T>
         </p>
       ) : (
         <ul className="flex gap-3 overflow-x-auto pb-1">
@@ -305,8 +306,8 @@ function Achievements({ journey, loaded }: { journey: JourneyState; loaded: bool
             .map((b) => (
               <li key={b.key} className={cn(card, "w-40 shrink-0 p-4")}>
                 <Award className="h-7 w-7 text-[var(--bloom-gold)]" aria-hidden />
-                <p className="mt-2 text-sm font-semibold leading-tight text-foreground">{b.title}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{b.description}</p>
+                <p className="mt-2 text-sm font-semibold leading-tight text-foreground"><T>{b.title}</T></p>
+                <p className="mt-0.5 text-xs text-muted-foreground"><T>{b.description}</T></p>
               </li>
             ))}
         </ul>
@@ -329,17 +330,17 @@ function Lessons({ journey, completed }: { journey: JourneyState; completed: str
   return (
     <section aria-labelledby="lessons" className="space-y-3">
       <SectionHeading href="/lessons" linkLabel="Academy">
-        <span id="lessons">Recommended lessons</span>
+        <span id="lessons"><T>Recommended lessons</T></span>
       </SectionHeading>
       <ul className="space-y-2">
         {picks.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className={cn(card, "flex items-center gap-3 p-4 transition-transform active:scale-[0.99]")}>
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold text-foreground">{l.title}</span>
-                <span className="block text-sm text-muted-foreground">{l.subtitle}</span>
+                <span className="block font-semibold text-foreground"><T>{l.title}</T></span>
+                <span className="block text-sm text-muted-foreground"><T>{l.subtitle}</T></span>
               </span>
-              <span className="shrink-0 text-xs text-muted-foreground">{l.minutes} min</span>
+              <span className="shrink-0 text-xs text-muted-foreground"><T>{l.minutes}</T> <T>min</T></span>
             </Link>
           </li>
         ))}
@@ -356,12 +357,12 @@ function CommunityCard() {
       </span>
       <div className="min-w-0 flex-1">
         <h2 id="community" className="font-serif text-xl font-semibold leading-tight text-foreground">
-          Community
+          <T>Community</T>
         </h2>
-        <p className="text-sm text-muted-foreground">See who&apos;s learning and practising alongside you.</p>
+        <p className="text-sm text-muted-foreground"><T>See who&apos;s learning and practising alongside you.</T></p>
       </div>
       <Link href="/leaderboard" className="shrink-0 text-sm font-semibold text-primary">
-        Open
+        <T>Open</T>
       </Link>
     </section>
   );

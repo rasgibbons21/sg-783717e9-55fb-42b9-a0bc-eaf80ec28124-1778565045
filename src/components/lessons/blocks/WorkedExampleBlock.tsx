@@ -1,5 +1,6 @@
 import { ChartStage } from "@/components/charts/ChartStage";
 import type { LessonBlock } from "@/data/lessons-stocks/types";
+import { T } from "@/i18n";
 
 type Data = Extract<LessonBlock, { type: "workedExample" }>;
 
@@ -7,7 +8,7 @@ type Data = Extract<LessonBlock, { type: "workedExample" }>;
 export function WorkedExampleBlock({ block }: { block: Data }) {
   return (
     <div>
-      <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">Worked example</p>
+      <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground"><T>Worked example</T></p>
       <div className="mt-3">
         <ChartStage
           timeframes={block.chart.timeframes}
@@ -17,7 +18,7 @@ export function WorkedExampleBlock({ block }: { block: Data }) {
           caption="Illustrative example"
         />
       </div>
-      <p className="mt-4 text-base leading-relaxed text-foreground">{block.caption}</p>
+      <p className="mt-4 text-base leading-relaxed text-foreground"><T>{block.caption}</T></p>
     </div>
   );
 }

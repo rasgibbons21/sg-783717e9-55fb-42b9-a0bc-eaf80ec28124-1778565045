@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HOME_SECTIONS, TINT_BG, type HomeSection } from "@/config/homeBlocks";
 import { BloomIcon } from "@/components/brand/BloomIcon";
+import { T } from "@/i18n";
 
 export function AskPansyBanner() {
   return (
@@ -27,10 +28,10 @@ export function AskPansyBanner() {
         </g>
       </svg>
       <div className="relative z-10 max-w-[60%]">
-        <h2 className="text-3xl leading-tight sm:text-4xl">Ask Pansy</h2>
-        <p className="mt-1 text-sm opacity-90 sm:text-base">What&apos;s on your mind about money?</p>
+        <h2 className="text-3xl leading-tight sm:text-4xl"><T>Ask Pansy</T></h2>
+        <p className="mt-1 text-sm opacity-90 sm:text-base"><T>What&apos;s on your mind about money?</T></p>
         <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--bloom-ivory)] px-4 py-2 text-sm font-semibold text-foreground">
-          Start a chat <ArrowRight className="h-4 w-4" />
+          <T>Start a chat</T> <ArrowRight className="h-4 w-4" />
         </span>
       </div>
       <div className="absolute inset-y-0 right-0 w-[42%]">
@@ -50,7 +51,7 @@ export function AskPansyBanner() {
 export function BlockSection({ section }: { section: HomeSection }) {
   return (
     <section aria-label={section.title}>
-      <h2 className="text-3xl leading-tight text-foreground">{section.title}</h2>
+      <h2 className="text-3xl leading-tight text-foreground"><T>{section.title}</T></h2>
       <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {section.blocks.map(({ label, href, icon: Icon, bloomIcon, tint }) => (
           <Link
@@ -68,7 +69,7 @@ export function BlockSection({ section }: { section: HomeSection }) {
               </span>
             )}
             <ArrowUpRight className="absolute right-4 top-4 h-5 w-5 text-foreground" strokeWidth={2} aria-hidden />
-            <span className="text-lg font-bold leading-tight text-[var(--bloom-plum)]">{label}</span>
+            <span className="text-lg font-bold leading-tight text-[var(--bloom-plum)]"><T>{label}</T></span>
           </Link>
         ))}
       </div>

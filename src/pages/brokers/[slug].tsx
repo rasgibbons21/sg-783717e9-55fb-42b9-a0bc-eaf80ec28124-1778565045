@@ -9,6 +9,7 @@ import { useBrokerNotice } from "@/hooks/useBrokerNotice";
 import { canShowOpenButton } from "@/lib/brokers/region";
 import { CATEGORIES, CFD_WARNING, STOCK_NOTES, categoriesOf, factsOf, isCfdBroker, officialUrl } from "@/lib/brokers/directory";
 import { recordBrokerClick } from "@/lib/brokers/track";
+import { withLocales } from "@/i18n/paths";
 
 export default function BrokerReport({ slug }: { slug: string }) {
   const notice = useBrokerNotice();
@@ -130,8 +131,8 @@ export default function BrokerReport({ slug }: { slug: string }) {
   );
 }
 
-export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: brokers.filter((b) => b.active).map((b) => ({ params: { slug: b.slug } })),
+export const getStaticPaths: GetStaticPaths = async ({ locales }) => ({
+  paths: withLocales(brokers.filter((b) => b.active).map((b) => ({ params: { slug: b.slug } })), locales),
   fallback: false,
 });
 

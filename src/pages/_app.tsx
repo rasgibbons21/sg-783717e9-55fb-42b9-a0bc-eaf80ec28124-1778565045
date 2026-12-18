@@ -6,8 +6,9 @@ import { InstallPrompt } from "@/components/InstallPrompt";
 import { SubscriptionProvider } from "@/contexts/SubscriptionContext";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Analytics } from "@vercel/analytics/react";
+import { I18nProvider, type I18nPayload } from "@/i18n";
 
-export default function App({ Component, pageProps }: AppProps) {
+export default function App({ Component, pageProps, i18n }: AppProps & { i18n?: I18nPayload }) {
   useEffect(() => {
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js");
@@ -18,11 +19,13 @@ export default function App({ Component, pageProps }: AppProps) {
     <>
       <GoogleAnalytics />
       <Analytics />
-      <SubscriptionProvider>
-        <Component {...pageProps} />
-      </SubscriptionProvider>
-      <Toaster />
-      <InstallPrompt />
+      <I18nProvider payload={i18n}>
+        <SubscriptionProvider>
+          <Component {...pageProps} />
+        </SubscriptionProvider>
+        <Toaster />
+        <InstallPrompt />
+      </I18nProvider>
     </>
   );
 }

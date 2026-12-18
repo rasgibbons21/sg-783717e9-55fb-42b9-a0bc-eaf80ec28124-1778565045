@@ -12,6 +12,7 @@ import { STAGES } from "@/lib/journey/stages";
 import { BudgetDemo } from "./BudgetDemo";
 import { HeroPreview } from "./HeroPreview";
 import { IncomeAcademyPromo } from "@/components/income-academy/IncomeAcademyPromo";
+import { T } from "@/i18n";
 
 const GOALS: { id: GoalPick; icon: IllustrationName; title: string; bg: string; preview: string[] }[] = [
   {
@@ -93,9 +94,9 @@ function SectionTitle({ eyebrow, title, body, pose }: { eyebrow?: string; title:
   return (
     <div className="mx-auto max-w-2xl text-center">
       {pose && <PansyPose pose={pose} width={110} decorative className="mx-auto mb-2" />}
-      {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">{eyebrow}</p>}
-      <h2 className="mt-2 text-3xl leading-tight text-foreground md:text-4xl">{title}</h2>
-      {body && <p className="mt-3 text-base leading-relaxed text-muted-foreground">{body}</p>}
+      {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground"><T>{eyebrow}</T></p>}
+      <h2 className="mt-2 text-3xl leading-tight text-foreground md:text-4xl"><T>{title}</T></h2>
+      {body && <p className="mt-3 text-base leading-relaxed text-muted-foreground"><T>{body}</T></p>}
     </div>
   );
 }
@@ -117,17 +118,16 @@ export function SignedOutHero() {
         <div className="relative mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2">
           <div className="text-center md:text-left">
             <p className="bloom-rise text-xs font-semibold uppercase tracking-[0.22em] text-[var(--bloom-soft-plum)]">
-              Your money. Your confidence. Your future.
+              <T>Your money. Your confidence. Your future.</T>
             </p>
             <h1 className="bloom-rise-soft mt-4 text-5xl leading-[1.05] text-foreground md:text-6xl" style={{ animationDelay: "120ms" }}>
-              It&apos;s Your Time to Bloom.
+              <T>It&apos;s Your Time to Bloom.</T>
             </h1>
             <p className="bloom-rise mt-5 text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "240ms" }}>
-              From managing your first budget to understanding the stock market, Pansy will guide you through every stage of your financial
-              journey.
+              <T>From managing your first budget to understanding the stock market, Pansy will guide you through every stage of your financial journey.</T>
             </p>
             <p className="bloom-rise mt-3 text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "300ms" }}>
-              Learn at your own pace, celebrate small victories and build financial confidence one step at a time.
+              <T>Learn at your own pace, celebrate small victories and build financial confidence one step at a time.</T>
             </p>
             <div
               className="bloom-rise mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start"
@@ -138,21 +138,21 @@ export function SignedOutHero() {
                   href="/onboarding"
                   className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary px-8 text-lg font-semibold text-primary-foreground sm:w-auto"
                 >
-                  Start My Free Journey <ArrowRight className="h-5 w-5" />
+                  <T>Start My Free Journey</T> <ArrowRight className="h-5 w-5" />
                 </Link>
               </motion.span>
               <a
                 href="#how-it-works"
                 className="inline-flex h-14 items-center justify-center rounded-full border-2 border-primary px-7 text-lg font-semibold text-primary"
               >
-                Explore How It Works
+                <T>Explore How It Works</T>
               </a>
             </div>
-            <p className="mt-4 text-sm font-medium text-muted-foreground">100% Free • No Credit Card Required • Beginner Friendly</p>
+            <p className="mt-4 text-sm font-medium text-muted-foreground"><T>100% Free • No Credit Card Required • Beginner Friendly</T></p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Already a member?{" "}
+              <T>Already a member?</T><T>{" "}</T>
               <Link href="/onboarding?mode=login" className="font-semibold text-foreground underline underline-offset-2">
-                Sign in
+                <T>Sign in</T>
               </Link>
             </p>
           </div>
@@ -186,7 +186,7 @@ export function SignedOutHero() {
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card">
                     <StageIcon name={g.icon} size={42} />
                   </span>
-                  <span className="flex-1 font-serif text-xl font-semibold text-foreground">{g.title}</span>
+                  <span className="flex-1 font-serif text-xl font-semibold text-foreground"><T>{g.title}</T></span>
                   <ChevronDown className={`h-5 w-5 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
                 </button>
                 {open && (
@@ -194,7 +194,7 @@ export function SignedOutHero() {
                     <ul className="space-y-1.5 text-sm text-foreground">
                       {g.preview.map((p) => (
                         <li key={p} className="flex gap-2">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {p}
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> <T>{p}</T>
                         </li>
                       ))}
                     </ul>
@@ -203,7 +203,7 @@ export function SignedOutHero() {
                       onClick={() => rememberGoalPick(g.id)}
                       className="mt-3 flex h-12 items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground"
                     >
-                      Choose this goal <ArrowRight className="h-4 w-4" />
+                      <T>Choose this goal</T> <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
                 )}
@@ -223,14 +223,13 @@ export function SignedOutHero() {
             <PansyPose pose="presenting" width={280} className="max-w-full" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Meet Pansy</p>
-            <h2 className="mt-2 text-3xl leading-tight text-foreground">Your AI money companion</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground"><T>Meet Pansy</T></p>
+            <h2 className="mt-2 text-3xl leading-tight text-foreground"><T>Your AI money companion</T></h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Pansy explains money in plain words, suggests your next small step and cheers you on. Ask her anything, from &quot;how do I
-              start a budget?&quot; to &quot;what is an ETF?&quot;
+              <T>Pansy explains money in plain words, suggests your next small step and cheers you on. Ask her anything, from &quot;how do I start a budget?&quot; to &quot;what is an ETF?&quot;</T>
             </p>
             <p className="mt-3 rounded-2xl bg-[var(--tile-lavender)] px-4 py-3 text-sm text-foreground">
-              Pansy is an AI companion, not a licensed financial adviser. She never guarantees returns or asks you to deposit money.
+              <T>Pansy is an AI companion, not a licensed financial adviser. She never guarantees returns or asks you to deposit money.</T>
             </p>
           </div>
         </motion.div>
@@ -257,9 +256,9 @@ export function SignedOutHero() {
                   <StageIcon name={s.icon} size={36} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wide opacity-75">Stage {s.number}</p>
-                  <p className="font-serif text-lg font-semibold leading-tight">{s.title}</p>
-                  <p className="text-sm opacity-80">{s.theme}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide opacity-75"><T>Stage</T> <T>{s.number}</T></p>
+                  <p className="font-serif text-lg font-semibold leading-tight"><T>{s.title}</T></p>
+                  <p className="text-sm opacity-80"><T>{s.theme}</T></p>
                 </div>
               </div>
             </motion.li>
@@ -290,8 +289,8 @@ export function SignedOutHero() {
                 <Icon className="h-5 w-5 text-primary" />
               </span>
               <span>
-                <span className="block text-lg font-semibold text-foreground">{title}</span>
-                <span className="block text-sm text-muted-foreground">{body}</span>
+                <span className="block text-lg font-semibold text-foreground"><T>{title}</T></span>
+                <span className="block text-sm text-muted-foreground"><T>{body}</T></span>
               </span>
             </Link>
           ))}
@@ -308,18 +307,16 @@ export function SignedOutHero() {
         <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
           <motion.div {...fade} className="rounded-3xl bg-[var(--tile-lavender)] p-6">
             <LineChart className="h-6 w-6 text-primary" />
-            <h2 className="mt-3 text-2xl text-foreground">Investing and trading education</h2>
+            <h2 className="mt-3 text-2xl text-foreground"><T>Investing and trading education</T></h2>
             <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-              Choose long-term investing (stocks, bonds, funds and compound growth) or trading education (candlesticks, structure, liquidity
-              and risk). Lessons are interactive, with charts you tap and mark yourself.
+              <T>Choose long-term investing (stocks, bonds, funds and compound growth) or trading education (candlesticks, structure, liquidity and risk). Lessons are interactive, with charts you tap and mark yourself.</T>
             </p>
           </motion.div>
           <motion.div {...fade} className="rounded-3xl bg-[var(--tile-sky)] p-6">
             <ShieldCheck className="h-6 w-6 text-primary" />
-            <h2 className="mt-3 text-2xl text-foreground">Practise without risk</h2>
+            <h2 className="mt-3 text-2xl text-foreground"><T>Practise without risk</T></h2>
             <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-              The practice simulator uses pretend money, so you can try ideas, make mistakes and learn from them. Practice results
-              don&apos;t predict real results.
+              <T>The practice simulator uses pretend money, so you can try ideas, make mistakes and learn from them. Practice results don&apos;t predict real results.</T>
             </p>
           </motion.div>
         </div>
@@ -331,20 +328,20 @@ export function SignedOutHero() {
           <motion.div {...fade} className="flex items-center gap-4 rounded-3xl bg-[var(--tile-peach)] p-6">
             <BloomFlower fraction={0.55} size={96} />
             <div>
-              <h2 className="text-2xl text-foreground">Watch your flower bloom</h2>
-              <p className="mt-2 text-base text-muted-foreground">Every step you finish adds a petal. Small wins are worth celebrating.</p>
+              <h2 className="text-2xl text-foreground"><T>Watch your flower bloom</T></h2>
+              <p className="mt-2 text-base text-muted-foreground"><T>Every step you finish adds a petal. Small wins are worth celebrating.</T></p>
             </div>
           </motion.div>
           <motion.div {...fade} className="rounded-3xl bg-[var(--tile-butter)] p-6">
             <div className="flex items-end gap-3">
               <div className="min-w-0 flex-1">
                 <Trophy className="h-6 w-6 text-primary" />
-                <h2 className="mt-3 text-2xl text-foreground">Badges and friendly leaderboards</h2>
+                <h2 className="mt-3 text-2xl text-foreground"><T>Badges and friendly leaderboards</T></h2>
               </div>
               <PansyPose pose="celebrating" width={92} decorative className="shrink-0" />
             </div>
             <p className="mt-2 text-base text-muted-foreground">
-              Earn a badge for each stage and weekly challenge. Leaderboards celebrate steady learning, not lucky wins.
+              <T>Earn a badge for each stage and weekly challenge. Leaderboards celebrate steady learning, not lucky wins.</T>
             </p>
           </motion.div>
         </div>
@@ -364,10 +361,10 @@ export function SignedOutHero() {
                   className="flex min-h-[56px] w-full items-center gap-3 px-4 text-left"
                   aria-expanded={open}
                 >
-                  <span className="flex-1 font-semibold text-foreground">{f.q}</span>
+                  <span className="flex-1 font-semibold text-foreground"><T>{f.q}</T></span>
                   <ChevronDown className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
                 </button>
-                {open && <p className="px-4 pb-4 text-base leading-relaxed text-muted-foreground">{f.a}</p>}
+                {open && <p className="px-4 pb-4 text-base leading-relaxed text-muted-foreground"><T>{f.a}</T></p>}
               </div>
             );
           })}
@@ -379,25 +376,24 @@ export function SignedOutHero() {
         <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[2rem] bg-primary px-6 py-10 text-center text-primary-foreground">
           <Botanical variant="corner" className="pointer-events-none absolute -right-8 -top-4 h-48 w-40 opacity-30" />
           <PansyPose pose="encouraging" width={120} className="mx-auto" />
-          <h2 className="mt-3 text-3xl leading-tight md:text-4xl">Your first small step takes five minutes</h2>
+          <h2 className="mt-3 text-3xl leading-tight md:text-4xl"><T>Your first small step takes five minutes</T></h2>
           <p className="mx-auto mt-3 max-w-md text-base opacity-85">
-            Create a free account, answer a few questions, and Pansy will show you where to begin.
+            <T>Create a free account, answer a few questions, and Pansy will show you where to begin.</T>
           </p>
           <Link
             href="/onboarding"
             className="mt-6 inline-flex h-14 items-center gap-2 rounded-full bg-card px-8 text-lg font-semibold text-foreground"
           >
-            Start My Free Journey <ArrowRight className="h-5 w-5" />
+            <T>Start My Free Journey</T> <ArrowRight className="h-5 w-5" />
           </Link>
-          <p className="mt-3 text-sm opacity-80">100% Free • No Credit Card Required • Beginner Friendly</p>
+          <p className="mt-3 text-sm opacity-80"><T>100% Free • No Credit Card Required • Beginner Friendly</T></p>
         </div>
       </section>
 
       {/* Educational disclosures (the footer below adds the risk note and legal links) */}
       <section className="px-4">
         <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
-          All examples on this page use made-up numbers. Pansy is an AI companion and her suggestions are for learning and planning. Some
-          pages include affiliate links, which are always labelled, and She Blooms Wealth may earn a commission from them.
+          <T>All examples on this page use made-up numbers. Pansy is an AI companion and her suggestions are for learning and planning. Some pages include affiliate links, which are always labelled, and She Blooms Wealth may earn a commission from them.</T>
         </p>
       </section>
     </>

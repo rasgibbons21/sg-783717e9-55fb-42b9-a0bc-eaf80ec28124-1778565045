@@ -17,12 +17,21 @@ const DIRECTIVE_PATTERNS: { pattern: RegExp; label: string }[] = [
   { pattern: /\bstop(?:[- ]?loss)?\s+(?:(?:on|for)\s+[A-Z]{1,5}\s+)?(at|of|around|near)\s*\$?\d/i, label: "stop-directive" },
   { pattern: /\btake[- ]?profit\s+(at|of|around|near)\s*\$?\d/i, label: "take-profit-directive" },
   { pattern: /\b(guaranteed|risk[- ]?free|can't lose|sure thing|free money)\b/i, label: "guarantee-language" },
+  // Pansy can reply in Spanish, French or Portuguese, so the plainest trade calls are caught there too.
+  { pattern: /\b(deber[ií]as|te recomiendo|le recomiendo|te sugiero|yo)\s+(comprar|vender|invertir en)\b/i, label: "direct-advice-es" },
+  { pattern: /\b(tu devrais|vous devriez|je (?:te |vous )?recommande d'|je (?:te |vous )?conseille d')\s*(acheter|vendre)\b/i, label: "direct-advice-fr" },
+  { pattern: /\b(voc[eê] deveria|deverias|recomendo|sugiro|aconselho)\s+(comprar|vender)\b/i, label: "direct-advice-pt" },
 ];
 
 const LABELLED_EXAMPLE = /\b(for example|for instance|as an example|imagine|made[- ]up|let's say|say you|suppose|hypothetical)\b/i;
 const NEGATED_PROMISE = /\b(nothing|no such thing|not|isn't|aren't|never|no one|nobody|can't be|cannot be|without)\b[^.!?]*\b(guaranteed|risk[- ]?free|sure thing|free money)\b/i;
 
-const REPLACEMENT = "I can't give trade calls, but I'd love to show you how to read this yourself.";
+const REPLACEMENTS: Record<string, string> = {
+  en: "I can't give trade calls, but I'd love to show you how to read this yourself.",
+  es: "No puedo darte recomendaciones de compra o venta, pero me encantaría enseñarte a leer esto por tu cuenta.",
+  fr: "Je ne peux pas te dire quoi acheter ou vendre, mais j'aimerais beaucoup t'apprendre à lire cela toi-même.",
+  pt: "Não posso dar recomendações de compra ou venda, mas adoraria te ensinar a ler isso sozinha.",
+};
 
 function directiveIn(sentence: string): string | null {
   if (LABELLED_EXAMPLE.test(sentence)) return null;
@@ -38,7 +47,8 @@ function splitSentences(text: string): string[] {
   return text.match(/[^.!?\n]+(?:\.(?=\d)[^.!?\n]*)*[.!?]*\s*|\s+/g) ?? [text];
 }
 
-export function scrubDirectives(text: string): string {
+export function scrubDirectives(text: string, locale = "en"): string {
+  const replacement = REPLACEMENTS[locale] ?? REPLACEMENTS.en;
   let offered = false;
   return splitSentences(text)
     .map((sentence) => {
@@ -48,7 +58,7 @@ export function scrubDirectives(text: string): string {
       if (offered) return "";
       offered = true;
       const spacing = sentence.match(/\s*$/)?.[0] ?? "";
-      return REPLACEMENT + spacing;
+      return replacement + spacing;
     })
     .join("");
 }

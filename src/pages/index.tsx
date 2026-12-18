@@ -4,6 +4,7 @@ import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { SignedOutHero } from "@/components/home/SignedOutHero";
 import { supabase } from "@/integrations/supabase/client";
+import { T } from "@/i18n";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -25,7 +26,7 @@ export default function LandingPage() {
       <Layout>
         {confirmationFailed && (
           <p role="alert" className="bg-accent px-4 py-3 text-center text-sm text-foreground">
-            That confirmation link has expired. Please sign in or start again and we&apos;ll send a new one.
+            <T>That confirmation link has expired. Please sign in or start again and we&apos;ll send a new one.</T>
           </p>
         )}
         <SignedOutHero />

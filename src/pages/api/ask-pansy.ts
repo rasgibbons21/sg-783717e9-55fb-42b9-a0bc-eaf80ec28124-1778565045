@@ -6,6 +6,8 @@ import { rejectOversizedBody, validateMessage, sanitizeHistory } from "@/lib/val
 import { PANSY_GENERAL_PERSONA } from "@/lib/pansyPersona";
 import { scrubDirectives } from "@/lib/outputFilter";
 import { describePansyContext } from "@/lib/pansy/context";
+import { toLocale } from "@/i18n/core";
+import { languageNote } from "@/lib/pansy/language";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -25,6 +27,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   try {
     const { message, history, context } = req.body;
+    const locale = toLocale(typeof req.body?.locale === "string" ? req.body.locale : undefined);
 
     const validMessage = validateMessage(message);
     if (!validMessage || !validMessage.trim()) {
@@ -41,14 +44,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const result = await anthropic.messages.create({
       model: "claude-sonnet-4-5",
       max_tokens: 1024,
-      system: [PANSY_GENERAL_PERSONA, describePansyContext(context)].filter(Boolean).join("\n\n"),
+      system: [PANSY_GENERAL_PERSONA, describePansyContext(context), languageNote(locale)].filter(Boolean).join("\n\n"),
       messages,
     });
 
     const reply = result.content.find((b) => b.type === "text");
-    return res.status(200).json({ reply: scrubDirectives(reply?.type === "text" ? reply.text : "") });
+    return res.status(200).json({ reply: scrubDirectives(reply?.type === "text" ? reply.text : "", locale) });
   } catch (error: unknown) {
     console.error("Ask Pansy route error:", error);
     return res.status(500).json({ error: "Pansy couldn't answer just now. Please try again in a moment." });
   }
 }
+

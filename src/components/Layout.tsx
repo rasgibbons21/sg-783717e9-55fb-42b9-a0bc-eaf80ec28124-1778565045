@@ -8,6 +8,11 @@ import { BloomMark } from "@/components/brand/BloomMark";
 import { RiskNote } from "@/components/RiskNote";
 import { SignUpBanner } from "./SignUpBanner";
 import { AppShell } from "./AppShell";
+import { LanguagePicker } from "./LanguagePicker";
+import { T, useT } from "@/i18n";
+
+/** Legal pages stay in English, so a translated visit says which version applies. */
+const LEGAL_PAGES = ["/privacy", "/terms", "/disclaimer", "/refund-policy", "/delete-account"];
 
 const PUBLIC_PAGES = ["/", "/about", "/privacy", "/terms", "/disclaimer", "/refund-policy", "/contact", "/delete-account"];
 
@@ -15,6 +20,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { toast } = useToast();
   const { isLoggedIn, isLoading } = useSubscription();
+  const { locale } = useT();
 
   useEffect(() => {
     const handleRateLimit = () => {
@@ -47,16 +53,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <Link href="/" className="flex items-center gap-2">
             <BloomMark size={32} />
             <span className="hidden whitespace-nowrap font-serif text-base font-semibold text-foreground min-[340px]:inline sm:text-xl">
-              She Blooms Wealth
+              <T>She Blooms Wealth</T>
             </span>
           </Link>
           <div className="ml-auto flex items-center gap-1">
+            <LanguagePicker compact className="hidden sm:inline-flex" />
             {!isLoading && !isLoggedIn && (
               <Link
                 href="/onboarding?mode=login"
                 className="inline-flex h-10 items-center whitespace-nowrap rounded-full px-2 text-sm font-semibold text-foreground sm:px-3"
               >
-                Sign in
+                <T>Sign in</T>
               </Link>
             )}
             {!isLoading && (
@@ -64,13 +71,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href={isLoggedIn ? "/home" : "/onboarding"}
                 className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-primary px-3 text-sm font-semibold sm:px-4 text-primary-foreground transition-transform active:scale-95"
               >
-                {isLoggedIn ? "Open the app" : "Start free"}
+                <T>{isLoggedIn ? "Open the app" : "Start free"}</T>
               </Link>
             )}
           </div>
         </div>
       </header>
-      <main className="w-full flex-1">{children}</main>
+      <main className="w-full flex-1">
+        {locale !== "en" && LEGAL_PAGES.includes(router.pathname) && (
+          <p role="note" className="mx-auto mt-4 max-w-3xl rounded-2xl bg-accent px-4 py-3 text-sm text-foreground">
+            <T>This page is only available in English. The English version is the one that applies.</T>
+          </p>
+        )}
+        {children}
+      </main>
       <RiskNote variant="footer" />
       <Toaster />
     </div>

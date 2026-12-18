@@ -23,6 +23,7 @@ import { LessonComplete } from "./LessonComplete";
 import { StageBar } from "./StageBar";
 import { StageIntro } from "./StageIntro";
 import { TestSummary } from "./TestSummary";
+import { T } from "@/i18n";
 
 type SaveState = "saving" | "saved" | "failed";
 
@@ -143,7 +144,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   return (
     <div className="mx-auto max-w-xl px-4 pb-6 pt-5">
       <StageBar stages={stages} current={currentStage} progress={progress} />
-      <p className="mt-4 text-sm font-medium text-muted-foreground">{lesson.title}</p>
+      <p className="mt-4 text-sm font-medium text-muted-foreground"><T>{lesson.title}</T></p>
 
       <div
         key={position}
@@ -161,7 +162,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
         disabled={!ready}
         className="mt-6 h-12 w-full rounded-full bg-primary text-base font-semibold text-primary-foreground transition-opacity disabled:opacity-40"
       >
-        {label}
+        <T>{label}</T>
       </motion.button>
     </div>
   );

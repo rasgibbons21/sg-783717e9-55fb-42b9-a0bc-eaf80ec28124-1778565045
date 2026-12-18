@@ -7,6 +7,7 @@ import { useStoredValue } from "@/lib/dashboard/useStoredValue";
 import { nextStep } from "@/lib/journey/logic";
 import { useJourney } from "@/lib/journey/useJourney";
 import type { Bill } from "@/lib/moneyTools";
+import { T } from "@/i18n";
 
 /** The header bell. It lists in-app reminders built from her own data; nothing is ever sent to her phone or email. */
 export function NotificationBell() {
@@ -56,7 +57,7 @@ export function NotificationBell() {
         <Bell className="h-5 w-5" aria-hidden />
         {items.length > 0 && (
           <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--bloom-blush)] px-1 text-[11px] font-bold text-[var(--bloom-plum)]">
-            {items.length}
+            <T>{items.length}</T>
           </span>
         )}
       </button>
@@ -66,9 +67,9 @@ export function NotificationBell() {
           aria-label="Reminders"
           className="absolute right-0 top-12 z-[60] w-[min(20rem,calc(100vw-2rem))] rounded-3xl border border-border bg-card p-3 shadow-[var(--bloom-shadow-lift)]"
         >
-          <p className="px-2 pb-2 pt-1 font-serif text-lg font-semibold text-foreground">Reminders</p>
+          <p className="px-2 pb-2 pt-1 font-serif text-lg font-semibold text-foreground"><T>Reminders</T></p>
           {items.length === 0 ? (
-            <p className="px-2 pb-2 text-sm text-muted-foreground">You&apos;re all caught up.</p>
+            <p className="px-2 pb-2 text-sm text-muted-foreground"><T>You&apos;re all caught up.</T></p>
           ) : (
             <ul className="space-y-1">
               {items.map((item) => (
@@ -79,8 +80,8 @@ export function NotificationBell() {
                     className="flex items-center gap-3 rounded-2xl px-2 py-2 hover:bg-secondary"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-foreground">{item.title}</span>
-                      <span className="block text-xs text-muted-foreground">{item.body}</span>
+                      <span className="block text-sm font-semibold text-foreground"><T>{item.title}</T></span>
+                      <span className="block text-xs text-muted-foreground"><T>{item.body}</T></span>
                     </span>
                     <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
                   </Link>
@@ -88,7 +89,7 @@ export function NotificationBell() {
               ))}
             </ul>
           )}
-          <p className="mt-2 px-2 text-[11px] text-muted-foreground">These show here only. Nothing is sent to your phone or email.</p>
+          <p className="mt-2 px-2 text-[11px] text-muted-foreground"><T>These show here only. Nothing is sent to your phone or email.</T></p>
         </div>
       )}
     </div>

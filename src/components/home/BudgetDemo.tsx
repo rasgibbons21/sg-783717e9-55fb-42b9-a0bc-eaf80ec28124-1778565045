@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Link from "next/link";
+import { T } from "@/i18n";
 
 const EXAMPLE_INCOME = 2000;
 const money = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
@@ -19,10 +20,10 @@ export function BudgetDemo() {
 
   return (
     <div className="mx-auto max-w-xl rounded-3xl bg-card p-5 text-left shadow-[var(--bloom-shadow)]">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Example numbers only</p>
-      <p className="mt-1 font-serif text-2xl text-foreground">A month on {money(EXAMPLE_INCOME)} of income</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"><T>Example numbers only</T></p>
+      <p className="mt-1 font-serif text-2xl text-foreground"><T>A month on</T> {money(EXAMPLE_INCOME)} <T>of income</T></p>
       <label className="mt-4 block text-sm text-foreground">
-        Bills: <strong>{money(bills)}</strong>
+        <T>Bills:</T> <strong>{money(bills)}</strong>
         <input
           type="range"
           min={400}
@@ -34,7 +35,7 @@ export function BudgetDemo() {
         />
       </label>
       <label className="mt-3 block text-sm text-foreground">
-        Save first: <strong>{savePct}%</strong> ({money(save)})
+        <T>Save first:</T> <strong><T>{savePct}</T>%</strong> ({money(save)})
         <input
           type="range"
           min={0}
@@ -53,7 +54,7 @@ export function BudgetDemo() {
       <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
         {parts.map((p) => (
           <div key={p.label}>
-            <dt className="text-muted-foreground">{p.label}</dt>
+            <dt className="text-muted-foreground"><T>{p.label}</T></dt>
             <dd className="font-semibold text-foreground">{money(p.value)}</dd>
           </div>
         ))}
@@ -69,7 +70,7 @@ export function BudgetDemo() {
         href="/onboarding"
         className="mt-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-primary underline underline-offset-4"
       >
-        Build my own budget with Pansy
+        <T>Build my own budget with Pansy</T>
       </Link>
     </div>
   );

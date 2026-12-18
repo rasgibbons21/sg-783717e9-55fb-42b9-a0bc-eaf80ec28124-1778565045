@@ -10,6 +10,7 @@ import { lessonsInModule, nextLesson } from "@/data/lessons-stocks";
 import { RiskNote } from "@/components/RiskNote";
 import { useBrokerNotice } from "@/hooks/useBrokerNotice";
 import { POINTS } from "@/lib/engagement/engine";
+import { T } from "@/i18n";
 
 interface Props {
   lesson: Lesson;
@@ -48,26 +49,26 @@ export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props)
       <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 160, damping: 14 }}>
         <div className="mx-auto w-fit"><BloomMark size={56} /></div>
       </motion.div>
-      <h1 className="mt-2 text-3xl font-semibold text-foreground">Well done</h1>
+      <h1 className="mt-2 text-3xl font-semibold text-foreground"><T>Well done</T></h1>
       <p className="mt-2 text-base text-muted-foreground">
-        You finished <strong className="text-foreground">{lesson.title}</strong>
+        <T>You finished</T> <strong className="text-foreground"><T>{lesson.title}</T></strong>
       </p>
 
       {saveState === "saved" && isNew && (
         <p className="mt-3 inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-foreground">
-          +{POINTS.lesson} Bloom Points
+          +<T>{POINTS.lesson}</T> <T>Bloom Points</T>
         </p>
       )}
       {saveState === "saving" && (
         <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" /> Saving your progress...
+          <Loader2 className="h-4 w-4 animate-spin" /> <T>Saving your progress...</T>
         </p>
       )}
       {saveState === "failed" && (
         <div className="mt-3 rounded-2xl bg-accent/70 p-4 text-sm text-foreground" role="alert">
-          <p>We couldn&apos;t save your progress just now, but it&apos;s kept on this device and we&apos;ll keep trying.</p>
+          <p><T>We couldn&apos;t save your progress just now, but it&apos;s kept on this device and we&apos;ll keep trying.</T></p>
           <button onClick={onRetrySave} className="mt-2 h-10 rounded-full bg-primary px-4 font-semibold text-primary-foreground">
-            Try saving again
+            <T>Try saving again</T>
           </button>
         </div>
       )}
@@ -79,28 +80,28 @@ export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props)
             className="flex items-center justify-between rounded-3xl bg-primary p-5 text-primary-foreground transition-transform active:scale-[0.98]"
           >
             <span>
-              <span className="block text-sm opacity-80">Next lesson</span>
-              <span className="block font-serif text-lg font-semibold">{next.title}</span>
+              <span className="block text-sm opacity-80"><T>Next lesson</T></span>
+              <span className="block font-serif text-lg font-semibold"><T>{next.title}</T></span>
             </span>
             <ArrowRight className="h-5 w-5 shrink-0" />
           </Link>
         )}
 
         <Link href={practiceHref} className="block rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)] transition-transform active:scale-[0.98]">
-          <span className="block font-serif text-lg font-semibold text-foreground">{practiceHref === "/practice" ? "Practise this, safely" : "Try it next"}</span>
-          <span className="mt-1 block text-base text-muted-foreground">{lesson.practiceHint}</span>
+          <span className="block font-serif text-lg font-semibold text-foreground"><T>{practiceHref === "/practice" ? "Practise this, safely" : "Try it next"}</T></span>
+          <span className="mt-1 block text-base text-muted-foreground"><T>{lesson.practiceHint}</T></span>
         </Link>
 
         <Link href="/leaderboard" className="block rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)] transition-transform active:scale-[0.98]">
-          <span className="block font-serif text-lg font-semibold text-foreground">See your place</span>
-          <span className="mt-1 block text-base text-muted-foreground">Every lesson moves you up the learning leaderboard.</span>
+          <span className="block font-serif text-lg font-semibold text-foreground"><T>See your place</T></span>
+          <span className="mt-1 block text-base text-muted-foreground"><T>Every lesson moves you up the learning leaderboard.</T></span>
         </Link>
 
         {finishedModule && notice === "general" && (
           <Link href="/brokers" className="block rounded-3xl border border-[var(--bloom-rule)] p-5 transition-transform active:scale-[0.98]">
-            <span className="block font-serif text-lg font-semibold text-foreground">You&apos;ve finished this module</span>
+            <span className="block font-serif text-lg font-semibold text-foreground"><T>You&apos;ve finished this module</T></span>
             <span className="mt-1 block text-base text-muted-foreground">
-              When you feel ready, see where you could practise for real in your country. There&apos;s no rush.
+              <T>When you feel ready, see where you could practise for real in your country. There&apos;s no rush.</T>
             </span>
           </Link>
         )}

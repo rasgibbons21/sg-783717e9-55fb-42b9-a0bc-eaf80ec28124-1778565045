@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X, Star } from 'lucide-react';
+import { T } from "@/i18n";
 
 interface ReviewPromptProps {
   onClose: () => void;
@@ -55,12 +56,12 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
           <div className="text-center">
             <div style={{ fontSize: 48 }} className="mb-3">&#127800;</div>
             <h3 className="text-lg font-bold text-foreground mb-1">
-              Enjoying She Blooms Wealth?
+              <T>Enjoying She Blooms Wealth?</T>
             </h3>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-              {trigger
+              <T>{trigger
                 ? `Nice work completing ${trigger}! How are you enjoying the app so far?`
-                : 'Your feedback helps other women find She Blooms Wealth. How would you rate us?'}
+                : 'Your feedback helps other women find She Blooms Wealth. How would you rate us?'}</T>
             </p>
 
             <div className="flex justify-center gap-2 mb-4">
@@ -84,7 +85,7 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
               onClick={onClose}
               className="text-xs text-muted-foreground"
             >
-              Not now
+              <T>Not now</T>
             </button>
           </div>
         )}
@@ -93,10 +94,10 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
           <div className="text-center">
             <div style={{ fontSize: 48 }} className="mb-3">&#128150;</div>
             <h3 className="text-lg font-bold text-foreground mb-1">
-              Thank you!
+              <T>Thank you!</T>
             </h3>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-              Would you mind leaving a quick review? It helps so much — other women find She Blooms Wealth because of reviews like yours.
+              <T>Would you mind leaving a quick review? It helps so much — other women find She Blooms Wealth because of reviews like yours.</T>
             </p>
             <a
               href={getReviewUrl()}
@@ -106,13 +107,13 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
               className="inline-block px-8 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
               style={{ background: '#570D39', color: '#FFFFFF' }}
             >
-              Leave a Review
+              <T>Leave a Review</T>
             </a>
             <button
               onClick={onClose}
               className="block mx-auto mt-3 text-xs text-muted-foreground"
             >
-              Maybe later
+              <T>Maybe later</T>
             </button>
           </div>
         )}
@@ -121,17 +122,17 @@ export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
           <div className="text-center">
             <div style={{ fontSize: 48 }} className="mb-3">&#128172;</div>
             <h3 className="text-lg font-bold text-foreground mb-1">
-              We hear you
+              <T>We hear you</T>
             </h3>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-              We&apos;re always improving She Blooms Wealth. Thanks for your honest feedback — it helps us build a better app for you.
+              <T>We&apos;re always improving She Blooms Wealth. Thanks for your honest feedback — it helps us build a better app for you.</T>
             </p>
             <button
               onClick={onClose}
               className="px-8 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
               style={{ background: 'rgba(87,13,57,0.15)', color: '#570D39', border: '1px solid rgba(87,13,57,0.3)' }}
             >
-              Got it
+              <T>Got it</T>
             </button>
           </div>
         )}

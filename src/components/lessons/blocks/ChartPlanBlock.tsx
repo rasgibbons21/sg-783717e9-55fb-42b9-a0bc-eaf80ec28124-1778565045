@@ -5,6 +5,7 @@ import { gradePlan } from "@/lib/lessons/grading";
 import { CheckButton } from "./CheckButton";
 import { Feedback } from "./Feedback";
 import { useAttempt } from "./useAttempt";
+import { T } from "@/i18n";
 
 type Data = Extract<LessonBlock, { type: "chartPlan" }>;
 
@@ -15,10 +16,10 @@ export function ChartPlanBlock({ block, onAnswered }: { block: Data; onAnswered:
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Plan the trade</p>
-      <h2 className="mt-1 text-2xl leading-snug text-foreground">{block.prompt}</h2>
+      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground"><T>Plan the trade</T></p>
+      <h2 className="mt-1 text-2xl leading-snug text-foreground"><T>{block.prompt}</T></h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Drag the Entry, Stop and Target lines. This is a {block.direction === "long" ? "buy" : "sell"} idea.
+        <T>Drag the Entry, Stop and Target lines. This is a</T> <T>{block.direction === "long" ? "buy" : "sell"}</T> <T>idea.</T>
       </p>
       <div className="mt-4">
         <ChartStage
@@ -41,7 +42,7 @@ export function ChartPlanBlock({ block, onAnswered }: { block: Data; onAnswered:
             check(graded.ok);
           }}
         >
-          Check my plan
+          <T>Check my plan</T>
         </CheckButton>
       )}
       {result && (
@@ -51,7 +52,7 @@ export function ChartPlanBlock({ block, onAnswered }: { block: Data; onAnswered:
           ) : (
             <ul className="list-disc space-y-1 pl-5">
               {reasons.map((reason) => (
-                <li key={reason}>{reason}</li>
+                <li key={reason}><T>{reason}</T></li>
               ))}
             </ul>
           )}

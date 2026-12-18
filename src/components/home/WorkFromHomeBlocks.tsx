@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { WORK_FROM_HOME } from "@/data/work-from-home";
+import { T } from "@/i18n";
 
 /** A grid of work-from-home tutorial blocks. `limit` shows only the first few, with a link to the rest. */
 export function WorkFromHomeBlocks({ limit }: { limit?: number }) {
@@ -11,10 +12,10 @@ export function WorkFromHomeBlocks({ limit }: { limit?: number }) {
       {limit && (
         <div className="mb-3 flex items-end justify-between gap-3">
           <h2 id="work-from-home-heading" className="text-xl font-semibold text-foreground">
-            Work-from-home tutorials
+            <T>Work-from-home tutorials</T>
           </h2>
           <Link href="/work-from-home" className="flex items-center gap-1 text-sm font-semibold text-primary">
-            See all {WORK_FROM_HOME.length}
+            <T>See all</T> <T>{WORK_FROM_HOME.length}</T>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -29,9 +30,9 @@ export function WorkFromHomeBlocks({ limit }: { limit?: number }) {
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="mt-3 font-semibold leading-snug text-foreground">{title}</span>
-            <span className="mt-1 line-clamp-2 text-sm text-muted-foreground">{blurb}</span>
-            <span className="mt-auto pt-3 text-xs text-muted-foreground">{minutes} min read</span>
+            <span className="mt-3 font-semibold leading-snug text-foreground"><T>{title}</T></span>
+            <span className="mt-1 line-clamp-2 text-sm text-muted-foreground"><T>{blurb}</T></span>
+            <span className="mt-auto pt-3 text-xs text-muted-foreground"><T>{minutes}</T> <T>min read</T></span>
           </Link>
         ))}
       </div>

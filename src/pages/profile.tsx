@@ -21,6 +21,7 @@ import { useBudget } from "@/components/budget/useBudget";
 import { nextMilestone, streak, todayIn } from "@/lib/budget/maths";
 import { formatMoney } from "@/lib/budget/money";
 import { testSummary, type ScoreRow } from "@/lib/lessons/scores";
+import { T } from "@/i18n";
 
 const sanitizeName = (raw: string) =>
   raw
@@ -141,13 +142,13 @@ export default function ProfilePage() {
           <div className="mx-auto max-w-2xl space-y-4 px-4 py-6">
             <header>
               <h1 className="text-3xl font-semibold text-foreground">{fullName ? `Hello, ${fullName.split(" ")[0]}` : "Your profile"}</h1>
-              {email && <p className="mt-1 text-base text-muted-foreground">{email}</p>}
+              {email && <p className="mt-1 text-base text-muted-foreground"><T>{email}</T></p>}
             </header>
 
             <section className="rounded-3xl bg-secondary p-5" aria-labelledby="progress-heading">
-              <h2 id="progress-heading" className="text-xl font-semibold text-foreground">Your progress</h2>
+              <h2 id="progress-heading" className="text-xl font-semibold text-foreground"><T>Your progress</T></h2>
               <p className="mt-1 text-base text-muted-foreground">
-                {finishedCount === 0 ? "Your first lesson is waiting." : `${finishedCount} of ${ALL_LESSONS.length} lessons finished.`}
+                <T>{finishedCount === 0 ? "Your first lesson is waiting." : `${finishedCount} of ${ALL_LESSONS.length} lessons finished.`}</T>
               </p>
               <div className="mt-4 space-y-4">
                 {MODULES.map((mod) => {
@@ -157,7 +158,7 @@ export default function ProfilePage() {
                 })}
               </div>
               <Link href="/lessons" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-2">
-                Go to lessons
+                <T>Go to lessons</T>
               </Link>
               <Link href="/certificates" className="mt-4 flex items-center gap-2 rounded-2xl bg-card p-4 font-semibold text-foreground">
                 <Award className="h-5 w-5 text-primary" /> {hasFinishedCourse(completed) ? "See your certificates" : "Certificates you can earn"}
@@ -165,20 +166,20 @@ export default function ProfilePage() {
             </section>
 
             <section className="rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]" aria-labelledby="tests-heading">
-              <h2 id="tests-heading" className="text-xl font-semibold text-foreground">Your tests</h2>
+              <h2 id="tests-heading" className="text-xl font-semibold text-foreground"><T>Your tests</T></h2>
               {tests.averagePct === null ? (
-                <p className="mt-2 text-base text-muted-foreground">Finish a lesson test and your first-try scores will appear here.</p>
+                <p className="mt-2 text-base text-muted-foreground"><T>Finish a lesson test and your first-try scores will appear here.</T></p>
               ) : (
                 <>
                   <p className="mt-2 text-base text-foreground">
-                    Average first try: <span className="font-semibold">{tests.averagePct}%</span>
+                    <T>Average first try:</T> <span className="font-semibold"><T>{tests.averagePct}</T>%</span>
                   </p>
                   <ul className="mt-3 space-y-1 text-sm">
                     {tests.best.map((row) => (
                       <li key={row.slug} className="flex justify-between gap-3">
                         <span className="text-muted-foreground">{getLesson(row.slug)?.title ?? row.slug}</span>
                         <span className="font-medium text-foreground">
-                          {row.score}/{row.total}
+                          <T>{row.score}</T>/<T>{row.total}</T>
                         </span>
                       </li>
                     ))}
@@ -188,74 +189,74 @@ export default function ProfilePage() {
             </section>
 
             <section className="rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]" aria-labelledby="savings-heading">
-              <h2 id="savings-heading" className="text-xl font-semibold text-foreground">Your savings</h2>
+              <h2 id="savings-heading" className="text-xl font-semibold text-foreground"><T>Your savings</T></h2>
               {budget.plan ? (
                 <dl className="mt-3 grid grid-cols-3 gap-3 text-center">
                   <div>
-                    <dt className="text-xs text-muted-foreground">Saved</dt>
+                    <dt className="text-xs text-muted-foreground"><T>Saved</T></dt>
                     <dd className="font-serif text-lg font-semibold text-foreground">{formatMoney(budget.balance, budget.plan.currency)}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted-foreground">Next milestone</dt>
+                    <dt className="text-xs text-muted-foreground"><T>Next milestone</T></dt>
                     <dd className="font-serif text-lg font-semibold text-foreground">
                       {savingsNext !== null ? formatMoney(savingsNext, budget.plan.currency) : "-"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted-foreground">Days in a row</dt>
+                    <dt className="text-xs text-muted-foreground"><T>Days in a row</T></dt>
                     <dd className="font-serif text-lg font-semibold text-foreground">{streak(budget.entries, todayIn(budget.plan.timeZone))}</dd>
                   </div>
                 </dl>
               ) : (
-                <p className="mt-2 text-base text-muted-foreground">Set up a save-first plan with Pansy to see your savings here.</p>
+                <p className="mt-2 text-base text-muted-foreground"><T>Set up a save-first plan with Pansy to see your savings here.</T></p>
               )}
               <Link href={budget.plan ? "/budget" : "/budget/setup"} className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-2">
-                {budget.plan ? "Go to Budget" : "Set up your savings plan"}
+                <T>{budget.plan ? "Go to Budget" : "Set up your savings plan"}</T>
               </Link>
             </section>
 
             <section className="rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]" aria-labelledby="practice-heading">
-              <h2 id="practice-heading" className="text-xl font-semibold text-foreground">Your practice</h2>
+              <h2 id="practice-heading" className="text-xl font-semibold text-foreground"><T>Your practice</T></h2>
               {summary ? (
                 <dl className="mt-3 grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
                   <div>
-                    <dt className="text-xs text-muted-foreground">Simulated balance</dt>
+                    <dt className="text-xs text-muted-foreground"><T>Simulated balance</T></dt>
                     <dd className="font-serif text-lg font-semibold text-foreground">{money(summary.balance)}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted-foreground">Closed trades</dt>
-                    <dd className="font-serif text-lg font-semibold text-foreground">{summary.closedCount}</dd>
+                    <dt className="text-xs text-muted-foreground"><T>Closed trades</T></dt>
+                    <dd className="font-serif text-lg font-semibold text-foreground"><T>{summary.closedCount}</T></dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted-foreground">Results</dt>
+                    <dt className="text-xs text-muted-foreground"><T>Results</T></dt>
                     <dd className={`font-serif text-lg font-semibold ${summary.result >= 0 ? "text-[var(--bloom-sage-text)]" : "text-[var(--bloom-blush-text)]"}`}>
-                      {summary.result >= 0 ? "+" : "-"}
+                      <T>{summary.result >= 0 ? "+" : "-"}</T>
                       {money(Math.abs(summary.result))}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted-foreground">Average process</dt>
-                    <dd className="font-serif text-lg font-semibold text-foreground">{summary.averageProcess ?? "-"}</dd>
+                    <dt className="text-xs text-muted-foreground"><T>Average process</T></dt>
+                    <dd className="font-serif text-lg font-semibold text-foreground"><T>{summary.averageProcess ?? "-"}</T></dd>
                   </div>
                 </dl>
               ) : (
-                <p className="mt-2 text-base text-muted-foreground">Your practice results will appear here.</p>
+                <p className="mt-2 text-base text-muted-foreground"><T>Your practice results will appear here.</T></p>
               )}
               <Link href="/practice" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-2">
-                Go to Practice
+                <T>Go to Practice</T>
               </Link>
             </section>
 
             <section className="rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]" aria-labelledby="board-heading">
-              <h2 id="board-heading" className="text-xl font-semibold text-foreground">Leaderboards</h2>
+              <h2 id="board-heading" className="text-xl font-semibold text-foreground"><T>Leaderboards</T></h2>
               <div className="mt-3 flex items-center justify-between gap-4">
                 <label htmlFor="show-on-board" className="text-base text-foreground">
-                  Show me on the leaderboards
+                  <T>Show me on the leaderboards</T>
                 </label>
                 <Switch id="show-on-board" checked={showOnBoard} onCheckedChange={toggleBoard} />
               </div>
               <label className="mt-4 block text-sm font-medium text-foreground">
-                Your leaderboard name
+                <T>Your leaderboard name</T>
                 <input
                   value={boardName}
                   onChange={(event) => setBoardName(event.target.value)}
@@ -264,31 +265,31 @@ export default function ProfilePage() {
                   className="mt-1 h-12 w-full rounded-2xl border border-border bg-background px-4 text-base font-normal text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </label>
-              <p className="mt-1 text-sm text-muted-foreground">If you leave this empty, we&apos;ll show your first name only.</p>
+              <p className="mt-1 text-sm text-muted-foreground"><T>If you leave this empty, we&apos;ll show your first name only.</T></p>
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={saveBoardName}
                 disabled={saving || sanitizeName(boardName) === savedBoardName}
                 className="mt-3 h-11 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:opacity-40"
               >
-                Save name
+                <T>Save name</T>
               </motion.button>
               {message && (
                 <p role="status" className="mt-3 text-sm text-foreground">
-                  {message}
+                  <T>{message}</T>
                 </p>
               )}
             </section>
 
             <section className="rounded-3xl border border-border p-5" aria-labelledby="account-heading">
-              <h2 id="account-heading" className="text-xl font-semibold text-foreground">Your account</h2>
-              <p className="mt-1 text-base text-muted-foreground">Everything on She Blooms Wealth is free, so there&apos;s nothing to pay or manage.</p>
+              <h2 id="account-heading" className="text-xl font-semibold text-foreground"><T>Your account</T></h2>
+              <p className="mt-1 text-base text-muted-foreground"><T>Everything on She Blooms Wealth is free, so there&apos;s nothing to pay or manage.</T></p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button onClick={signOut} className="h-11 rounded-full border border-primary px-5 text-sm font-semibold text-primary transition-transform active:scale-95">
-                  Sign out
+                  <T>Sign out</T>
                 </button>
                 <Link href="/delete-account" className="inline-flex h-11 items-center rounded-full px-5 text-sm font-medium text-muted-foreground underline underline-offset-2">
-                  Delete my account
+                  <T>Delete my account</T>
                 </Link>
               </div>
             </section>

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import type { LessonBlock } from "@/data/lessons-stocks/types";
 import { cn } from "@/lib/utils";
 import { Feedback } from "./Feedback";
+import { T } from "@/i18n";
 
 type QuizData = Extract<LessonBlock, { type: "quiz" }>;
 
@@ -22,7 +23,7 @@ export function QuizBlock({ block, onAnswered }: { block: QuizData; onAnswered: 
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold leading-snug text-foreground">{block.q}</h2>
+      <h2 className="text-2xl font-semibold leading-snug text-foreground"><T>{block.q}</T></h2>
       <div className="mt-4 space-y-3">
         {block.options.map((option, index) => (
           <motion.button
@@ -35,7 +36,7 @@ export function QuizBlock({ block, onAnswered }: { block: QuizData; onAnswered: 
               picked === index && index !== block.correct && "border-[var(--bloom-blush)] bg-accent/50",
             )}
           >
-            {option}
+            <T>{option}</T>
           </motion.button>
         ))}
       </div>
@@ -45,9 +46,9 @@ export function QuizBlock({ block, onAnswered }: { block: QuizData; onAnswered: 
             block.explanation
           ) : (
             <>
-              Not quite, and that&apos;s completely fine. Have another look and try again.{" "}
+              <T>Not quite, and that&apos;s completely fine. Have another look and try again.</T><T>{" "}</T>
               <Link href={askHref} className="font-semibold text-primary underline">
-                Ask Pansy to explain
+                <T>Ask Pansy to explain</T>
               </Link>
             </>
           )}

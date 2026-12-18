@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { PANSY_POSES, type PansyPoseName } from "@/config/pansyPoses";
+import { T } from "@/i18n";
 
 /** Pansy's round portrait, drawn from one of her illustrated poses (head and shoulders). */
 export function PansyAvatar({ size = 56, className = "", pose = "welcome" }: { size?: number; className?: string; pose?: PansyPoseName }) {
@@ -40,7 +41,7 @@ export function ProgressBar({ value, label }: { value: number; label?: string })
       >
         <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${pct}%` }} />
       </div>
-      {label && <p className="mt-1.5 text-sm text-muted-foreground">{label}</p>}
+      {label && <p className="mt-1.5 text-sm text-muted-foreground"><T>{label}</T></p>}
     </div>
   );
 }

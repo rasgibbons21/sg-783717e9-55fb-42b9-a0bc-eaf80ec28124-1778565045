@@ -20,6 +20,7 @@ import {
 } from "@/lib/journey/stages";
 import { GOAL_PICK_KEY } from "@/lib/journey/goalPick";
 import { useJourney } from "@/lib/journey/useJourney";
+import { T } from "@/i18n";
 
 const DRAFT_KEY = "sbw-journey-draft";
 
@@ -155,31 +156,31 @@ export default function JourneyStartPage() {
             </div>
           ) : !isLoggedIn ? (
             <div className="space-y-4">
-              <PansySays pose="welcome">Create a free account first, then I&apos;ll ask you a few quick questions.</PansySays>
+              <PansySays pose="welcome"><T>Create a free account first, then I&apos;ll ask you a few quick questions.</T></PansySays>
               <Link
                 href="/onboarding"
                 className="flex h-12 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground"
               >
-                Start My Free Journey
+                <T>Start My Free Journey</T>
               </Link>
             </div>
           ) : !finished && q ? (
             <>
               <ProgressBar value={(index + 1) / QUESTIONS.length} label={`Question ${index + 1} of ${QUESTIONS.length}`} />
-              <PansySays pose="thinking">{index === 0 && firstName ? `Hi ${firstName}! ${PROMPTS.help}` : PROMPTS[q.key]}</PansySays>
+              <PansySays pose="thinking"><T>{index === 0 && firstName ? `Hi ${firstName}! ${PROMPTS.help}` : PROMPTS[q.key]}</T></PansySays>
               <section className="rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]">
-                <h1 className="text-2xl leading-tight text-foreground">{q.text}</h1>
+                <h1 className="text-2xl leading-tight text-foreground"><T>{q.text}</T></h1>
                 {q.key === "currency" ? (
                   <>
                     <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">
                       {q.options.map((o) => (
                         <OptionButton key={o.value} selected={value === o.value} onClick={() => set("currency", o.value)} center>
-                          {o.label}
+                          <T>{o.label}</T>
                         </OptionButton>
                       ))}
                     </div>
                     <label className="mt-3 block text-sm text-muted-foreground">
-                      Another currency (3-letter code)
+                      <T>Another currency (3-letter code)</T>
                       <input
                         value={otherCurrency}
                         maxLength={3}
@@ -204,11 +205,11 @@ export default function JourneyStartPage() {
                           onClick={() => toggleHelp(o.value as HelpTopic)}
                           multi
                         >
-                          {o.label}
+                          <T>{o.label}</T>
                         </OptionButton>
                       ) : (
                         <OptionButton key={o.value} selected={value === o.value} onClick={() => set(q.key, o.value)}>
-                          {o.label}
+                          <T>{o.label}</T>
                         </OptionButton>
                       ),
                     )}
@@ -233,34 +234,34 @@ export default function JourneyStartPage() {
                 disabled={!canContinue}
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-50"
               >
-                {index === QUESTIONS.length - 1 ? "See my journey" : "Continue"} <ArrowRight className="h-4 w-4" />
+                <T>{index === QUESTIONS.length - 1 ? "See my journey" : "Continue"}</T> <ArrowRight className="h-4 w-4" />
               </button>
               <div className="flex items-center justify-between text-sm text-muted-foreground">
                 {index > 0 ? (
                   <button type="button" onClick={() => setIndex((i) => i - 1)} className="inline-flex min-h-[44px] items-center gap-1">
-                    <ArrowLeft className="h-4 w-4" /> Back
+                    <ArrowLeft className="h-4 w-4" /> <T>Back</T>
                   </button>
                 ) : (
                   <span />
                 )}
                 {q.skippable && (
                   <button type="button" onClick={skip} className="min-h-[44px] underline underline-offset-2">
-                    {q.key === "situation" ? "I'd prefer not to say" : "Skip this question"}
+                    <T>{q.key === "situation" ? "I'd prefer not to say" : "Skip this question"}</T>
                   </button>
                 )}
               </div>
               <p className="text-center text-xs text-muted-foreground">
-                Your answers are saved as you go, so you can come back and finish later.
+                <T>Your answers are saved as you go, so you can come back and finish later.</T>
               </p>
             </>
           ) : (
             start &&
             state.answers && (
               <>
-                <h1 className="text-3xl leading-tight text-foreground">Your Financial Journey Is Ready!</h1>
+                <h1 className="text-3xl leading-tight text-foreground"><T>Your Financial Journey Is Ready!</T></h1>
                 <PansySays pose="celebrating">
-                  {firstName ? `${firstName}, b` : "B"}ased on what you&apos;ve shared, I recommend starting with{" "}
-                  <strong>{start.title}</strong>. {recommendReason(state.answers, start.id)}
+                  <T values={{ name: firstName ?? "" }}>{firstName ? "{name}, based on what you've shared, I recommend starting with" : "Based on what you've shared, I recommend starting with"}</T>{" "}
+                  <strong><T>{start.title}</T></strong>. <T>{recommendReason(state.answers, start.id)}</T>
                 </PansySays>
 
                 <section className="rounded-3xl p-5 shadow-[var(--bloom-shadow)]" style={{ background: start.bg }}>
@@ -269,33 +270,31 @@ export default function JourneyStartPage() {
                       <StageIcon name={start.icon} size={42} />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide opacity-80">Stage {start.number} · Your starting point</p>
-                      <p className="font-serif text-2xl font-semibold leading-tight">{start.title}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wide opacity-80"><T>Stage</T> <T>{start.number}</T> <T>· Your starting point</T></p>
+                      <p className="font-serif text-2xl font-semibold leading-tight"><T>{start.title}</T></p>
                     </div>
                   </div>
                   <div className="mt-4 rounded-2xl bg-card p-4 text-foreground">
-                    <p className="text-sm font-semibold">Your first 3 tasks</p>
+                    <p className="text-sm font-semibold"><T>Your first 3 tasks</T></p>
                     <ol className="mt-2 space-y-1 text-base">
                       {firstSteps(state, start).map((s, i) => (
                         <li key={s.id}>
-                          {i + 1}. {s.label}
+                          <T>{i + 1}</T>. <T>{s.label}</T>
                         </li>
                       ))}
                     </ol>
                     <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
-                      <Clock className="h-4 w-4" /> About {applicableSteps(state, start).reduce((m, s) => m + s.minutes, 0)} minutes for the
-                      whole stage, at your own pace
+                      <Clock className="h-4 w-4" /> <T>About</T> {applicableSteps(state, start).reduce((m, s) => m + s.minutes, 0)} <T>minutes for the whole stage, at your own pace</T>
                     </p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      <strong className="text-foreground">What you&apos;ll gain:</strong> {start.outcome}
+                      <strong className="text-foreground"><T>What you&apos;ll gain:</T></strong> <T>{start.outcome}</T>
                     </p>
                   </div>
                 </section>
 
                 {others.length > 0 && (
                   <p className="text-sm text-muted-foreground">
-                    Also a good fit for you later: {others.map((id) => getStage(id).title).join(", ")}. Every stage stays open, so you can
-                    explore any of them.
+                    <T>Also a good fit for you later:</T> {others.map((id) => getStage(id).title).join(", ")}<T>. Every stage stays open, so you can explore any of them.</T>
                   </p>
                 )}
 
@@ -307,32 +306,32 @@ export default function JourneyStartPage() {
                   }}
                   className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground"
                 >
-                  Begin My First Step <ArrowRight className="h-4 w-4" />
+                  <T>Begin My First Step</T> <ArrowRight className="h-4 w-4" />
                 </button>
                 <div className="grid grid-cols-2 gap-2">
                   <Link
                     href="/journey"
                     className="flex min-h-[48px] items-center justify-center rounded-full border-2 border-primary px-3 text-center text-sm font-semibold text-primary"
                   >
-                    Explore All Stages
+                    <T>Explore All Stages</T>
                   </Link>
                   <button
                     type="button"
                     onClick={() => setPicking((p) => !p)}
                     className="min-h-[48px] rounded-full bg-secondary px-3 text-sm font-semibold text-foreground"
                   >
-                    Change My Starting Point
+                    <T>Change My Starting Point</T>
                   </button>
                 </div>
 
                 {picking && (
                   <div className="space-y-2 rounded-3xl bg-card p-4 shadow-[var(--bloom-shadow)]">
-                    <p className="text-sm font-semibold text-foreground">Where would you like to start?</p>
+                    <p className="text-sm font-semibold text-foreground"><T>Where would you like to start?</T></p>
                     {STAGES.map((s) => (
                       <OptionButton key={s.id} selected={s.id === start.id} onClick={() => choose(s.id)}>
                         <span className="flex items-center gap-3">
                           <StageIcon name={s.icon} size={28} />
-                          Stage {s.number}: {s.title}
+                          <T>Stage</T> <T>{s.number}</T>: <T>{s.title}</T>
                         </span>
                       </OptionButton>
                     ))}
@@ -340,7 +339,7 @@ export default function JourneyStartPage() {
                 )}
 
                 <p className="text-xs text-muted-foreground">
-                  Pansy is an AI companion. Her suggestions are for learning and planning, not financial advice.
+                  <T>Pansy is an AI companion. Her suggestions are for learning and planning, not financial advice.</T>
                 </p>
               </>
             )

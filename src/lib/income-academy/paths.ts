@@ -1,9 +1,10 @@
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { ALL_COURSES } from "@/data/income-academy";
+import { withLocales } from "@/i18n/paths";
 
 /** Static paths for every course page. */
-export const courseStaticPaths: GetStaticPaths = async () => ({
-  paths: ALL_COURSES.map((c) => ({ params: { course: c.slug } })),
+export const courseStaticPaths: GetStaticPaths = async ({ locales }) => ({
+  paths: withLocales(ALL_COURSES.map((c) => ({ params: { course: c.slug } })), locales),
   fallback: false,
 });
 
@@ -12,8 +13,8 @@ export const courseStaticProps: GetStaticProps<{ slug: string }> = async ({ para
 });
 
 /** Static paths for every lesson page. */
-export const lessonStaticPaths: GetStaticPaths = async () => ({
-  paths: ALL_COURSES.flatMap((c) => c.lessons.map((l) => ({ params: { course: c.slug, lesson: l.slug } }))),
+export const lessonStaticPaths: GetStaticPaths = async ({ locales }) => ({
+  paths: withLocales(ALL_COURSES.flatMap((c) => c.lessons.map((l) => ({ params: { course: c.slug, lesson: l.slug } }))), locales),
   fallback: false,
 });
 

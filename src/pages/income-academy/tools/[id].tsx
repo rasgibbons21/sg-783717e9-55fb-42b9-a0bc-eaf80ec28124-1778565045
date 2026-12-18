@@ -8,8 +8,9 @@ import { PansySays } from "@/components/journey/JourneyBits";
 import { useSubscription } from "@/contexts/SubscriptionContext";
 import { getCourse } from "@/data/income-academy";
 import { PLANNERS, getPlanner, type PlannerValues } from "@/data/income-academy/planners";
+import { withLocales } from "@/i18n/paths";
 
-export const getStaticPaths: GetStaticPaths = async () => ({ paths: PLANNERS.map((p) => ({ params: { id: p.id } })), fallback: false });
+export const getStaticPaths: GetStaticPaths = async ({ locales }) => ({ paths: withLocales(PLANNERS.map((p) => ({ params: { id: p.id } })), locales), fallback: false });
 export const getStaticProps: GetStaticProps<{ id: string }> = async ({ params }) => ({ props: { id: String(params?.id) } });
 
 const storageKey = (userId: string | null, id: string) => `sbw-planner-${id}-${userId ?? "guest"}`;

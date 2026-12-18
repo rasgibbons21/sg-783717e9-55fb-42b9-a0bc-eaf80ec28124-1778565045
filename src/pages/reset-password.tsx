@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { Lock, Eye, EyeOff, CheckCircle2 } from "lucide-react";
+import { T } from "@/i18n";
 
 export default function ResetPassword() {
   const router = useRouter();
@@ -92,29 +93,29 @@ export default function ResetPassword() {
               <div className="mx-auto w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center">
                 <Lock className="w-8 h-8 text-destructive" />
               </div>
-              <CardTitle className="font-serif text-2xl text-foreground">Invalid Reset Link</CardTitle>
+              <CardTitle className="font-serif text-2xl text-foreground"><T>Invalid Reset Link</T></CardTitle>
               <CardDescription className="text-base">
-                This password reset link is invalid or has expired.
+                <T>This password reset link is invalid or has expired.</T>
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-xl">
                 <p className="text-sm text-foreground/90 leading-relaxed">
-                  Password reset links expire after 1 hour for security. Request a new link to continue.
+                  <T>Password reset links expire after 1 hour for security. Request a new link to continue.</T>
                 </p>
               </div>
               <Button
                 onClick={() => router.push("/forgot-password")}
                 className="w-full bg-primary hover:bg-primary/90"
               >
-                Request New Reset Link
+                <T>Request New Reset Link</T>
               </Button>
               <Button
                 onClick={() => router.push("/")}
                 variant="outline"
                 className="w-full"
               >
-                Back to Sign In
+                <T>Back to Sign In</T>
               </Button>
             </CardContent>
           </Card>
@@ -129,21 +130,21 @@ export default function ResetPassword() {
       <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background via-primary/5 to-accent/5">
         <Card className="w-full max-w-md border-border shadow-lg">
           <CardHeader className="text-center space-y-2">
-            <CardTitle className="font-serif text-2xl text-foreground">Create New Password</CardTitle>
+            <CardTitle className="font-serif text-2xl text-foreground"><T>Create New Password</T></CardTitle>
             <CardDescription>
-              Choose a strong password for your account
+              <T>Choose a strong password for your account</T>
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
                 <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-xl">
-                  <p className="text-sm text-destructive font-medium">{error}</p>
+                  <p className="text-sm text-destructive font-medium"><T>{error}</T></p>
                 </div>
               )}
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-foreground">New Password</Label>
+                <Label htmlFor="password" className="text-foreground"><T>New Password</T></Label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                   <Input
@@ -168,7 +169,7 @@ export default function ResetPassword() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword" className="text-foreground">Confirm Password</Label>
+                <Label htmlFor="confirmPassword" className="text-foreground"><T>Confirm Password</T></Label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                   <Input
@@ -194,7 +195,7 @@ export default function ResetPassword() {
 
               <div className="p-3 bg-accent/10 border border-accent/20 rounded-xl">
                 <p className="text-xs text-foreground/80 leading-relaxed">
-                  💛 Make sure your password is at least 6 characters long and something you'll remember.
+                  <T>💛 Make sure your password is at least 6 characters long and something you'll remember.</T>
                 </p>
               </div>
 
@@ -206,7 +207,7 @@ export default function ResetPassword() {
                 {isLoading ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground mr-2" />
-                    Updating Password...
+                    <T>Updating Password...</T>
                   </>
                 ) : (
                   "Reset Password"

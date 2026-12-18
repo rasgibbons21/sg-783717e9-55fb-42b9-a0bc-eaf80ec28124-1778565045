@@ -37,6 +37,7 @@ import {
 import { STAGES, findStep, getStage, type InvestPath, type JourneyStage, type JourneyStep, type StageId } from "@/lib/journey/stages";
 import { useJourney } from "@/lib/journey/useJourney";
 import { STAGE_POSE, checklistWindow, stageLearning, stageSegments, stagesComplete } from "@/lib/journey/view";
+import { T } from "@/i18n";
 
 const minutesText = (m: number) => (m >= 60 ? `about ${Math.round(m / 60)} hr` : `about ${m} min`);
 
@@ -88,7 +89,7 @@ export default function JourneyPage() {
       <SEO title="My Journey with Pansy - She Blooms Wealth" description="Your seven-stage money journey with Pansy." />
       <Layout>
         <div className="mx-auto max-w-xl space-y-5 px-4 py-6">
-          <h1 className="text-center text-3xl leading-tight text-foreground sm:text-4xl">My Journey with Pansy</h1>
+          <h1 className="text-center text-3xl leading-tight text-foreground sm:text-4xl"><T>My Journey with Pansy</T></h1>
 
           {isLoading || (isLoggedIn && !loaded) ? (
             <div className="flex justify-center py-16">
@@ -96,12 +97,12 @@ export default function JourneyPage() {
             </div>
           ) : !isLoggedIn ? (
             <div className="space-y-4 rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)]">
-              <PansySays pose="welcome">Create a free account and I&apos;ll walk with you one step at a time.</PansySays>
+              <PansySays pose="welcome"><T>Create a free account and I&apos;ll walk with you one step at a time.</T></PansySays>
               <Link
                 href="/onboarding"
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground"
               >
-                Start My Free Journey <ArrowRight className="h-4 w-4" />
+                <T>Start My Free Journey</T> <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           ) : (
@@ -116,7 +117,7 @@ export default function JourneyPage() {
                   href="/journey/start"
                   className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground"
                 >
-                  Answer 7 quick questions <ArrowRight className="h-4 w-4" />
+                  <T>Answer 7 quick questions</T> <ArrowRight className="h-4 w-4" />
                 </Link>
               )}
 
@@ -130,7 +131,7 @@ export default function JourneyPage() {
 
               <section aria-labelledby="all-stages" className="space-y-2 pt-1">
                 <h2 id="all-stages" className="text-3xl leading-tight text-foreground">
-                  All stages
+                  <T>All stages</T>
                 </h2>
                 <ol className="space-y-2">
                   {STAGES.map((stage) => (
@@ -152,8 +153,8 @@ export default function JourneyPage() {
               </section>
 
               <section className="rounded-3xl bg-[var(--tile-peach)] p-5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">This week&apos;s challenge</p>
-                <p className="mt-1 text-lg font-semibold text-foreground">{challenge.text}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"><T>This week&apos;s challenge</T></p>
+                <p className="mt-1 text-lg font-semibold text-foreground"><T>{challenge.text}</T></p>
                 <button
                   type="button"
                   onClick={() => update((s) => toggleChallenge(s, challenge.key))}
@@ -161,7 +162,7 @@ export default function JourneyPage() {
                 >
                   {state.challengesDone.includes(challenge.key) ? (
                     <>
-                      <Check className="h-4 w-4 text-primary" /> Done this week
+                      <Check className="h-4 w-4 text-primary" /> <T>Done this week</T>
                     </>
                   ) : (
                     "Mark as done"
@@ -173,7 +174,7 @@ export default function JourneyPage() {
                 <div className="flex items-end gap-3">
                   <PansyPose pose="certificate" width={64} decorative className="shrink-0" />
                   <h2 id="badges-title" className="pb-2 text-3xl leading-tight text-foreground">
-                    Your badges
+                    <T>Your badges</T>
                   </h2>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -184,8 +185,8 @@ export default function JourneyPage() {
                     >
                       <StageIcon name={b.stage ? getStage(b.stage).icon : "flower"} size={32} className={b.earned ? "" : "opacity-50 grayscale"} />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold leading-tight text-foreground">{b.title}</p>
-                        <p className="text-xs leading-tight text-muted-foreground">{b.earned ? "Earned" : b.description}</p>
+                        <p className="text-sm font-semibold leading-tight text-foreground"><T>{b.title}</T></p>
+                        <p className="text-xs leading-tight text-muted-foreground"><T>{b.earned ? "Earned" : b.description}</T></p>
                       </div>
                     </div>
                   ))}
@@ -195,12 +196,12 @@ export default function JourneyPage() {
               <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
                 {state.answers && (
                   <Link href="/journey/start" className="underline underline-offset-2">
-                    Retake the assessment (your ticked tasks stay)
+                    <T>Retake the assessment (your ticked tasks stay)</T>
                   </Link>
                 )}
-                {mode === "device" && <p className="text-xs">Your progress is saved on this device.</p>}
+                {mode === "device" && <p className="text-xs"><T>Your progress is saved on this device.</T></p>}
                 <p className="text-center text-xs">
-                  Pansy is an AI companion for learning and planning. She is not a licensed financial adviser.
+                  <T>Pansy is an AI companion for learning and planning. She is not a licensed financial adviser.</T>
                 </p>
               </div>
 
@@ -257,10 +258,10 @@ function GardenBanner({ state }: { state: JourneyState }) {
       <Sprig className="-right-1 top-2 h-24 w-12 rotate-12 text-[#B98AAE] opacity-50" />
       <div className="relative z-10 pr-[30%]">
         <h2 id="garden-title" className="whitespace-nowrap text-[1.75rem] leading-tight sm:text-4xl">
-          My Bloom Garden
+          <T>My Bloom Garden</T>
         </h2>
         <p className="mt-1 text-base opacity-90">
-          {complete} of {counted} stages complete
+          <T>{complete}</T> <T>of</T> <T>{counted}</T> <T>stages complete</T>
         </p>
         <div
           role="progressbar"
@@ -281,7 +282,7 @@ function GardenBanner({ state }: { state: JourneyState }) {
           ))}
         </div>
         <p className="mt-2 text-sm opacity-85">
-          Garden level {garden.level} of 8: {garden.name}
+          <T>Garden level</T> <T>{garden.level}</T> <T>of 8:</T> <T>{garden.name}</T>
         </p>
       </div>
       <div className="absolute -bottom-1 right-1 sm:right-6">
@@ -320,15 +321,15 @@ function CurrentStageCard({
     return (
       <section className="relative overflow-hidden rounded-3xl border border-[var(--bloom-gold)]/50 bg-[var(--tile-butter)] p-5 pr-[40%] shadow-[var(--bloom-shadow)]">
         <span className="inline-block rounded-full bg-[var(--bloom-gold)]/35 px-3 py-1 text-xs font-bold uppercase tracking-wide text-foreground">
-          All seven stages done
+          <T>All seven stages done</T>
         </span>
-        <h2 className="mt-2 text-3xl leading-tight text-foreground">You&apos;re in full bloom</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Every stage is finished. Keep reviewing your plan each month.</p>
+        <h2 className="mt-2 text-3xl leading-tight text-foreground"><T>You&apos;re in full bloom</T></h2>
+        <p className="mt-2 text-sm text-muted-foreground"><T>Every stage is finished. Keep reviewing your plan each month.</T></p>
         <Link
           href="#badges"
           className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-foreground"
         >
-          See my badges <ArrowRight className="h-4 w-4" />
+          <T>See my badges</T> <ArrowRight className="h-4 w-4" />
         </Link>
         <div className="pointer-events-none absolute bottom-0 right-0">
           <PansyPose pose="certificate" width={140} />
@@ -359,14 +360,14 @@ function CurrentStageCard({
         <span className="flex items-center gap-2">
           <StageIcon name={stage.icon} size={36} className="shrink-0 sm:hidden" />
           <span className="inline-block rounded-full bg-[var(--bloom-gold)]/40 px-3 py-1 text-xs font-bold uppercase tracking-wide text-foreground">
-            Stage {stage.number} • {p.done > 0 ? "In progress" : "Up next"}
+            <T>Stage</T> <T>{stage.number}</T> • <T>{p.done > 0 ? "In progress" : "Up next"}</T>
           </span>
         </span>
         <h2 id="current-stage" className="mt-2 pr-[12%] text-[1.75rem] leading-tight text-foreground sm:text-3xl">
-          {stage.title}
+          <T>{stage.title}</T>
         </h2>
         <p className="mt-1 pr-[30%] text-sm text-muted-foreground">
-          {p.done} of {p.total} tasks{p.minutesLeft ? ` · ${minutesText(p.minutesLeft)} left` : ""}
+          <T>{p.done}</T> <T>of</T> <T>{p.total}</T> <T>tasks</T>{p.minutesLeft ? ` · ${minutesText(p.minutesLeft)} left` : ""}
         </p>
       </div>
 
@@ -394,7 +395,7 @@ function CurrentStageCard({
                   onClick={() => onOpenTask(step.id)}
                   className={`min-w-0 flex-1 py-1 text-left text-[0.95rem] leading-snug ${done ? "text-muted-foreground" : "text-foreground"}`}
                 >
-                  {step.label}
+                  <T>{step.label}</T>
                 </button>
               </li>
             );
@@ -409,7 +410,7 @@ function CurrentStageCard({
             onClick={() => onOpenTask(next.id)}
             className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-semibold text-primary-foreground shadow-sm transition-transform active:scale-[0.98] max-sm:w-[56%] max-sm:px-3 max-sm:text-[0.95rem]"
           >
-            {next.cta} <ArrowRight className="h-5 w-5 shrink-0" />
+            <T>{next.cta}</T> <ArrowRight className="h-5 w-5 shrink-0" />
           </button>
         )}
         <button
@@ -417,7 +418,7 @@ function CurrentStageCard({
           onClick={() => onShowStage(stage.id)}
           className="min-h-[44px] text-left text-sm font-semibold text-primary underline-offset-2 hover:underline max-sm:max-w-[56%]"
         >
-          See all {p.total} tasks, tools and lessons
+          <T>See all</T> <T>{p.total}</T> <T>tasks, tools and lessons</T>
         </button>
       </div>
     </section>
@@ -459,17 +460,17 @@ function StageRow({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-base font-semibold leading-tight text-foreground sm:text-lg">
-            {stage.number}. {stage.title}
+            <T>{stage.number}</T>. <T>{stage.title}</T>
           </span>
           {!p.complete && !p.skipped && p.done > 0 && (
             <span className="block text-xs text-muted-foreground">
-              {p.done} of {p.total} tasks
+              <T>{p.done}</T> <T>of</T> <T>{p.total}</T> <T>tasks</T>
             </span>
           )}
-          {p.skipped && <span className="block text-xs text-muted-foreground">Skipped</span>}
+          {p.skipped && <span className="block text-xs text-muted-foreground"><T>Skipped</T></span>}
         </span>
         {isCurrent && (
-          <span className="shrink-0 rounded-full bg-[var(--bloom-gold)]/45 px-3 py-1 text-xs font-semibold text-foreground">Current</span>
+          <span className="shrink-0 rounded-full bg-[var(--bloom-gold)]/45 px-3 py-1 text-xs font-semibold text-foreground"><T>Current</T></span>
         )}
         {status === "completed" ? (
           <span
@@ -510,7 +511,7 @@ function StageDetails({
       <div className="flex items-end gap-2">
         <PansyPose pose={STAGE_POSE[stage.id]} width={56} decorative className="shrink-0" />
         <p className="min-w-0 flex-1 rounded-2xl rounded-bl-md bg-[var(--bloom-ivory)] px-4 py-3 text-sm leading-snug text-foreground">
-          <strong>Pansy:</strong> {stage.intro}
+          <strong><T>Pansy:</T></strong> <T>{stage.intro}</T>
         </p>
       </div>
 
@@ -520,13 +521,13 @@ function StageDetails({
             <div className="h-full rounded-full bg-[var(--bloom-sage)]" style={{ width: `${p.pct}%` }} />
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            {p.pct}% · {p.done} of {p.total} tasks{p.minutesLeft ? ` · ${minutesText(p.minutesLeft)} left` : ""}
+            <T>{p.pct}</T>% · <T>{p.done}</T> <T>of</T> <T>{p.total}</T> <T>tasks</T>{p.minutesLeft ? ` · ${minutesText(p.minutesLeft)} left` : ""}
           </p>
         </div>
       )}
 
       {p.skipped ? (
-        <p className="text-sm">Skipped because you have no debt right now. Your other progress and badges are safe.</p>
+        <p className="text-sm"><T>Skipped because you have no debt right now. Your other progress and badges are safe.</T></p>
       ) : (
         <ul className="space-y-1.5">
           {steps.map((step) => {
@@ -546,8 +547,8 @@ function StageDetails({
                   <Tick done={done} />
                 </button>
                 <button type="button" onClick={() => onOpenTask(step.id)} className="min-w-0 flex-1 py-2 text-left">
-                  <span className={`block text-base leading-snug ${done ? "text-muted-foreground line-through" : ""}`}>{step.label}</span>
-                  <span className="text-xs text-muted-foreground">{step.minutes} min</span>
+                  <span className={`block text-base leading-snug ${done ? "text-muted-foreground line-through" : ""}`}><T>{step.label}</T></span>
+                  <span className="text-xs text-muted-foreground"><T>{step.minutes}</T> <T>min</T></span>
                 </button>
               </li>
             );
@@ -557,9 +558,9 @@ function StageDetails({
 
       {stage.paths && !p.skipped && state.investPath && (
         <p className="text-sm text-muted-foreground">
-          You&apos;re on the {defaultPath(state)} path.{" "}
+          <T>You&apos;re on the</T> {defaultPath(state)} <T>path.</T><T>{" "}</T>
           <button type="button" className="min-h-[44px] underline underline-offset-2" onClick={() => onOpenTask("invest-path")}>
-            Change path
+            <T>Change path</T>
           </button>
         </p>
       )}
@@ -570,18 +571,18 @@ function StageDetails({
           onClick={() => onOpenTask(next.id)}
           className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground"
         >
-          Next: {next.label} <ArrowRight className="h-4 w-4 shrink-0" />
+          <T>Next:</T> <T>{next.label}</T> <ArrowRight className="h-4 w-4 shrink-0" />
         </button>
       )}
       {p.complete && <p className="text-sm font-semibold text-foreground">{stageCompleteMessage(stage)}</p>}
 
       {stage.extras && (
         <details className="rounded-2xl bg-[var(--bloom-ivory)] px-4 py-3">
-          <summary className="cursor-pointer text-sm font-semibold">{stage.extras.title}</summary>
+          <summary className="cursor-pointer text-sm font-semibold"><T>{stage.extras.title}</T></summary>
           <ul className="mt-2 space-y-2 text-sm">
             {stage.extras.items.map((x) => (
               <li key={x.name}>
-                <strong>{x.name}.</strong> <span className="text-muted-foreground">{x.body}</span>
+                <strong><T>{x.name}</T>.</strong> <span className="text-muted-foreground"><T>{x.body}</T></span>
               </li>
             ))}
           </ul>
@@ -592,7 +593,7 @@ function StageDetails({
       <LinkGroup icon={<BookOpen className="h-4 w-4" aria-hidden />} title="Learn" links={learning} />
 
       <p className="text-xs text-muted-foreground">
-        Badge: <strong>{stage.badge.title}</strong> · {stage.outcome}
+        <T>Badge:</T> <strong><T>{stage.badge.title}</T></strong> · <T>{stage.outcome}</T>
       </p>
 
       {stage.skippable && (
@@ -601,7 +602,7 @@ function StageDetails({
           onClick={() => onSkip(!p.skipped)}
           className="min-h-[44px] text-sm text-muted-foreground underline underline-offset-2"
         >
-          {p.skipped ? "I have debt to work on after all" : "I currently have no debt"}
+          <T>{p.skipped ? "I have debt to work on after all" : "I currently have no debt"}</T>
         </button>
       )}
     </div>
@@ -613,7 +614,7 @@ function LinkGroup({ icon, title, links }: { icon: React.ReactNode; title: strin
   return (
     <div>
       <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {icon} {title}
+        <T>{icon}</T> <T>{title}</T>
       </p>
       <div className="mt-1.5 flex flex-wrap gap-2">
         {links.map((t) => (
@@ -622,7 +623,7 @@ function LinkGroup({ icon, title, links }: { icon: React.ReactNode; title: strin
             href={t.href}
             className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground"
           >
-            {t.label}
+            <T>{t.label}</T>
           </Link>
         ))}
       </div>
@@ -684,14 +685,14 @@ function TaskSheet({
           <StageIcon name={stage.icon} size={40} />
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Stage {stage.number} · {stage.title}
+              <T>Stage</T> <T>{stage.number}</T> · <T>{stage.title}</T>
             </p>
             <h2 id="task-title" className="mt-1 text-2xl leading-tight text-foreground">
-              {step.label}
+              <T>{step.label}</T>
             </h2>
             <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
-              <Clock className="h-4 w-4" /> About {step.minutes} {step.minutes === 1 ? "minute" : "minutes"}
-              {done ? " · Completed" : skipped ? " · Skipped" : ""}
+              <Clock className="h-4 w-4" /> <T>About</T> <T>{step.minutes}</T> <T>{step.minutes === 1 ? "minute" : "minutes"}</T>
+              <T>{done ? " · Completed" : skipped ? " · Skipped" : ""}</T>
             </p>
           </div>
           <button
@@ -708,7 +709,7 @@ function TaskSheet({
         {step.id === "invest-path" ? (
           <div className="mt-4 space-y-3">
             <PansySays size={40} pose="explaining">
-              Both paths are for learning only. You never need a broker, a deposit or a real trade here.
+              <T>Both paths are for learning only. You never need a broker, a deposit or a real trade here.</T>
             </PansySays>
             {paths.map(([value, title, body]) => (
               <button
@@ -717,27 +718,27 @@ function TaskSheet({
                 onClick={() => onPath(value)}
                 className={`w-full rounded-2xl border-2 p-4 text-left ${state.investPath === value ? "border-primary bg-accent" : "border-border bg-card"}`}
               >
-                <span className="block font-semibold text-foreground">{title}</span>
-                <span className="block text-sm text-muted-foreground">{body}</span>
+                <span className="block font-semibold text-foreground"><T>{title}</T></span>
+                <span className="block text-sm text-muted-foreground"><T>{body}</T></span>
               </button>
             ))}
           </div>
         ) : step.id === "roots-method" && stage.extras ? (
           <div className="mt-4 space-y-2">
             <p className="text-sm text-muted-foreground">
-              Pick the one that feels most doable. You can change it any time, and every percentage is yours to set.
+              <T>Pick the one that feels most doable. You can change it any time, and every percentage is yours to set.</T>
             </p>
             {stage.extras.items.map((m) => (
               <div key={m.name} className="rounded-2xl bg-card p-3">
-                <p className="font-semibold text-foreground">{m.name}</p>
-                <p className="text-sm text-muted-foreground">{m.body}</p>
+                <p className="font-semibold text-foreground"><T>{m.name}</T></p>
+                <p className="text-sm text-muted-foreground"><T>{m.body}</T></p>
               </div>
             ))}
             <Link
               href="/budget/setup"
               className="flex h-12 items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground"
             >
-              Set up my budget <ArrowRight className="h-4 w-4" />
+              <T>Set up my budget</T> <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         ) : (
@@ -746,7 +747,7 @@ function TaskSheet({
               href={step.href}
               className="mt-5 flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-4 font-semibold text-primary-foreground"
             >
-              {step.cta} <ArrowRight className="h-4 w-4" />
+              <T>{step.cta}</T> <ArrowRight className="h-4 w-4" />
             </Link>
           )
         )}
@@ -759,7 +760,7 @@ function TaskSheet({
               disabled={done}
               className="flex h-12 items-center justify-center gap-2 rounded-full border-2 border-primary text-sm font-semibold text-primary disabled:opacity-60"
             >
-              <Check className="h-4 w-4" /> {done ? "Completed" : "Mark as done"}
+              <Check className="h-4 w-4" /> <T>{done ? "Completed" : "Mark as done"}</T>
             </button>
             {!done && (
               <button
@@ -767,7 +768,7 @@ function TaskSheet({
                 onClick={() => onSkip(!skipped)}
                 className="h-12 rounded-full bg-secondary text-sm font-semibold text-foreground"
               >
-                {skipped ? "Add it back" : "Doesn't apply to me"}
+                <T>{skipped ? "Add it back" : "Doesn't apply to me"}</T>
               </button>
             )}
           </div>

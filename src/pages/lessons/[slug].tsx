@@ -8,11 +8,13 @@ import { LessonPlayer } from "@/components/lessons/LessonPlayer";
 import { PremiumGate } from "@/components/PremiumGate";
 import { useSubscription } from "@/contexts/SubscriptionContext";
 import { allLessonSlugs, getLesson } from "@/data/lessons-stocks";
+import { useLocalizedLesson } from "@/i18n/lessons";
+import { withLocales } from "@/i18n/paths";
 
 export default function LessonPage({ slug }: { slug: string }) {
   const router = useRouter();
   const { isLoggedIn, isLoading } = useSubscription();
-  const lesson = getLesson(slug);
+  const lesson = useLocalizedLesson(getLesson(slug));
 
   useEffect(() => {
     const isDevPreview = process.env.NODE_ENV === "development" && router.query.pro === "1";
@@ -44,8 +46,8 @@ export default function LessonPage({ slug }: { slug: string }) {
   );
 }
 
-export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: allLessonSlugs().map((slug) => ({ params: { slug } })),
+export const getStaticPaths: GetStaticPaths = async ({ locales }) => ({
+  paths: withLocales(allLessonSlugs().map((slug) => ({ params: { slug } })), locales),
   fallback: false,
 });
 

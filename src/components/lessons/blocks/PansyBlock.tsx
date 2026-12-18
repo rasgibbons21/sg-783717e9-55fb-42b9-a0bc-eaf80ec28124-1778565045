@@ -1,4 +1,5 @@
 import { BloomMark } from "@/components/brand/BloomMark";
+import { T } from "@/i18n";
 
 export function PansyBlock({ body }: { body: string }) {
   return (
@@ -7,8 +8,8 @@ export function PansyBlock({ body }: { body: string }) {
         <BloomMark size={40} />
       </div>
       <div>
-        <p className="font-serif text-base font-semibold text-foreground">Pansy</p>
-        <p className="mt-1 text-base leading-relaxed text-foreground">{body}</p>
+        <p className="font-serif text-base font-semibold text-foreground"><T>Pansy</T></p>
+        <p className="mt-1 text-base leading-relaxed text-foreground"><T>{body}</T></p>
       </div>
     </div>
   );
