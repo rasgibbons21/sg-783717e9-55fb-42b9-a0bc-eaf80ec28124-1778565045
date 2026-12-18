@@ -81,7 +81,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <T>{label}</T>
               </Link>
             ))}
-            <LanguagePicker compact className="hidden sm:inline-flex" />
+            {/* The full menu fills the bar on laptops, so there the picker sits in the footer. */}
+            <LanguagePicker compact className="hidden sm:inline-flex lg:hidden 2xl:inline-flex" />
             <NotificationBell />
             <Link
               href="/profile"
