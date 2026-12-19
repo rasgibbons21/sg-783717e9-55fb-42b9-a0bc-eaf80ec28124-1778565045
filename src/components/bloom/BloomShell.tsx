@@ -11,6 +11,7 @@ const FONTS =
 
 function isActive(path: string, href: string, all: string[]) {
   if (path === href) return true;
+  if (all.includes(path)) return false;
   // A page lights up the most specific nav item it sits under.
   const owners = all.filter((h) => path.startsWith(`${h}/`));
   return owners.length > 0 && owners.sort((a, b) => b.length - a.length)[0] === href;
@@ -81,7 +82,7 @@ export function BloomShell({ app, children }: { app: BloomAppId; children: React
           <div className="ml-auto flex items-center gap-2">
             {!isLoading && !isLoggedIn && (
               <>
-                <Link href={signInHref(app)} className="hidden rounded-lg px-3 py-2 text-[15px] font-semibold text-[var(--bloom-ink)] sm:inline-block">
+                <Link href={signInHref(app)} className="rounded-lg px-2 py-2 text-[15px] font-semibold text-[var(--bloom-ink)] sm:px-3">
                   Sign in
                 </Link>
                 <Link

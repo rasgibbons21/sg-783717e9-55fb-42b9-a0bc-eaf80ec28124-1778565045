@@ -4,8 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { X, Share2, Plus, Check } from "lucide-react";
 import { T } from "@/i18n";
+import { useRouter } from "next/router";
+import { useAppId } from "@/lib/useAppId";
+import { appForPath } from "@/lib/apps";
 
 export function InstallPrompt() {
+  // The prompt names She Blooms Wealth, so the Bloom apps leave it out.
+  const appId = useAppId();
+  const { pathname } = useRouter();
+  const inBloomApp = appId !== "main" || appForPath(pathname) !== null;
   const [showPrompt, setShowPrompt] = useState(false);
   const [showIOSModal, setShowIOSModal] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -108,7 +115,7 @@ export function InstallPrompt() {
     localStorage.setItem('bloom_install_dismissed', Date.now().toString());
   };
 
-  if (isStandalone || !showPrompt) {
+  if (isStandalone || !showPrompt || inBloomApp) {
     return null;
   }
 

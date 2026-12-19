@@ -71,7 +71,7 @@ export const BLOOM_APPS: Record<BloomAppId, BloomApp> = {
       /^\/tools\/(bills|debt-payoff|emergency-fund|goals|savings-goal)$/,
       /^\/tools\/calculators(\/|$)/,
     ],
-    footnote: "Bloom Money is for education and planning. It isn't financial advice, and your numbers stay on your device unless you sign in.",
+    footnote: "Bloom Money is for education and planning. It isn't financial advice.",
   },
 };
 

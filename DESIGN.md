@@ -51,7 +51,7 @@ No gradients, no glass, no second accent. Dark mode: not offered yet.
 - Primary button: plum fill, white text, 44px tall, 8px radius. Hover darkens 8%. Focus: 2px plum ring, 2px offset. Disabled: 40% opacity.
 - Secondary button: white fill, 1px ink line, ink text.
 - Quiet link: plum text, underline on hover and focus.
-- Chip (choices): white, 1px line; selected is lilac fill with plum border and a tick.
+- Chip (choices): white, 1px line; selected keeps white with a plum border, plum text and a tick (it sits on the lilac panel).
 - Row: white, 1px line, 14px radius; title, one line of plain detail, facts on the right on desktop and below on phones.
 - Header: wordmark left, three links, sign-in on the right. On phones the links sit in a scrolling row under the wordmark.
 - Footer: one line saying the app is part of the She Blooms Wealth academy, then legal links.
