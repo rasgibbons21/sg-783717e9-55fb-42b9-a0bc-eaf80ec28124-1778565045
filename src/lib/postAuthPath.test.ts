@@ -29,6 +29,12 @@ describe("postAuthPath", () => {
     expect(postAuthPath({ onboarding_complete: true }, "/budget/../admin")).toBe("/home");
   });
 
+  it("returns to the Income Academy after signing in", () => {
+    expect(postAuthPath({ onboarding_complete: false }, "/income-academy")).toBe("/income-academy");
+    expect(postAuthPath({ onboarding_complete: true }, "/income-academy/digital-products/pricing")).toBe("/income-academy/digital-products/pricing");
+    expect(postAuthPath({ onboarding_complete: true }, "/income-academy/../admin")).toBe("/home");
+  });
+
   it("ignores return paths that leave Bloom or lessons", () => {
     expect(postAuthPath({ onboarding_complete: true }, "https://evil.com")).toBe("/home");
     expect(postAuthPath({ onboarding_complete: true }, "//evil.com")).toBe("/home");

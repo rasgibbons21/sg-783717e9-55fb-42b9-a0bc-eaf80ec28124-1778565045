@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { ArrowLeft, Check } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
@@ -11,6 +12,7 @@ import { FINDER_QUESTIONS, findPathways, type FinderAnswers, type FinderMatch } 
 import { useIncomeAcademy } from "@/lib/income-academy/useIncomeAcademy";
 
 export default function SideHustleFinder() {
+  const router = useRouter();
   const { userId } = useSubscription();
   const { state, loaded, update } = useIncomeAcademy(userId);
   const [step, setStep] = useState(0);
@@ -19,12 +21,21 @@ export default function SideHustleFinder() {
   const [seeded, setSeeded] = useState(false);
 
   // Start from her last answers, so taking it again is quick.
+  // Answers picked on the Bloom Income front page (?skills=writing,design) count as question 1.
   useEffect(() => {
-    if (loaded && !seeded) {
-      if (state.finder) setAnswers(state.finder.answers as FinderAnswers);
+    if (loaded && !seeded && router.isReady) {
+      const base = (state.finder?.answers ?? {}) as FinderAnswers;
+      const valid = new Set(FINDER_QUESTIONS[0].options.map((o) => o.id));
+      const fromHome = typeof router.query.skills === "string" ? router.query.skills.split(",").filter((id) => valid.has(id)) : [];
+      if (fromHome.length) {
+        setAnswers({ ...base, [FINDER_QUESTIONS[0].id]: fromHome });
+        setStep(1);
+      } else if (state.finder) {
+        setAnswers(base);
+      }
       setSeeded(true);
     }
-  }, [loaded, seeded, state.finder]);
+  }, [loaded, seeded, state.finder, router.isReady, router.query.skills]);
 
   const q = FINDER_QUESTIONS[step];
   const value = answers[q?.id];

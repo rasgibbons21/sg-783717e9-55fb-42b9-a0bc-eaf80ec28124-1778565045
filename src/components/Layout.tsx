@@ -10,6 +10,8 @@ import { SignUpBanner } from "./SignUpBanner";
 import { AppShell } from "./AppShell";
 import { LanguagePicker } from "./LanguagePicker";
 import { T, useT } from "@/i18n";
+import { IncomeShell } from "@/components/income/IncomeShell";
+import { useAppId } from "@/lib/useAppId";
 
 /** Legal pages stay in English, so a translated visit says which version applies. */
 const LEGAL_PAGES = ["/privacy", "/terms", "/disclaimer", "/refund-policy", "/delete-account"];
@@ -21,6 +23,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { toast } = useToast();
   const { isLoggedIn, isLoading } = useSubscription();
   const { locale } = useT();
+  const appId = useAppId();
 
   useEffect(() => {
     const handleRateLimit = () => {
@@ -33,6 +36,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
     window.addEventListener("fmp-rate-limit", handleRateLimit);
     return () => window.removeEventListener("fmp-rate-limit", handleRateLimit);
   }, [toast]);
+
+  // Bloom Income: its own pages always, and shared pages (Ask Pansy, account, legal) when opened inside it.
+  if (router.pathname.startsWith("/income") || appId === "income") {
+    return (
+      <>
+        <IncomeShell>{children}</IncomeShell>
+        <Toaster />
+      </>
+    );
+  }
 
   if (!PUBLIC_PAGES.includes(router.pathname)) {
     return (

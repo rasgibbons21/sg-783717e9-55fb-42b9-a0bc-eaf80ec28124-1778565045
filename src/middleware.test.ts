@@ -17,3 +17,31 @@ describe("middleware", () => {
     expect(response.headers.get("location")).toBeNull();
   });
 });
+
+describe("Bloom Income", () => {
+  it("shows the Bloom Income front page at the subdomain's root", () => {
+    const response = middleware(request("income.shebloomswealth.app", "/"));
+    expect(response.headers.get("x-middleware-rewrite")).toContain("/income");
+  });
+
+  it("keeps Income Academy pages on the subdomain", () => {
+    const response = middleware(request("income.shebloomswealth.app", "/income-academy/digital-products"));
+    expect(response.headers.get("location")).toBeNull();
+    expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+  });
+
+  it("sends main academy pages back to shebloomswealth.app", () => {
+    const response = middleware(request("income.shebloomswealth.app", "/budget"));
+    expect(response.headers.get("location")).toBe("https://shebloomswealth.app/budget");
+  });
+
+  it("lets a preview browser opt in with ?app=income", () => {
+    const response = middleware(request("sbw-preview.vercel.app", "/?app=income"));
+    expect(response.headers.get("set-cookie")).toContain("sbw_app=income");
+  });
+
+  it("leaves the main site alone without the cookie", () => {
+    const response = middleware(request("sbw-preview.vercel.app", "/budget"));
+    expect(response.headers.get("location")).toBeNull();
+  });
+});

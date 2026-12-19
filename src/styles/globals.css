@@ -260,3 +260,69 @@
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
+
+/* Bloom apps (Bloom Income first). Tokens and roles are in DESIGN.md at the project root. */
+.theme-bloom {
+  --bloom-page: #F7F6FA;
+  --bloom-surface: #FFFFFF;
+  --bloom-ink: #1C1426;
+  --bloom-quiet: #5E5668;
+  --bloom-line: #E4E0EA;
+  --bloom-plum: #5A1446;
+  --bloom-lilac: #EEE6F4;
+  --bloom-earned: #1F7A4D;
+  --bloom-error: #B3362F;
+
+  /* Remap the shared tokens so existing Income Academy pages take the new look. */
+  --radius: 0.875rem;
+  --background: 260 25% 97%;
+  --foreground: 272 31% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 272 31% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 272 31% 11%;
+  --primary: 317 64% 22%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 275 38% 93%;
+  --secondary-foreground: 272 31% 11%;
+  --muted: 264 20% 94%;
+  --muted-foreground: 273 9% 37%;
+  --accent: 275 38% 93%;
+  --accent-foreground: 272 31% 11%;
+  --border: 266 18% 90%;
+  --input: 266 18% 90%;
+  --ring: 317 64% 22%;
+  --destructive: 3 58% 44%;
+  --bloom-shadow: none;
+  --bloom-shadow-lift: none;
+  --tile-pink: #F4EAF1;
+  --tile-mint: #E6F2EC;
+  --tile-butter: #F6F0DF;
+  --tile-lavender: #EEE6F4;
+  --tile-peach: #F6EBE4;
+  --tile-sky: #E6EEF6;
+
+  background-color: var(--bloom-page);
+  color: var(--bloom-ink);
+  font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.theme-bloom h1,
+.theme-bloom h2,
+.theme-bloom h3,
+.theme-bloom .font-serif {
+  font-family: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.theme-bloom :focus-visible {
+  outline: 2px solid var(--bloom-plum);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-bloom * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
