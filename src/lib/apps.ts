@@ -93,10 +93,10 @@ export function appAllows(app: BloomAppId, path: string): boolean {
   return [...BLOOM_APPS[app].paths, ...SHARED_PATHS].some((re) => re.test(path));
 }
 
-/** The app that owns a page, so the right header shows even on the main domain. */
+/** The apps' own front pages use their frame everywhere; every other page keeps the main look on shebloomswealth.app. */
 export function appForPath(path: string): BloomAppId | null {
-  if (/^\/income(\/|$)|^\/income-academy(\/|$)/.test(path)) return "income";
-  if (/^\/money(\/|$)/.test(path)) return "money";
+  if (path === "/income") return "income";
+  if (path === "/money") return "money";
   return null;
 }
 
