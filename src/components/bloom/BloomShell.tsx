@@ -3,40 +3,44 @@ import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useSubscription } from "@/contexts/SubscriptionContext";
-import { INCOME_SIGN_IN, INCOME_SIGN_UP, MAIN_ORIGIN } from "@/lib/apps";
+import { BLOOM_APPS, MAIN_ORIGIN, signInHref, signUpHref, type BloomAppId } from "@/lib/apps";
 import { cn } from "@/lib/utils";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Figtree:wght@400;600&display=swap";
 
-const NAV = [
-  { href: "/income-academy/finder", label: "Find my side hustle" },
-  { href: "/income-academy", label: "Pathways" },
-  { href: "/ask-pansy", label: "Ask Pansy" },
-];
-
-function isActive(path: string, href: string) {
-  if (href === "/income-academy") return path === href || (path.startsWith("/income-academy/") && !path.startsWith("/income-academy/finder"));
-  return path === href || path.startsWith(`${href}/`);
+function isActive(path: string, href: string, all: string[]) {
+  if (path === href) return true;
+  // A page lights up the most specific nav item it sits under.
+  const owners = all.filter((h) => path.startsWith(`${h}/`));
+  return owners.length > 0 && owners.sort((a, b) => b.length - a.length)[0] === href;
 }
 
-/** Wordmark for Bloom Income: a plum tile with a rising step, then the name. */
-export function IncomeWordmark() {
+/** Each Bloom app's mark: a plum tile with its own line, then the name. */
+const GLYPHS: Record<BloomAppId, string> = {
+  income: "M7 19h5v-4h4v-4h5",
+  money: "M7 9h14M7 14h10M7 19h6",
+};
+
+export function BloomWordmark({ app }: { app: BloomAppId }) {
   return (
     <span className="flex items-center gap-2">
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
         <rect width="28" height="28" rx="8" fill="var(--bloom-plum)" />
-        <path d="M7 19h5v-4h4v-4h5" fill="none" stroke="#fff" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={GLYPHS[app]} fill="none" stroke="#fff" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="font-serif text-[19px] leading-none text-[var(--bloom-ink)]">Bloom Income</span>
+      <span className="font-serif text-[19px] leading-none text-[var(--bloom-ink)]">{BLOOM_APPS[app].name}</span>
     </span>
   );
 }
 
-/** The frame for every Bloom Income page: its own header and footer, the Bloom design tokens and fonts. */
-export function IncomeShell({ children }: { children: ReactNode }) {
+/** The frame for every Bloom app page: its own header and footer, the Bloom design tokens and fonts. */
+export function BloomShell({ app, children }: { app: BloomAppId; children: ReactNode }) {
   const router = useRouter();
   const path = router.pathname;
+  const config = BLOOM_APPS[app];
+  const NAV = config.nav;
+  const hrefs = NAV.map((n) => n.href);
   const { isLoggedIn, isLoading } = useSubscription();
 
   return (
@@ -53,8 +57,8 @@ export function IncomeShell({ children }: { children: ReactNode }) {
 
       <header className="sticky top-0 z-50 border-b border-[var(--bloom-line)] bg-[var(--bloom-page)]/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-6 px-4 sm:px-6">
-          <Link href="/income" aria-label="Bloom Income home">
-            <IncomeWordmark />
+          <Link href={config.home} aria-label={`${config.name} home`}>
+            <BloomWordmark app={app} />
           </Link>
           <nav aria-label="Main" className="hidden md:block">
             <ul className="flex items-center gap-1">
@@ -62,10 +66,10 @@ export function IncomeShell({ children }: { children: ReactNode }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    aria-current={isActive(path, item.href) ? "page" : undefined}
+                    aria-current={isActive(path, item.href, hrefs) ? "page" : undefined}
                     className={cn(
                       "rounded-lg px-3 py-2 text-[15px] font-semibold text-[var(--bloom-quiet)] hover:text-[var(--bloom-ink)]",
-                      isActive(path, item.href) && "text-[var(--bloom-plum)]",
+                      isActive(path, item.href, hrefs) && "text-[var(--bloom-plum)]",
                     )}
                   >
                     {item.label}
@@ -77,11 +81,11 @@ export function IncomeShell({ children }: { children: ReactNode }) {
           <div className="ml-auto flex items-center gap-2">
             {!isLoading && !isLoggedIn && (
               <>
-                <Link href={INCOME_SIGN_IN} className="hidden rounded-lg px-3 py-2 text-[15px] font-semibold text-[var(--bloom-ink)] sm:inline-block">
+                <Link href={signInHref(app)} className="hidden rounded-lg px-3 py-2 text-[15px] font-semibold text-[var(--bloom-ink)] sm:inline-block">
                   Sign in
                 </Link>
                 <Link
-                  href={INCOME_SIGN_UP}
+                  href={signUpHref(app)}
                   className="inline-flex h-10 items-center rounded-lg bg-[var(--bloom-plum)] px-4 text-[15px] font-semibold text-white hover:brightness-90"
                 >
                   Join free
@@ -101,10 +105,10 @@ export function IncomeShell({ children }: { children: ReactNode }) {
               <li key={item.href} className="shrink-0">
                 <Link
                   href={item.href}
-                  aria-current={isActive(path, item.href) ? "page" : undefined}
+                  aria-current={isActive(path, item.href, hrefs) ? "page" : undefined}
                   className={cn(
                     "block rounded-lg px-3 py-1.5 text-[15px] font-semibold text-[var(--bloom-quiet)]",
-                    isActive(path, item.href) && "bg-[var(--bloom-lilac)] text-[var(--bloom-plum)]",
+                    isActive(path, item.href, hrefs) && "bg-[var(--bloom-lilac)] text-[var(--bloom-plum)]",
                   )}
                 >
                   {item.label}
@@ -122,7 +126,7 @@ export function IncomeShell({ children }: { children: ReactNode }) {
       <footer className="border-t border-[var(--bloom-line)]">
         <div className="mx-auto flex max-w-[1120px] flex-col gap-4 px-4 py-8 text-[15px] text-[var(--bloom-quiet)] sm:px-6 md:flex-row md:items-center md:justify-between">
           <p>
-            Bloom Income is part of the{" "}
+            {config.name} is part of the{" "}
             <a href={MAIN_ORIGIN} className="font-semibold text-[var(--bloom-plum)] hover:underline">
               She Blooms Wealth
             </a>{" "}
@@ -137,7 +141,7 @@ export function IncomeShell({ children }: { children: ReactNode }) {
           </ul>
         </div>
         <p className="mx-auto max-w-[1120px] px-4 pb-8 text-[13px] leading-[18px] text-[var(--bloom-quiet)] sm:px-6">
-          Bloom Income is for education. What you earn depends on your own work, and no amount of income is promised.
+          {config.footnote}
         </p>
       </footer>
     </div>

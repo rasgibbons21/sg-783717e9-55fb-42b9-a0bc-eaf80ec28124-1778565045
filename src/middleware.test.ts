@@ -40,6 +40,16 @@ describe("Bloom Income", () => {
     expect(response.headers.get("set-cookie")).toContain("sbw_app=income");
   });
 
+  it("shows the Bloom Money front page at money.shebloomswealth.app", () => {
+    const response = middleware(request("money.shebloomswealth.app", "/"));
+    expect(response.headers.get("x-middleware-rewrite")).toContain("/money");
+  });
+
+  it("keeps the budget on Bloom Money and sends trading back to the main site", () => {
+    expect(middleware(request("money.shebloomswealth.app", "/budget")).headers.get("location")).toBeNull();
+    expect(middleware(request("money.shebloomswealth.app", "/practice")).headers.get("location")).toBe("https://shebloomswealth.app/practice");
+  });
+
   it("leaves the main site alone without the cookie", () => {
     const response = middleware(request("sbw-preview.vercel.app", "/budget"));
     expect(response.headers.get("location")).toBeNull();

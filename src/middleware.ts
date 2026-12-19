@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { APP_COOKIE, INCOME_HOME, MAIN_ORIGIN, appForRequest, incomeAllows, isIncomeHost } from "@/lib/apps";
+import { APP_COOKIE, BLOOM_APPS, MAIN_ORIGIN, appAllows, appForRequest, bloomAppForHost } from "@/lib/apps";
 
 export function middleware(req: NextRequest) {
   const host = req.headers.get("host") ?? "";
@@ -12,36 +12,38 @@ export function middleware(req: NextRequest) {
   const url = req.nextUrl.clone();
   const path = url.pathname;
 
-  // A preview browser switches apps with ?app=income or ?app=main.
+  // A preview browser switches apps with ?app=income, ?app=money or ?app=main.
   const choice = url.searchParams.get("app");
-  if (choice === "income" || choice === "main") {
+  if (choice === "income" || choice === "money" || choice === "main") {
     url.searchParams.delete("app");
-    if (choice === "income") url.pathname = "/";
+    url.pathname = "/";
     const res = NextResponse.redirect(url);
-    if (choice === "income") res.cookies.set(APP_COOKIE, "income", { path: "/", sameSite: "lax" });
-    else res.cookies.delete(APP_COOKIE);
+    if (choice === "main") res.cookies.delete(APP_COOKIE);
+    else res.cookies.set(APP_COOKIE, choice, { path: "/", sameSite: "lax" });
     return res;
   }
 
-  if (appForRequest(host, req.cookies.get(APP_COOKIE)?.value) !== "income") return NextResponse.next();
+  const app = appForRequest(host, req.cookies.get(APP_COOKIE)?.value);
+  if (app === "main") return NextResponse.next();
 
   // Files, API routes and Next's own assets are shared by every app.
   if (path.startsWith("/api/") || path.startsWith("/_next/") || /\.[a-z0-9]+$/i.test(path)) return NextResponse.next();
 
   if (path === "/") {
-    url.pathname = INCOME_HOME;
+    url.pathname = BLOOM_APPS[app].home;
     return NextResponse.rewrite(url);
   }
 
-  if (incomeAllows(path)) return NextResponse.next();
+  if (appAllows(app, path)) return NextResponse.next();
 
-  // Pages that belong to the main academy: send real visitors there, and preview visitors back home.
-  if (isIncomeHost(host)) return NextResponse.redirect(`${MAIN_ORIGIN}${path}${url.search}`, 307);
+  // Pages that belong to another part of the academy: send real visitors to the main site, preview visitors home.
+  if (bloomAppForHost(host)) return NextResponse.redirect(`${MAIN_ORIGIN}${path}${url.search}`, 307);
   url.pathname = "/";
   url.search = "";
   return NextResponse.redirect(url, 307);
 }
 
+// The root is listed on its own: with language routing on, the catch-all pattern can miss "/".
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/", "/((?!_next/static|_next/image|favicon.ico).*)"],
 };

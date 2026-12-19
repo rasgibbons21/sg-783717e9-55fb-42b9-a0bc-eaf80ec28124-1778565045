@@ -10,7 +10,8 @@ import { SignUpBanner } from "./SignUpBanner";
 import { AppShell } from "./AppShell";
 import { LanguagePicker } from "./LanguagePicker";
 import { T, useT } from "@/i18n";
-import { IncomeShell } from "@/components/income/IncomeShell";
+import { BloomShell } from "@/components/bloom/BloomShell";
+import { appForPath } from "@/lib/apps";
 import { useAppId } from "@/lib/useAppId";
 
 /** Legal pages stay in English, so a translated visit says which version applies. */
@@ -37,11 +38,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("fmp-rate-limit", handleRateLimit);
   }, [toast]);
 
-  // Bloom Income: its own pages always, and shared pages (Ask Pansy, account, legal) when opened inside it.
-  if (router.pathname.startsWith("/income") || appId === "income") {
+  // A Bloom app's own pages always use its frame; shared pages (Ask Pansy, account, legal) do inside the app.
+  const bloomApp = appForPath(router.pathname) ?? (appId === "main" ? null : appId);
+  if (bloomApp) {
     return (
       <>
-        <IncomeShell>{children}</IncomeShell>
+        <BloomShell app={bloomApp}>{children}</BloomShell>
         <Toaster />
       </>
     );
