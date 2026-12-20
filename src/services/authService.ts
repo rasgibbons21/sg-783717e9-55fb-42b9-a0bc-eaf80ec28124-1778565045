@@ -3,6 +3,7 @@
 import { supabase } from "@/integrations/supabase/client";
 
 import type { User, Session } from "@supabase/supabase-js";
+import { authCallbackUrl } from "@/lib/authRedirect";
 
 export interface AuthUser {
   id: string;
@@ -187,7 +188,8 @@ export const authService = {
         password,
         options: {
           data: { full_name: fullName },
-          emailRedirectTo: 'https://shebloomswealth.app/auth/callback'
+          // Back to the app she signed up in (shebloomswealth.app, income. or money.).
+          emailRedirectTo: authCallbackUrl(typeof window === 'undefined' ? null : window.location.origin)
         }
       });
 

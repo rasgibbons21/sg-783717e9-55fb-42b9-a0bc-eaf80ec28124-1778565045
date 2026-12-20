@@ -122,7 +122,7 @@ export function InstallPrompt() {
   return (
     <>
       {/* Install Prompt Banner */}
-      <div className="fixed bottom-20 left-0 right-0 z-50 p-4 animate-in slide-in-from-bottom-5">
+      <div data-install-prompt className="fixed bottom-20 left-0 right-0 z-50 p-4 animate-in slide-in-from-bottom-5">
         <Card className="relative bg-card border-accent/30 shadow-2xl rounded-2xl overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10 opacity-50"></div>
           <div className="relative p-5">

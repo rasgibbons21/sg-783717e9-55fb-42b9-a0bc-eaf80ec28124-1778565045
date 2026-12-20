@@ -14,6 +14,10 @@ import { postAuthPath } from "@/lib/postAuthPath";
 import { rememberGoalPick } from "@/lib/journey/goalPick";
 import { friendlyAuthError, isValidEmail, passwordChecks, passwordOk } from "@/lib/authChecks";
 import { T, useT } from "@/i18n";
+import { authCallbackUrl, rememberReturnTo } from "@/lib/authRedirect";
+import { useAppId } from "@/lib/useAppId";
+import { BLOOM_APPS } from "@/lib/apps";
+import { BloomWordmark } from "@/components/bloom/BloomShell";
 
 type Mode = "signup" | "login";
 
@@ -34,6 +38,8 @@ export default function SignUpPage() {
   const router = useRouter();
   const { t } = useT();
   const returnTo = typeof router.query.returnTo === "string" ? router.query.returnTo : null;
+  const linkFailed = router.query.linkFailed === "1";
+  const appId = useAppId();
 
   const [mode, setMode] = useState<Mode>("signup");
   const [name, setName] = useState("");
@@ -77,6 +83,7 @@ export default function SignUpPage() {
     setSubmitting(true);
     try {
       if (mode === "signup") {
+        rememberReturnTo(returnTo);
         const { user, error: signUpError } = await authService.signUp(email.trim(), password, name.trim());
         if (signUpError || !user) {
           setError(friendlyAuthError(signUpError?.message, "signup"));
@@ -117,10 +124,16 @@ export default function SignUpPage() {
       />
       <div className="relative min-h-screen overflow-hidden bg-background px-4 py-8">
         <main className="relative mx-auto flex max-w-md flex-col">
-          <Link href="/" className="mb-8 flex items-center gap-2 self-start">
-            <BloomMark size={36} />
-            <span className="font-serif text-2xl font-semibold text-foreground"><T>She Blooms Wealth</T></span>
-          </Link>
+          {appId === "main" ? (
+            <Link href="/" className="mb-8 flex items-center gap-2 self-start">
+              <BloomMark size={36} />
+              <span className="font-serif text-2xl font-semibold text-foreground"><T>She Blooms Wealth</T></span>
+            </Link>
+          ) : (
+            <Link href="/" aria-label={`${BLOOM_APPS[appId].name} home`} className="mb-8 self-start">
+              <BloomWordmark app={appId} />
+            </Link>
+          )}
 
           {checkEmail ? (
             <section className="rounded-3xl bg-card p-6 text-center shadow-[var(--bloom-shadow)]">
@@ -135,7 +148,7 @@ export default function SignUpPage() {
                 disabled={resent !== "idle"}
                 onClick={async () => {
                   setResent("sending");
-                  await supabase.auth.resend({ type: "signup", email: email.trim() });
+                  await supabase.auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: authCallbackUrl(window.location.origin) } });
                   setResent("sent");
                 }}
                 className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-primary px-5 text-sm font-semibold text-primary disabled:opacity-60"
@@ -165,6 +178,11 @@ export default function SignUpPage() {
                   </div>
                   <PansyPose pose="welcome" width={118} priority className="-mb-1 shrink-0" />
                 </section>
+              )}
+              {mode === "login" && linkFailed && (
+                <p role="status" className="mb-4 rounded-2xl bg-accent px-4 py-3 text-sm text-foreground">
+                  <T>We couldn&apos;t finish signing you in from that link, often because it opened in a different browser. If you just confirmed your email, it&apos;s done: sign in below.</T>
+                </p>
               )}
               <section className="rounded-3xl bg-card p-6 shadow-[var(--bloom-shadow)]">
                 <h1 className="text-3xl font-semibold leading-tight text-foreground">

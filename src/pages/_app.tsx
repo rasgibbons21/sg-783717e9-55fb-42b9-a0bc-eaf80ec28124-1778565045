@@ -3,6 +3,7 @@ import type { AppProps } from "next/app";
 import { Toaster } from "@/components/ui/toaster";
 import { useEffect } from "react";
 import { InstallPrompt } from "@/components/InstallPrompt";
+import { ReviewPrompt } from "@/components/ReviewPrompt";
 import { SubscriptionProvider } from "@/contexts/SubscriptionContext";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Analytics } from "@vercel/analytics/react";
@@ -25,6 +26,7 @@ export default function App({ Component, pageProps, i18n }: AppProps & { i18n?: 
         </SubscriptionProvider>
         <Toaster />
         <InstallPrompt />
+        <ReviewPrompt />
       </I18nProvider>
     </>
   );

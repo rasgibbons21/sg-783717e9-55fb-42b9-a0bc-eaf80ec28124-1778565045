@@ -1,185 +1,118 @@
-import { useState, useEffect } from 'react';
-import { X, Star } from 'lucide-react';
-import { T } from "@/i18n";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/router";
+import { X } from "lucide-react";
+import { useT } from "@/i18n";
+import {
+  PLAY_REVIEWS_URL,
+  markDone,
+  markShown,
+  parseReviewState,
+  plainPath,
+  recordVisit,
+  shouldShowReview,
+  type ReviewState,
+} from "@/lib/reviewPrompt";
 
-interface ReviewPromptProps {
-  onClose: () => void;
-  trigger?: string;
+const KEY = "sbw.reviewPrompt.v1";
+/** The old card's key: someone it already asked in the last 60 days isn't asked again straight away. */
+const OLD_KEY = "bloom-review-prompted";
+/** Seconds on a page before the card slides up, so it never lands on someone mid-tap. */
+const DELAY_MS = 25_000;
+
+function load(): ReviewState {
+  const raw = window.localStorage.getItem(KEY);
+  if (raw) return parseReviewState(raw);
+  const old = Number(window.localStorage.getItem(OLD_KEY)) || 0;
+  return old ? { ...parseReviewState(null), lastShown: old, shown: 1 } : parseReviewState(null);
+}
+function save(s: ReviewState) {
+  window.localStorage.setItem(KEY, JSON.stringify(s));
 }
 
-const STORAGE_KEY = 'bloom-review-prompted';
-const REVIEW_URL_IOS = 'https://apps.apple.com/app/id6742758994?action=write-review';
-const REVIEW_URL_ANDROID = 'https://play.google.com/store/apps/details?id=app.shebloomswealth.mobile';
-const REVIEW_URL_WEB = 'https://shebloomswealth.app';
-
-function getReviewUrl() {
-  if (typeof navigator === 'undefined') return REVIEW_URL_WEB;
-  const ua = navigator.userAgent.toLowerCase();
-  if (/iphone|ipad|ipod/.test(ua)) return REVIEW_URL_IOS;
-  if (/android/.test(ua)) return REVIEW_URL_ANDROID;
-  return REVIEW_URL_WEB;
-}
-
-export function ReviewPrompt({ onClose, trigger }: ReviewPromptProps) {
-  const [rating, setRating] = useState(0);
-  const [step, setStep] = useState<'rate' | 'thanks' | 'feedback'>('rate');
-
-  const handleRate = (stars: number) => {
-    setRating(stars);
-    try { localStorage.setItem(STORAGE_KEY, Date.now().toString()); } catch {}
-    if (stars >= 4) {
-      setStep('thanks');
-    } else {
-      setStep('feedback');
-    }
-  };
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(58,28,58,0.45)' }}>
-      <div
-        className="w-full max-w-sm rounded-2xl p-6 relative"
-        style={{
-          background: 'var(--bloom-paper)',
-          border: '1px solid rgba(87,13,57,0.2)',
-          boxShadow: '0 20px 60px rgba(58,28,58,0.25)',
-        }}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center"
-          style={{ background: 'rgba(58,28,58,0.06)' }}
-        >
-          <X className="w-4 h-4" style={{ color: 'rgba(58,28,58,0.5)' }} />
-        </button>
-
-        {step === 'rate' && (
-          <div className="text-center">
-            <div style={{ fontSize: 48 }} className="mb-3">&#127800;</div>
-            <h3 className="text-lg font-bold text-foreground mb-1">
-              <T>Enjoying She Blooms Wealth?</T>
-            </h3>
-            <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-              <T>{trigger
-                ? `Nice work completing ${trigger}! How are you enjoying the app so far?`
-                : 'Your feedback helps other women find She Blooms Wealth. How would you rate us?'}</T>
-            </p>
-
-            <div className="flex justify-center gap-2 mb-4">
-              {[1, 2, 3, 4, 5].map((s) => (
-                <button
-                  key={s}
-                  onClick={() => handleRate(s)}
-                  className="transition-transform hover:scale-125 active:scale-90"
-                >
-                  <Star
-                    className="w-10 h-10"
-                    fill={s <= rating ? '#570D39' : 'none'}
-                    stroke={s <= rating ? '#570D39' : 'rgba(58,28,58,0.25)'}
-                    strokeWidth={1.5}
-                  />
-                </button>
-              ))}
-            </div>
-
-            <button
-              onClick={onClose}
-              className="text-xs text-muted-foreground"
-            >
-              <T>Not now</T>
-            </button>
-          </div>
-        )}
-
-        {step === 'thanks' && (
-          <div className="text-center">
-            <div style={{ fontSize: 48 }} className="mb-3">&#128150;</div>
-            <h3 className="text-lg font-bold text-foreground mb-1">
-              <T>Thank you!</T>
-            </h3>
-            <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-              <T>Would you mind leaving a quick review? It helps so much — other women find She Blooms Wealth because of reviews like yours.</T>
-            </p>
-            <a
-              href={getReviewUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={onClose}
-              className="inline-block px-8 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
-              style={{ background: '#570D39', color: '#FFFFFF' }}
-            >
-              <T>Leave a Review</T>
-            </a>
-            <button
-              onClick={onClose}
-              className="block mx-auto mt-3 text-xs text-muted-foreground"
-            >
-              <T>Maybe later</T>
-            </button>
-          </div>
-        )}
-
-        {step === 'feedback' && (
-          <div className="text-center">
-            <div style={{ fontSize: 48 }} className="mb-3">&#128172;</div>
-            <h3 className="text-lg font-bold text-foreground mb-1">
-              <T>We hear you</T>
-            </h3>
-            <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-              <T>We&apos;re always improving She Blooms Wealth. Thanks for your honest feedback — it helps us build a better app for you.</T>
-            </p>
-            <button
-              onClick={onClose}
-              className="px-8 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
-              style={{ background: 'rgba(87,13,57,0.15)', color: '#570D39', border: '1px solid rgba(87,13,57,0.3)' }}
-            >
-              <T>Got it</T>
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-export function shouldShowReviewPrompt(completedCount: number): boolean {
-  const milestones = [5, 10, 20];
-  if (!milestones.includes(completedCount)) return false;
-  try {
-    const last = localStorage.getItem(STORAGE_KEY);
-    if (last) {
-      const daysSince = (Date.now() - Number(last)) / 86400000;
-      if (daysSince < 30) return false;
-    }
-  } catch {}
-  return true;
-}
-
-const VISIT_KEY = 'bloom_visit_count';
-const VISIT_THRESHOLD = 8;
-
-export function useAutoReviewPrompt(): { show: boolean; dismiss: () => void } {
-  const [show, setShow] = useState(false);
+/**
+ * A small card at the bottom of the screen asking Android members who keep coming back to review
+ * She Blooms Wealth on Google Play. The same ask for everyone, honest reviews either way, no reward.
+ * Mounted once in _app, so it works the same on shebloomswealth.app and in every Bloom app.
+ */
+export function ReviewPrompt() {
+  const { t } = useT();
+  const { asPath } = useRouter();
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // Preview deployments only: ?showReview=1 opens the card at once, so it can be checked on any device.
+    if (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" && /[?&]showReview=1/.test(asPath)) {
+      setOpen(true);
+      return;
+    }
+    let state: ReviewState;
     try {
-      const prompted = localStorage.getItem(STORAGE_KEY);
-      if (prompted) {
-        const daysSince = (Date.now() - Number(prompted)) / 86400000;
-        if (daysSince < 60) return;
+      state = recordVisit(load(), new Date().toISOString().slice(0, 10));
+      save(state);
+    } catch {
+      return; // Storage blocked: we can't keep it rare, so we don't ask.
+    }
+    if (!shouldShowReview(state, Date.now(), plainPath(asPath), navigator.userAgent)) return;
+    const timer = window.setTimeout(() => {
+      // Another dialog or the install banner is open: wait for the next visit.
+      if (document.querySelector('[role="dialog"], [role="alertdialog"], dialog[open], [data-install-prompt]')) return;
+      try {
+        save(markShown(load(), Date.now()));
+      } catch {
+        return;
       }
-      const visits = Number(localStorage.getItem(VISIT_KEY) || '0') + 1;
-      localStorage.setItem(VISIT_KEY, String(visits));
-      if (visits >= VISIT_THRESHOLD) {
-        const timer = setTimeout(() => setShow(true), 4000);
-        return () => clearTimeout(timer);
-      }
-    } catch {}
-  }, []);
+      setOpen(true);
+    }, DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [asPath]);
 
-  const dismiss = () => {
-    setShow(false);
-    try { localStorage.setItem(STORAGE_KEY, Date.now().toString()); } catch {}
-  };
-
-  return { show, dismiss };
+  if (!open) return null;
+  return (
+    <aside
+      aria-label={t("Review She Blooms Wealth on Google Play")}
+      className="fixed inset-x-3 bottom-20 z-[60] mx-auto max-w-md rounded-2xl border border-border bg-card p-4 text-foreground shadow-2xl lg:bottom-5"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="font-semibold">{t("Got a minute for a review?")}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t("Reviews on Google Play help other women find She Blooms Wealth. Tell people what you honestly think, good or bad.")}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label={t("Close")}
+          className="-m-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <a
+          href={PLAY_REVIEWS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
+          onClick={() => {
+            try {
+              save(markDone(load()));
+            } catch {
+              // Nothing to remember it in; the 60-day gap still applies from markShown.
+            }
+            setOpen(false);
+          }}
+        >
+          {t("Write a review")}
+        </a>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="inline-flex h-11 items-center rounded-full border border-border px-5 text-sm font-semibold text-foreground"
+        >
+          {t("Not now")}
+        </button>
+      </div>
+    </aside>
+  );
 }

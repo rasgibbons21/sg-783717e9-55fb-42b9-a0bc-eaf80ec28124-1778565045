@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { supabase } from "@/integrations/supabase/client";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { postAuthPath } from "@/lib/postAuthPath";
+import { takeReturnTo } from "@/lib/authRedirect";
 
 export default function AuthCallback() {
   const router = useRouter();
@@ -13,7 +14,7 @@ export default function AuthCallback() {
       if (!profile?.onboarding_complete) {
         await supabase.from("profiles").update({ onboarding_complete: true }).eq("id", userId);
       }
-      router.push(postAuthPath(profile));
+      router.push(postAuthPath(profile, takeReturnTo()));
     };
 
     const handleCallback = async () => {
@@ -32,7 +33,12 @@ export default function AuthCallback() {
       if (!code) return router.push("/");
 
       const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-      if (error || !data.session) return router.push("/?error=confirmation_failed");
+      if (error || !data.session) {
+        if (isRecovery) return router.push("/?error=confirmation_failed");
+        // Usually the link was opened in another browser or app than the one she signed up in.
+        // Her email is confirmed by then, so a plain sign-in finishes the job.
+        return router.push("/onboarding?mode=login&linkFailed=1");
+      }
       if (isRecovery) return router.push("/reset-password");
       return goToLearning(data.session.user.id);
     };

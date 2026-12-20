@@ -9,7 +9,6 @@ import { BloomIcon } from "@/components/brand/BloomIcon";
 import { PansyAvatar } from "@/components/journey/JourneyBits";
 import { NotificationBell } from "@/components/home/NotificationBell";
 import { RiskNote } from "@/components/RiskNote";
-import { ReviewPrompt, useAutoReviewPrompt } from "@/components/ReviewPrompt";
 import { cn } from "@/lib/utils";
 import { LanguagePicker } from "@/components/LanguagePicker";
 import { T } from "@/i18n";
@@ -25,13 +24,10 @@ const haptic = (ms = 8) => {
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const path = router.pathname;
-  const reviewPrompt = useAutoReviewPrompt();
   const isTopLevel = [...TAB_ITEMS, ...HEADER_ITEMS].some((item) => item.href === path) || path === "/work-from-home";
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      {reviewPrompt.show && path === "/home" && <ReviewPrompt onClose={reviewPrompt.dismiss} />}
-
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-5xl items-center gap-2 px-4">
           {!isTopLevel && (
