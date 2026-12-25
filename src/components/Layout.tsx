@@ -7,6 +7,7 @@ import { useSubscription } from "@/contexts/SubscriptionContext";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { RiskNote } from "@/components/RiskNote";
 import { SignUpBanner } from "./SignUpBanner";
+import { SignInGate } from "./SignInGate";
 import { AppShell } from "./AppShell";
 import { LanguagePicker } from "./LanguagePicker";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,7 @@ import { T, useT } from "@/i18n";
 import { BloomShell } from "@/components/bloom/BloomShell";
 import { appForPath } from "@/lib/apps";
 import { useAppId } from "@/lib/useAppId";
+import { needsAccount } from "@/lib/signInGate";
 
 /** Legal pages stay in English, so a translated visit says which version applies. */
 const LEGAL_PAGES = ["/privacy", "/terms", "/disclaimer", "/refund-policy", "/delete-account"];
@@ -39,12 +41,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("fmp-rate-limit", handleRateLimit);
   }, [toast]);
 
+  const signedOut = !isLoading && !isLoggedIn;
+  const gated = signedOut && needsAccount(router.pathname);
+  const page = gated ? <SignInGate /> : children;
+
   // A Bloom app's own pages always use its frame; shared pages (Ask Pansy, account, legal) do inside the app.
   const bloomApp = appForPath(router.pathname) ?? (appId === "main" ? null : appId);
   if (bloomApp) {
     return (
       <>
-        <BloomShell app={bloomApp}>{children}</BloomShell>
+        <BloomShell app={bloomApp}>{page}</BloomShell>
         <Toaster />
       </>
     );
@@ -54,8 +60,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return (
       <>
         <AppShell>
-          {!isLoading && !isLoggedIn && <SignUpBanner />}
-          {children}
+          {signedOut && !gated && <SignUpBanner />}
+          {page}
         </AppShell>
         <Toaster />
       </>

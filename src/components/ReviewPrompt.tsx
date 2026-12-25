@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { X } from "lucide-react";
+import { BloomMark } from "@/components/brand/BloomMark";
 import { useT } from "@/i18n";
 import {
   PLAY_REVIEWS_URL,
@@ -54,8 +55,8 @@ export function ReviewPrompt() {
     }
     if (!shouldShowReview(state, Date.now(), plainPath(asPath), navigator.userAgent)) return;
     const timer = window.setTimeout(() => {
-      // Another dialog or the install banner is open: wait for the next visit.
-      if (document.querySelector('[role="dialog"], [role="alertdialog"], dialog[open], [data-install-prompt]')) return;
+      // Another dialog, the install banner or the sign-in step is open: wait for the next visit.
+      if (document.querySelector('[role="dialog"], [role="alertdialog"], dialog[open], [data-install-prompt], [data-sign-in-gate]')) return;
       try {
         save(markShown(load(), Date.now()));
       } catch {
@@ -70,12 +71,15 @@ export function ReviewPrompt() {
   return (
     <aside
       aria-label={t("Review She Blooms Wealth on Google Play")}
-      className="fixed inset-x-3 bottom-20 z-[60] mx-auto max-w-md rounded-2xl border border-border bg-card p-4 text-foreground shadow-2xl lg:bottom-5"
+      className="fixed inset-x-3 bottom-24 z-[60] mx-auto max-w-md rounded-3xl border border-border bg-card p-5 text-foreground shadow-2xl motion-safe:animate-in motion-safe:slide-in-from-bottom-4 lg:bottom-5"
     >
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="font-semibold">{t("Got a minute for a review?")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">
+      <div className="flex items-start gap-4">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--tile-lavender)]" aria-hidden>
+          <BloomMark size={36} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-serif text-xl font-semibold leading-tight">{t("Got a minute for a review?")}</p>
+          <p className="mt-1.5 text-sm text-muted-foreground">
             {t("Reviews on Google Play help other women find She Blooms Wealth. Tell people what you honestly think, good or bad.")}
           </p>
         </div>
@@ -88,12 +92,12 @@ export function ReviewPrompt() {
           <X className="h-4 w-4" />
         </button>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-4 grid grid-cols-2 gap-2">
         <a
           href={PLAY_REVIEWS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-4 text-center text-sm font-semibold text-primary-foreground"
           onClick={() => {
             try {
               save(markDone(load()));
@@ -108,7 +112,7 @@ export function ReviewPrompt() {
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="inline-flex h-11 items-center rounded-full border border-border px-5 text-sm font-semibold text-foreground"
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-border px-4 text-center text-sm font-semibold text-foreground"
         >
           {t("Not now")}
         </button>

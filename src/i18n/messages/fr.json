@@ -1341,5 +1341,10 @@
 "No bank login": "Aucun accès à votre banque",
 "Nothing to pay": "Rien à payer",
 "Practice uses pretend money, and Pansy never asks you to deposit.": "L'entraînement utilise de l'argent fictif et Pansy ne vous demande jamais de déposer de fonds.",
-"We never ask for bank passwords, card numbers or brokerage logins.": "Nous ne demandons jamais de mots de passe bancaires, de numéros de carte ni d'accès de courtage."
+"We never ask for bank passwords, card numbers or brokerage logins.": "Nous ne demandons jamais de mots de passe bancaires, de numéros de carte ni d'accès de courtage.",
+"Sign in to get started": "Connectez-vous pour commencer",
+"Your account is free. It keeps your plan, your progress and your budget together, on any phone you sign in on.": "Votre compte est gratuit. Il garde votre plan, vos progrès et votre budget au même endroit, sur chaque téléphone où vous vous connectez.",
+"Create a free account": "Créer un compte gratuit",
+"I already have an account": "J'ai déjà un compte",
+"No card needed. We never ask for a bank login.": "Aucune carte requise. Nous ne demandons jamais vos accès bancaires."
 }
