@@ -12,28 +12,32 @@ Direction: a bright, cool page where the brand plum does the talking and green a
 is earned. Plain grotesk type, no serif display, no cream. The hero of each app is the app itself
 (Bloom Income opens on the first finder question), not a picture of it.
 
-## Color
+## Color ("Bold Bloom", Dec 25 2026)
+
+The whole She Blooms Wealth family (main site, Bloom Money, Bloom Income) now shares one bold look:
+white page, deep jade for structure, coral for the loud call to action, sunshine for wins.
+Token names are kept from the older plum look so pages did not need rewriting: `--bloom-plum` holds jade.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--bloom-page` | #F7F6FA | Page background |
+| `--bloom-page` | #F7F8F6 | Page background |
 | `--bloom-surface` | #FFFFFF | Panels, rows, inputs |
-| `--bloom-ink` | #1C1426 | Headings and body text (16.6:1 on page) |
-| `--bloom-quiet` | #5E5668 | Secondary text (6.5:1 on page) |
-| `--bloom-line` | #E4E0EA | Borders and dividers |
-| `--bloom-plum` | #5A1446 | Primary: buttons, links, selected states (white text 12.9:1) |
-| `--bloom-lilac` | #EEE6F4 | The one tinted block per page (hero panel, selected chip fill) |
-| `--bloom-earned` | #1F7A4D | Money earned, done ticks, success (5.3:1 on white) |
+| `--bloom-ink` | #10211C | Headings and body text |
+| `--bloom-quiet` | #4A5752 | Secondary text |
+| `--bloom-line` | #E1E6E3 | Borders and dividers |
+| `--bloom-plum` | #0E5A4A | Jade. Buttons, links, selected states (white text 8:1) |
+| `--bloom-lilac` | #D6F5E3 | The tinted block (mint in Bloom Money, #FFE3DB coral tint in Bloom Income) |
+| `--bloom-coral` | #FF6B4A | `.bloom-cta`: the main call to action, always with ink text (5.6:1) |
+| `--bloom-sun` | #FFD24D | Wins, streaks, highlights, with ink text |
+| `--bloom-earned` | #1F7A4D | Money earned, done ticks, success |
 | `--bloom-error` | #B3362F | Errors |
 
-No gradients, no glass, no second accent. Dark mode: not offered yet.
+No gradients, no glass. Dark mode: not offered yet.
 
 ## Typography
 
-- Headings: Bricolage Grotesque, 600, letter-spacing -0.02em.
-- Body and UI: Figtree, 400 and 600.
-- Scale (px / line height): 13/18 small print, 15/22 UI, 17/28 body, 20/28 lead, 24/30 h3, 32/38 h2, 44/48 h1 mobile, 60/62 h1 desktop.
-- Body lines stay under 70 characters. Sentence case everywhere. No all-caps labels, no eyebrows above every heading.
+- Headings: Bricolage Grotesque, 800, letter-spacing -0.025em.
+- Body and UI: Inter, 400, 600 and 700.
 
 ## Spacing and layout
 

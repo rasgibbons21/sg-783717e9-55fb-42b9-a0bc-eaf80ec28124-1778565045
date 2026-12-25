@@ -21,7 +21,7 @@ export default function BrokerGuide() {
           <Link href="/brokers" className="inline-flex items-center gap-1 text-sm font-semibold">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to brokers
           </Link>
-          <button onClick={() => window.print()} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#570D39] px-5 text-sm font-semibold text-white">
+          <button onClick={() => window.print()} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0E5A4A] px-5 text-sm font-semibold text-white">
             <Printer className="h-4 w-4" aria-hidden="true" /> Save as PDF
           </button>
         </div>

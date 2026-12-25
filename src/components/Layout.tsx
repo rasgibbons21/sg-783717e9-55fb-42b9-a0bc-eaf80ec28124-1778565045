@@ -84,7 +84,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {!isLoading && (
               <Link
                 href={isLoggedIn ? "/home" : "/onboarding"}
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-primary px-3 text-sm font-semibold sm:px-4 text-primary-foreground transition-transform active:scale-95"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bloom-cta px-3 text-sm font-bold sm:px-4 transition-transform active:scale-95"
               >
                 <T>{isLoggedIn ? "Open the app" : "Start free"}</T>
               </Link>

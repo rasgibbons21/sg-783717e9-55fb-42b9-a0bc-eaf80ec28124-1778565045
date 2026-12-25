@@ -1,7 +1,7 @@
 import type { Chart } from "@/lib/calculators/engine";
 
-const COLORS = ["var(--bloom-plum, #5b0e3c)", "var(--bloom-sage, #7fa685)", "var(--bloom-gold, #d9a441)"];
-const BAR_COLORS = ["#c78fd6", "#7fa685", "#e9b949", "#e8a598", "#8cb8d9", "#5b0e3c"];
+const COLORS = ["var(--bloom-plum, #0E5A4A)", "var(--bloom-sage, #7fa685)", "var(--bloom-gold, #d9a441)"];
+const BAR_COLORS = ["#FF6B4A", "#7fa685", "#e9b949", "#e8a598", "#8cb8d9", "#0E5A4A"];
 
 function shortNumber(n: number, unit: Chart["unit"], currency: string) {
   if (unit === "count") return String(Math.round(n));

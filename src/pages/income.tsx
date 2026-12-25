@@ -118,7 +118,7 @@ export default function BloomIncomeHome() {
             </fieldset>
             <button
               type="submit"
-              className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-lg bg-[var(--bloom-plum)] px-5 text-[17px] font-semibold text-white hover:brightness-90 sm:w-auto"
+              className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bloom-cta px-6 text-[17px] font-bold sm:w-auto"
             >
               {skills.length ? "Next question" : "Skip and start the finder"}
             </button>
@@ -152,7 +152,7 @@ export default function BloomIncomeHome() {
               </dl>
               <Link
                 href={`/income-academy/${flagship.slug}/${flagship.lessons[0].slug}`}
-                className="mt-8 inline-flex h-12 items-center rounded-lg bg-[var(--bloom-plum)] px-5 text-[17px] font-semibold text-white hover:brightness-90"
+                className="mt-8 inline-flex h-12 items-center rounded-full bloom-cta px-6 text-[17px] font-bold"
               >
                 Start lesson 1
               </Link>

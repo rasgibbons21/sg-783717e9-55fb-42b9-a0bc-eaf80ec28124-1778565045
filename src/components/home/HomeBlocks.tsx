@@ -12,10 +12,10 @@ export function AskPansyBanner() {
       className="relative flex min-h-[168px] items-center overflow-hidden rounded-3xl bg-primary p-5 text-primary-foreground shadow-[var(--bloom-shadow)] transition-transform active:scale-[0.99] sm:p-6"
     >
       <svg aria-hidden viewBox="0 0 200 200" className="pointer-events-none absolute -left-8 -top-10 h-40 w-40 opacity-[0.16]">
-        <path d="M100 190 C96 140 104 90 100 20" stroke="#FADDE1" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M100 190 C96 140 104 90 100 20" stroke="#D6F5E3" strokeWidth="4" fill="none" strokeLinecap="round" />
         <path
           d="M100 120 C70 104 52 112 44 128 C64 138 86 134 100 120Z M100 86 C130 70 148 78 156 94 C136 104 114 100 100 86Z M100 52 C78 38 64 44 58 58 C74 66 90 64 100 52Z"
-          fill="#FADDE1"
+          fill="#D6F5E3"
         />
       </svg>
       <svg aria-hidden viewBox="0 0 60 60" className="pointer-events-none absolute bottom-4 left-[52%] h-10 w-10 opacity-30">

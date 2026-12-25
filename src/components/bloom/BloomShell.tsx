@@ -7,7 +7,7 @@ import { BLOOM_APPS, MAIN_ORIGIN, signInHref, signUpHref, type BloomAppId } from
 import { cn } from "@/lib/utils";
 
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Figtree:wght@400;600&display=swap";
+  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600;700&display=swap";
 
 function isActive(path: string, href: string, all: string[]) {
   if (path === href) return true;
@@ -17,7 +17,7 @@ function isActive(path: string, href: string, all: string[]) {
   return owners.length > 0 && owners.sort((a, b) => b.length - a.length)[0] === href;
 }
 
-/** Each Bloom app's mark: a plum tile with its own line, then the name. */
+/** Each Bloom app's mark: a jade tile with its own line, then the name. */
 const GLYPHS: Record<BloomAppId, string> = {
   income: "M7 19h5v-4h4v-4h5",
   money: "M7 9h14M7 14h10M7 19h6",
@@ -45,12 +45,12 @@ export function BloomShell({ app, children }: { app: BloomAppId; children: React
   const { isLoggedIn, isLoading } = useSubscription();
 
   return (
-    <div className="theme-bloom flex min-h-screen flex-col">
+    <div className={cn("theme-bloom flex min-h-screen flex-col", `app-${app}`)}>
       <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={FONTS} />
-        <meta name="theme-color" content="#F7F6FA" />
+        <meta name="theme-color" content="#F7F8F6" />
       </Head>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
         Skip to content
@@ -87,7 +87,7 @@ export function BloomShell({ app, children }: { app: BloomAppId; children: React
                 </Link>
                 <Link
                   href={signUpHref(app)}
-                  className="inline-flex h-10 items-center whitespace-nowrap rounded-lg bg-[var(--bloom-plum)] px-4 text-[15px] font-semibold text-white hover:brightness-90"
+                  className="inline-flex h-10 items-center whitespace-nowrap rounded-full bloom-cta px-5 text-[15px] font-bold"
                 >
                   Join free
                 </Link>

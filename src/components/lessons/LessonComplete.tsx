@@ -39,7 +39,7 @@ export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props)
       particleCount: 60,
       spread: 70,
       origin: { y: 0.45 },
-      colors: ["#570D39", "#F3EEE4", "#8FA088", "#D9B8AE"],
+      colors: ["#0E5A4A", "#F3EEE4", "#8FA088", "#D9B8AE"],
       scalar: 0.85,
     });
   }, []);

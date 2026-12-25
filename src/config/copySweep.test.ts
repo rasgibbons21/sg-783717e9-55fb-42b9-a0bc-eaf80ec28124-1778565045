@@ -96,25 +96,25 @@ describe("theme", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("defines the cream and plum tokens", () => {
+  it("defines the Bold Bloom tokens", () => {
     const css = fs.readFileSync("src/styles/globals.css", "utf8");
     for (const token of [
-      "--bloom-ivory: #FFF9F5;",
+      "--bloom-ivory: #F7F8F6;",
       "--bloom-paper: #FFFFFF;",
-      "--bloom-ink: #321329;",
-      "--bloom-plum: #570D39;",
-      "--bloom-sage: #3E7B4E;",
+      "--bloom-ink: #10211C;",
+      "--bloom-plum: #0E5A4A;",
+      "--bloom-sage: #1F7A4D;",
       "--bloom-alert: #C2413B;",
-      "--tile-pink: #FADDE1;",
+      "--tile-pink: #FFE3DB;",
     ]) {
       expect(css).toContain(token);
     }
   });
 
-  it("sets the cream theme colour", () => {
+  it("sets the light theme colour", () => {
     const manifest = JSON.parse(fs.readFileSync("public/manifest.json", "utf8"));
-    expect(manifest.theme_color).toBe("#FFF9F5");
-    expect(manifest.background_color).toBe("#FFF9F5");
+    expect(manifest.theme_color).toBe("#F7F8F6");
+    expect(manifest.background_color).toBe("#F7F8F6");
     expect(fs.readFileSync("public/sw.js", "utf8")).toContain("bloom-v6");
   });
 });

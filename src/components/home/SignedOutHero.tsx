@@ -136,14 +136,14 @@ export function SignedOutHero() {
               <motion.span whileTap={{ scale: 0.97 }} className="inline-block">
                 <Link
                   href="/onboarding"
-                  className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary px-8 text-lg font-semibold text-primary-foreground sm:w-auto"
+                  className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bloom-cta px-8 text-lg font-bold sm:w-auto"
                 >
                   <T>Start My Free Journey</T> <ArrowRight className="h-5 w-5" />
                 </Link>
               </motion.span>
               <a
                 href="#how-it-works"
-                className="inline-flex h-14 items-center justify-center rounded-full border-2 border-primary px-7 text-lg font-semibold text-primary"
+                className="inline-flex h-14 items-center justify-center rounded-full border-2 border-foreground px-7 text-lg font-bold text-foreground"
               >
                 <T>Explore How It Works</T>
               </a>

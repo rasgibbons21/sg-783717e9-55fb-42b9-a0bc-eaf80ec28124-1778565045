@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -15,73 +15,77 @@
     color-scheme: light;
     --radius: 1.25rem;
 
-    /* She Blooms Wealth brand (Dec 13 2026 upgrade): warm ivory, deep plum, pastel blocks, muted gold. */
-    --bloom-ivory: #FFF9F5;
+    /* She Blooms Wealth brand (Dec 25 2026 "Bold Bloom"): white, deep jade, coral and sunshine.
+       The token names are kept from the older look; plum now holds jade, blush holds coral. */
+    --bloom-ivory: #F7F8F6;
     --bloom-paper: #FFFFFF;
-    --bloom-paper-raised: #FFFDFB;
-    --bloom-ink: #321329;
-    --bloom-plum: #570D39;
-    --bloom-burgundy: #681943;
-    --bloom-soft-plum: #805174;
-    --bloom-muted: #745F6D;
-    --bloom-rule: rgba(50, 19, 41, 0.09);
-    --bloom-sage: #3E7B4E;
-    --bloom-sage-text: #2F6B3F;
-    --bloom-sage-soft: rgba(62, 123, 78, 0.12);
-    --bloom-blush: #E8A0B4;
-    --bloom-blush-pink: #FADDE1;
+    --bloom-paper-raised: #FFFFFF;
+    --bloom-ink: #10211C;
+    --bloom-plum: #0E5A4A;
+    --bloom-burgundy: #0B4A3D;
+    --bloom-soft-plum: #2F6B5C;
+    --bloom-muted: #4A5752;
+    --bloom-rule: rgba(16, 33, 28, 0.1);
+    --bloom-sage: #1F7A4D;
+    --bloom-sage-text: #1A6B43;
+    --bloom-sage-soft: rgba(31, 122, 77, 0.12);
+    --bloom-blush: #FF6B4A;
+    --bloom-blush-pink: #FFE3DB;
     --bloom-alert: #C2413B;
     --bloom-alert-soft: rgba(194, 65, 59, 0.10);
-    --bloom-blush-text: #A3302B;
-    --bloom-blush-soft: rgba(232, 160, 180, 0.22);
-    --bloom-gold: #E9B34C;
-    --bloom-shadow: 0 1px 2px rgba(50, 19, 41, 0.04), 0 8px 24px -10px rgba(50, 19, 41, 0.12);
-    --bloom-shadow-lift: 0 2px 4px rgba(50, 19, 41, 0.06), 0 18px 40px -14px rgba(50, 19, 41, 0.2);
+    --bloom-blush-text: #B3362F;
+    --bloom-blush-soft: rgba(255, 107, 74, 0.16);
+    --bloom-gold: #FFD24D;
+    --bloom-coral: #FF6B4A;
+    --bloom-sun: #FFD24D;
+    --bloom-mint: #D6F5E3;
+    --bloom-shadow: 0 1px 2px rgba(16, 33, 28, 0.04), 0 8px 24px -10px rgba(16, 33, 28, 0.12);
+    --bloom-shadow-lift: 0 2px 4px rgba(16, 33, 28, 0.06), 0 18px 40px -14px rgba(16, 33, 28, 0.2);
 
-    /* Pastel block colours. */
-    --tile-pink: #FADDE1;
-    --tile-mint: #E1EFDA;
-    --tile-butter: #FFF0C9;
-    --tile-lavender: #EBDCF7;
-    --tile-peach: #FFE2D7;
-    --tile-sky: #DCEAF6;
+    /* Block colours. */
+    --tile-pink: #FFE3DB;
+    --tile-mint: #D6F5E3;
+    --tile-butter: #FFF2C2;
+    --tile-lavender: #E3F0EC;
+    --tile-peach: #FFE8DF;
+    --tile-sky: #E0EEF7;
 
-    --background: 24 100% 98%;
-    --foreground: 317 45% 14%;
+    --background: 90 11% 97%;
+    --foreground: 163 35% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 317 45% 14%;
+    --card-foreground: 163 35% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 317 45% 14%;
+    --popover-foreground: 163 35% 10%;
 
-    --primary: 324 74% 20%;
+    --primary: 168 73% 20%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 352 74% 92%;
-    --secondary-foreground: 317 45% 14%;
+    --secondary: 145 63% 90%;
+    --secondary-foreground: 163 35% 10%;
 
-    --muted: 340 40% 94%;
-    --muted-foreground: 320 10% 41%;
+    --muted: 100 9% 95%;
+    --muted-foreground: 157 8% 32%;
 
-    --accent: 324 74% 20% / 0.08;
-    --accent-foreground: 317 45% 14%;
+    --accent: 168 73% 20% / 0.08;
+    --accent-foreground: 163 35% 10%;
 
-    --rose: 343 61% 77%;
-    --rose-foreground: 317 45% 14%;
+    --rose: 11 100% 65%;
+    --rose-foreground: 163 35% 10%;
 
     --destructive: 3 53% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 317 45% 14% / 0.1;
-    --input: 340 40% 94%;
-    --ring: 324 74% 20%;
+    --border: 163 35% 10% / 0.1;
+    --input: 100 9% 93%;
+    --ring: 168 73% 20%;
 
-    --chart-1: 136 33% 36%;
-    --chart-2: 324 74% 20%;
-    --chart-3: 3 53% 50%;
-    --chart-4: 320 10% 41%;
-    --chart-5: 39 79% 61%;
+    --chart-1: 150 59% 30%;
+    --chart-2: 168 73% 20%;
+    --chart-3: 11 100% 65%;
+    --chart-4: 157 8% 32%;
+    --chart-5: 44 100% 65%;
 
     /* Legacy tokens, remapped by role */
     --r-bg: var(--bloom-ivory);
@@ -106,19 +110,19 @@
     @apply border-border;
   }
   h1, h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.025em;
   }
   h3 {
-    font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
   body {
     @apply bg-background text-foreground;
     background-color: var(--bloom-ivory);
-    font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -263,48 +267,50 @@
 
 /* Bloom apps (Bloom Income first). Tokens and roles are in DESIGN.md at the project root. */
 .theme-bloom {
-  --bloom-page: #F7F6FA;
+  --bloom-page: #F7F8F6;
   --bloom-surface: #FFFFFF;
-  --bloom-ink: #1C1426;
-  --bloom-quiet: #5E5668;
-  --bloom-line: #E4E0EA;
-  --bloom-plum: #5A1446;
-  --bloom-lilac: #EEE6F4;
+  --bloom-ink: #10211C;
+  --bloom-quiet: #4A5752;
+  --bloom-line: #E1E6E3;
+  --bloom-plum: #0E5A4A;
+  --bloom-lilac: #D6F5E3;
   --bloom-earned: #1F7A4D;
   --bloom-error: #B3362F;
+  --bloom-coral: #FF6B4A;
+  --bloom-sun: #FFD24D;
 
   /* Remap the shared tokens so existing Income Academy pages take the new look. */
-  --radius: 0.875rem;
-  --background: 260 25% 97%;
-  --foreground: 272 31% 11%;
+  --radius: 1rem;
+  --background: 90 11% 97%;
+  --foreground: 163 35% 10%;
   --card: 0 0% 100%;
-  --card-foreground: 272 31% 11%;
+  --card-foreground: 163 35% 10%;
   --popover: 0 0% 100%;
-  --popover-foreground: 272 31% 11%;
-  --primary: 317 64% 22%;
+  --popover-foreground: 163 35% 10%;
+  --primary: 168 73% 20%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 275 38% 93%;
-  --secondary-foreground: 272 31% 11%;
-  --muted: 264 20% 94%;
-  --muted-foreground: 273 9% 37%;
-  --accent: 275 38% 93%;
-  --accent-foreground: 272 31% 11%;
-  --border: 266 18% 90%;
-  --input: 266 18% 90%;
-  --ring: 317 64% 22%;
+  --secondary: 145 63% 90%;
+  --secondary-foreground: 163 35% 10%;
+  --muted: 100 9% 95%;
+  --muted-foreground: 157 8% 32%;
+  --accent: 145 63% 90%;
+  --accent-foreground: 163 35% 10%;
+  --border: 150 9% 89%;
+  --input: 150 9% 89%;
+  --ring: 168 73% 20%;
   --destructive: 3 58% 44%;
   --bloom-shadow: none;
   --bloom-shadow-lift: none;
-  --tile-pink: #F4EAF1;
-  --tile-mint: #E6F2EC;
-  --tile-butter: #F6F0DF;
-  --tile-lavender: #EEE6F4;
-  --tile-peach: #F6EBE4;
-  --tile-sky: #E6EEF6;
+  --tile-pink: #FFE3DB;
+  --tile-mint: #D6F5E3;
+  --tile-butter: #FFF2C2;
+  --tile-lavender: #E3F0EC;
+  --tile-peach: #FFE8DF;
+  --tile-sky: #E0EEF7;
 
   background-color: var(--bloom-page);
   color: var(--bloom-ink);
-  font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 17px;
   line-height: 1.65;
 }
@@ -312,9 +318,21 @@
 .theme-bloom h2,
 .theme-bloom h3,
 .theme-bloom .font-serif {
-  font-family: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+/* Bloom Income leans coral, Bloom Money leans jade. */
+.theme-bloom.app-income {
+  --bloom-lilac: #FFE3DB;
+}
+/* The loud call to action: coral with dark ink text (5.6:1). */
+.bloom-cta {
+  background-color: #FF6B4A;
+  color: #10211C;
+}
+.bloom-cta:hover {
+  background-color: #F25536;
 }
 .theme-bloom :focus-visible {
   outline: 2px solid var(--bloom-plum);

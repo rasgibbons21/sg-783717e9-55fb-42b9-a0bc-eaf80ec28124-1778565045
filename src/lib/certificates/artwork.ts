@@ -4,7 +4,7 @@ export const PAGE = { width: 297, height: 210 };
 
 export const CERT_COLOURS = {
   ivory: "#FBF7EF",
-  plum: "#570D39",
+  plum: "#0E5A4A",
   gold: "#C4A574",
   sage: "#8FA088",
   blush: "#D9B8AE",
