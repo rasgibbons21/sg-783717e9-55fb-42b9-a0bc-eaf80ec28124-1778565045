@@ -1,5 +1,6 @@
 import type { Bill as DeviceBill } from "@/lib/moneyTools";
 import { billSummary, dueDateThisMonth } from "@/lib/moneyTools";
+import { CATEGORY_LABEL, NOTHING_TODAY, type Category, type Entry } from "@/lib/budget/types";
 import type { Answers, HelpTopic } from "@/lib/journey/stages";
 
 /**
@@ -312,6 +313,27 @@ export function overviewCards(input: OverviewInput): OverviewCard[] {
       emptyAction: "Work it out",
     },
   ];
+}
+
+export interface CategorySpend {
+  key: string;
+  label: string;
+  amountCents: number;
+}
+
+/** Her spending added up by category, biggest first. Anything past `limit` is grouped as "Everything else". */
+export function spendingByCategory(expenses: Pick<Entry, "category" | "amountCents">[], limit = 4): CategorySpend[] {
+  const totals = new Map<string, number>();
+  for (const e of expenses) {
+    if (e.category === NOTHING_TODAY || e.amountCents <= 0) continue;
+    totals.set(e.category, (totals.get(e.category) ?? 0) + e.amountCents);
+  }
+  const all = [...totals]
+    .map(([key, amountCents]) => ({ key, label: CATEGORY_LABEL[key as Category] ?? key, amountCents }))
+    .sort((a, b) => b.amountCents - a.amountCents);
+  if (all.length <= limit + 1) return all;
+  const rest = all.slice(limit).reduce((s, c) => s + c.amountCents, 0);
+  return [...all.slice(0, limit), { key: "rest", label: "Everything else", amountCents: rest }];
 }
 
 export function ordinal(n: number): string {

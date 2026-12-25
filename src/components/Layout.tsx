@@ -9,6 +9,7 @@ import { RiskNote } from "@/components/RiskNote";
 import { SignUpBanner } from "./SignUpBanner";
 import { AppShell } from "./AppShell";
 import { LanguagePicker } from "./LanguagePicker";
+import { cn } from "@/lib/utils";
 import { T, useT } from "@/i18n";
 import { BloomShell } from "@/components/bloom/BloomShell";
 import { appForPath } from "@/lib/apps";
@@ -76,7 +77,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {!isLoading && !isLoggedIn && (
               <Link
                 href="/onboarding?mode=login"
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-full px-2 text-sm font-semibold text-foreground sm:px-3"
+                // Longer words in other languages don't fit beside the button on a phone; the front page repeats this link below.
+                className={cn(
+                  "h-10 items-center whitespace-nowrap rounded-full px-2 text-sm font-semibold text-foreground sm:px-3",
+                  locale === "en" ? "inline-flex" : "hidden min-[480px]:inline-flex",
+                )}
               >
                 <T>Sign in</T>
               </Link>

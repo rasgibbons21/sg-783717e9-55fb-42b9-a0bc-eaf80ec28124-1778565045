@@ -64,3 +64,21 @@ No gradients, no glass. Dark mode: not offered yet.
 
 - Icons: lucide, 1.75 stroke, 20px, ink or plum. No emoji as icons.
 - Pansy's photo is the only person image, used small beside her words. No stock photos.
+
+## Home screens (fintech pattern, Dec 25 2026)
+
+From the fintech design guide Ras chose (qubstudio.com/blog/fintech-app-design). The same order is used in
+She Blooms Wealth, the CinderVault Toolkit and the Academy's My Desk; each keeps its own brand colours.
+
+1. One panel in the brand colour answers one question with one large number. For She Blooms Wealth that is
+   "Left to spend until payday" (`MoneyPanel`). Three supporting figures sit under it.
+2. Four quick actions for the things people come back to do.
+3. One next step, with one button.
+4. A simple bar view of where the money or time went. Bars start at zero and carry their values.
+5. Everything else as compact rows or a small icon launcher, never a wall of large tiles.
+
+- A figure is never invented. With no data, the panel says what it will show and how long set-up takes.
+- Example numbers always carry the word "Example".
+- What we ask for, and never ask for, is stated on the front page before sign-up.
+- Labels are sentence case. No small capitals above headings.
+- Coral stays reserved for the one main action on a screen.

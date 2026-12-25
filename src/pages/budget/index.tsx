@@ -98,6 +98,14 @@ function BudgetHome() {
     target?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [plan]);
 
+  // Home's quick actions open the form straight away: /budget?add=expense or ?add=saving.
+  const { add } = router.query;
+  useEffect(() => {
+    if (!plan || (add !== "expense" && add !== "saving")) return;
+    setSheet({ open: true, kind: add, editing: null });
+    router.replace(`/budget${preview}`, undefined, { shallow: true });
+  }, [plan, add, router, preview]);
+
   useEffect(() => {
     if (!budget.loading && !budget.error && !plan) router.replace(`/budget/setup${preview}`);
   }, [budget.loading, budget.error, plan, router, preview]);

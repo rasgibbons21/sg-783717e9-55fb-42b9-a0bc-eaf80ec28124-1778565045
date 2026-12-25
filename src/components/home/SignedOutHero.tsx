@@ -3,7 +3,7 @@ import { PansyPose } from "@/components/brand/PansyPose";
 import type { PansyPoseName } from "@/config/pansyPoses";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, ChevronDown, LineChart, PiggyBank, Receipt, ShieldCheck, Target, Trophy } from "lucide-react";
+import { ArrowRight, BookOpen, Check, ChevronDown, LineChart, LockKeyhole, PiggyBank, Receipt, ShieldCheck, Target, Trophy, Wallet } from "lucide-react";
 import { Botanical } from "@/components/brand/Botanical";
 import { BloomFlower } from "@/components/journey/JourneyBits";
 import { StageIcon, type IllustrationName } from "@/components/journey/StageIcon";
@@ -11,6 +11,7 @@ import { rememberGoalPick, type GoalPick } from "@/lib/journey/goalPick";
 import { STAGES } from "@/lib/journey/stages";
 import { BudgetDemo } from "./BudgetDemo";
 import { HeroPreview } from "./HeroPreview";
+import { MoneyPanel } from "./MoneyPanel";
 import { IncomeAcademyPromo } from "@/components/income-academy/IncomeAcademyPromo";
 import { T } from "@/i18n";
 
@@ -60,6 +61,13 @@ const TOOLS = [
   { icon: ShieldCheck, title: "Debt payoff planner", body: "See how long each method takes.", href: "/tools/debt-payoff" },
 ];
 
+// These repeat promises made in the FAQ and privacy pages.
+const PROMISES = [
+  { icon: LockKeyhole, title: "No bank login", body: "We never ask for bank passwords, card numbers or brokerage logins." },
+  { icon: Wallet, title: "Nothing to pay", body: "Every lesson, tool and stage is free." },
+  { icon: BookOpen, title: "Education, not advice", body: "Practice uses pretend money, and Pansy never asks you to deposit." },
+];
+
 const FAQ = [
   {
     q: "Is She Blooms Wealth really free?",
@@ -90,13 +98,14 @@ const FAQ = [
 // Content is always visible; it only drifts up a little as it scrolls in, so screenshots, crawlers and slow phones still see everything.
 const fade = { initial: { y: 14 }, whileInView: { y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.45 } };
 
-function SectionTitle({ eyebrow, title, body, pose }: { eyebrow?: string; title: string; body?: string; pose?: PansyPoseName }) {
+function SectionTitle({ title, body, pose, className = "max-w-5xl" }: { title: string; body?: string; pose?: PansyPoseName; className?: string }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
-      {pose && <PansyPose pose={pose} width={110} decorative className="mx-auto mb-2" />}
-      {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground"><T>{eyebrow}</T></p>}
-      <h2 className="mt-2 text-3xl leading-tight text-foreground md:text-4xl"><T>{title}</T></h2>
-      {body && <p className="mt-3 text-base leading-relaxed text-muted-foreground"><T>{body}</T></p>}
+    <div className={`mx-auto flex items-end justify-between gap-4 ${className}`}>
+      <div className="max-w-2xl">
+        <h2 className="text-3xl leading-tight text-foreground md:text-4xl"><T>{title}</T></h2>
+        {body && <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg"><T>{body}</T></p>}
+      </div>
+      {pose && <PansyPose pose={pose} width={100} decorative className="hidden shrink-0 sm:block" />}
     </div>
   );
 }
@@ -107,76 +116,78 @@ export function SignedOutHero() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden px-4 pb-14 pt-10 md:pt-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(70% 50% at 70% 20%, rgba(250,221,225,0.7), transparent 72%)" }}
-        />
-        <Botanical variant="corner" className="pointer-events-none absolute -left-14 top-40 h-64 w-52 rotate-180 opacity-40" />
-        <div className="relative mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2">
-          <div className="text-center md:text-left">
-            <p className="bloom-rise text-xs font-semibold uppercase tracking-[0.22em] text-[var(--bloom-soft-plum)]">
-              <T>Your money. Your confidence. Your future.</T>
-            </p>
-            <h1 className="bloom-rise-soft mt-4 text-5xl leading-[1.05] text-foreground md:text-6xl" style={{ animationDelay: "120ms" }}>
+      {/* Hero: the promise, one action, and the app itself with example numbers */}
+      <section className="overflow-hidden px-4 pb-14 pt-8 md:pb-20 md:pt-16">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1.05fr_1fr] md:gap-14">
+          <div>
+            <h1 className="text-5xl leading-[1.02] text-foreground md:text-7xl">
               <T>It&apos;s Your Time to Bloom.</T>
             </h1>
-            <p className="bloom-rise mt-5 text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "240ms" }}>
-              <T>From managing your first budget to understanding the stock market, Pansy will guide you through every stage of your financial journey.</T>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
+              <T>Know what you can spend today, save a little at a time and learn to invest, with Pansy beside you.</T>
             </p>
-            <p className="bloom-rise mt-3 text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "300ms" }}>
-              <T>Learn at your own pace, celebrate small victories and build financial confidence one step at a time.</T>
-            </p>
-            <div
-              className="bloom-rise mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start"
-              style={{ animationDelay: "420ms" }}
+            <Link
+              href="/onboarding"
+              className="bloom-cta mt-7 inline-flex h-14 w-full items-center justify-center rounded-xl px-8 text-lg font-bold sm:w-auto"
             >
-              <motion.span whileTap={{ scale: 0.97 }} className="inline-block">
-                <Link
-                  href="/onboarding"
-                  className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bloom-cta px-8 text-lg font-bold sm:w-auto"
-                >
-                  <T>Start My Free Journey</T> <ArrowRight className="h-5 w-5" />
-                </Link>
-              </motion.span>
-              <a
-                href="#how-it-works"
-                className="inline-flex h-14 items-center justify-center rounded-full border-2 border-foreground px-7 text-lg font-bold text-foreground"
-              >
-                <T>Explore How It Works</T>
-              </a>
-            </div>
-            <p className="mt-4 text-sm font-medium text-muted-foreground"><T>100% Free • No Credit Card Required • Beginner Friendly</T></p>
-            <p className="mt-2 text-sm text-muted-foreground">
+              <T>Start My Free Journey</T>
+            </Link>
+            <p className="mt-3 text-sm font-medium text-muted-foreground"><T>100% Free • No Credit Card Required • Beginner Friendly</T></p>
+            <p className="mt-4 text-base text-muted-foreground">
               <T>Already a member?</T><T>{" "}</T>
-              <Link href="/onboarding?mode=login" className="font-semibold text-foreground underline underline-offset-2">
+              <Link href="/onboarding?mode=login" className="font-semibold text-primary underline underline-offset-4">
                 <T>Sign in</T>
               </Link>
             </p>
           </div>
-          <div className="relative mx-auto w-full max-w-sm">
-            <div aria-hidden className="absolute inset-x-6 bottom-0 top-10 rounded-[40%_40%_2rem_2rem] bg-[var(--tile-pink)]" />
-            <Botanical variant="corner" className="pointer-events-none absolute -right-8 -top-2 h-48 w-40 opacity-70" />
-            <Botanical variant="bloom" className="pointer-events-none absolute -left-2 bottom-10 h-24 w-20 opacity-80" />
-            <PansyPose pose="welcome" width={300} priority className="relative mx-auto max-w-[80%]" />
+          <div className="relative mx-auto w-full max-w-md">
+            <Botanical variant="corner" className="pointer-events-none absolute -right-6 -top-2 h-44 w-36 opacity-60" />
+            <PansyPose pose="welcome" width={210} priority className="relative ml-auto mr-6 block max-w-[52%]" />
+            <div className="relative -mt-8">
+              <MoneyPanel
+                example
+                headingId="example-money"
+                amount="$164"
+                detail={<T values={{ amount: "$23", days: 7 }}>{"About {amount} a day for the next {days} days."}</T>}
+                spentPct={59}
+                spentLabel={<T values={{ amount: "$236" }}>{"{amount} spent since your last payday"}</T>}
+                figures={[
+                  { key: "savings", label: "Savings", value: "$480", action: "Start saving" },
+                  { key: "bills", label: "Bills left this month", value: "$210", action: "Add bills" },
+                  { key: "debt", label: "Debt left to pay", value: "$1,350", action: "Add debts" },
+                ]}
+              />
+            </div>
           </div>
         </div>
+      </section>
+
+      {/* What we ask for and what we never ask for, before anyone signs up */}
+      <section aria-label="Your privacy and safety" className="border-y border-border bg-card px-4 py-8">
+        <ul className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+          {PROMISES.map(({ icon: Icon, title, body }) => (
+            <li key={title} className="flex gap-3">
+              <Icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" strokeWidth={1.75} aria-hidden />
+              <span>
+                <strong className="block text-base text-foreground"><T>{title}</T></strong>
+                <span className="mt-0.5 block text-base text-muted-foreground"><T>{body}</T></span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Goal cards */}
       <section className="px-4 py-12">
         <SectionTitle
-          eyebrow="Start where you are"
           title="What would you like to work on?"
           body="Pick a goal to see what it includes. You can choose it when you sign up."
         />
-        <div className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-2">
+        <div className="mx-auto mt-8 grid max-w-5xl gap-3 sm:grid-cols-2">
           {GOALS.map((g) => {
             const open = openGoal === g.id;
             return (
-              <motion.div key={g.id} {...fade} className="rounded-3xl p-4 shadow-[var(--bloom-shadow)]" style={{ background: g.bg }}>
+              <motion.div key={g.id} {...fade} className="rounded-3xl p-4 border border-border" style={{ background: g.bg }}>
                 <button
                   type="button"
                   onClick={() => setOpenGoal(open ? null : g.id)}
@@ -217,14 +228,13 @@ export function SignedOutHero() {
       <section className="px-4 py-12">
         <motion.div
           {...fade}
-          className="mx-auto grid max-w-4xl items-center gap-6 rounded-[2rem] bg-card p-6 shadow-[var(--bloom-shadow)] md:grid-cols-[1fr_1.2fr] md:p-8"
+          className="mx-auto grid max-w-5xl items-center gap-6 rounded-[2rem] bg-card border border-border p-6 md:grid-cols-[1fr_1.2fr] md:p-8"
         >
           <div className="flex justify-center rounded-3xl bg-[var(--tile-lavender)] px-4 pt-6">
             <PansyPose pose="presenting" width={280} className="max-w-full" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground"><T>Meet Pansy</T></p>
-            <h2 className="mt-2 text-3xl leading-tight text-foreground"><T>Your AI money companion</T></h2>
+            <h2 className="text-3xl leading-tight text-foreground"><T>Your AI money companion</T></h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
               <T>Pansy explains money in plain words, suggests your next small step and cheers you on. Ask her anything, from &quot;how do I start a budget?&quot; to &quot;what is an ETF?&quot;</T>
             </p>
@@ -239,36 +249,26 @@ export function SignedOutHero() {
       <section id="how-it-works" className="scroll-mt-20 px-4 py-12">
         <SectionTitle
           pose="explaining"
-          eyebrow="How it works"
           title="Seven stages, one small step at a time"
           body="Answer seven quick questions and Pansy suggests where to start. Every stage stays open, so you can explore any of them."
         />
-        <ol className="relative mx-auto mt-8 max-w-xl space-y-3 pl-7">
-          <span aria-hidden className="absolute bottom-6 left-[10px] top-6 w-[3px] rounded-full bg-[#B9D8B0]" />
+        <ol className="mx-auto mt-8 grid max-w-5xl overflow-hidden rounded-3xl border border-border bg-card px-5 md:grid-cols-2 md:gap-x-10">
           {STAGES.map((s) => (
-            <motion.li key={s.id} {...fade} className="relative">
-              <span aria-hidden className="absolute -left-7 top-6 h-6 w-6 rounded-full border-[3px] border-[#B9D8B0] bg-card" />
-              <div
-                className={`flex items-center gap-3 rounded-3xl p-3 ${s.dark ? "text-white" : "text-foreground"}`}
-                style={{ background: s.bg }}
-              >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-card">
-                  <StageIcon name={s.icon} size={36} />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wide opacity-75"><T>Stage</T> <T>{s.number}</T></p>
-                  <p className="font-serif text-lg font-semibold leading-tight"><T>{s.title}</T></p>
-                  <p className="text-sm opacity-80"><T>{s.theme}</T></p>
-                </div>
+            <li key={s.id} className="-mb-px flex items-center gap-4 border-b border-border py-4">
+              <StageIcon name={s.icon} size={40} />
+              <div className="min-w-0 flex-1">
+                <p className="font-bold leading-tight text-foreground"><T>{s.title}</T></p>
+                <p className="mt-0.5 text-sm text-muted-foreground"><T>{s.theme}</T></p>
               </div>
-            </motion.li>
+              <span className="font-serif text-xl font-extrabold tabular-nums text-primary" aria-hidden>{s.number}</span>
+            </li>
           ))}
         </ol>
       </section>
 
       {/* Interactive demos */}
       <section className="px-4 py-12">
-        <SectionTitle eyebrow="Try it now" title="Learn by doing" body="Two quick examples of how lessons and tools feel inside the app." />
+        <SectionTitle title="Learn by doing" body="Two quick examples of how lessons and tools feel inside the app." />
         <div className="mx-auto mt-8 grid max-w-5xl gap-8 lg:grid-cols-2">
           <BudgetDemo />
           <HeroPreview />
@@ -277,24 +277,23 @@ export function SignedOutHero() {
 
       {/* Budget and savings tools */}
       <section className="px-4 py-12">
-        <SectionTitle eyebrow="Budget and savings" title="Simple tools for everyday money" />
-        <div className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-2">
+        <SectionTitle title="Simple tools for everyday money" />
+        <ul className="mx-auto mt-8 max-w-5xl divide-y divide-border rounded-3xl border border-border bg-card px-5">
           {TOOLS.map(({ icon: Icon, title, body, href }) => (
-            <Link
-              key={title}
-              href={href}
-              className="flex items-start gap-3 rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)] transition hover:-translate-y-0.5"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--tile-mint)]">
-                <Icon className="h-5 w-5 text-primary" />
-              </span>
-              <span>
-                <span className="block text-lg font-semibold text-foreground"><T>{title}</T></span>
-                <span className="block text-sm text-muted-foreground"><T>{body}</T></span>
-              </span>
-            </Link>
+            <li key={title}>
+              <Link href={href} className="flex items-center gap-4 py-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary">
+                  <Icon className="h-5 w-5 text-primary" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-foreground"><T>{title}</T></span>
+                  <span className="block text-sm text-muted-foreground"><T>{body}</T></span>
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0 text-primary" aria-hidden />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Income Academy */}
@@ -304,7 +303,7 @@ export function SignedOutHero() {
 
       {/* Investing, trading and practice */}
       <section className="px-4 py-12">
-        <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
           <motion.div {...fade} className="rounded-3xl bg-[var(--tile-lavender)] p-6">
             <LineChart className="h-6 w-6 text-primary" />
             <h2 className="mt-3 text-2xl text-foreground"><T>Investing and trading education</T></h2>
@@ -324,7 +323,7 @@ export function SignedOutHero() {
 
       {/* Garden and achievements */}
       <section className="px-4 py-12">
-        <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
           <motion.div {...fade} className="flex items-center gap-4 rounded-3xl bg-[var(--tile-peach)] p-6">
             <BloomFlower fraction={0.55} size={96} />
             <div>
@@ -349,12 +348,12 @@ export function SignedOutHero() {
 
       {/* FAQ */}
       <section className="px-4 py-12">
-        <SectionTitle eyebrow="Questions" title="Good to know" pose="thinking" />
-        <div className="mx-auto mt-6 max-w-2xl space-y-2">
+        <SectionTitle title="Good to know" pose="thinking" />
+        <div className="mx-auto mt-6 max-w-5xl space-y-2">
           {FAQ.map((f, i) => {
             const open = openFaq === i;
             return (
-              <div key={f.q} className="rounded-2xl bg-card shadow-[var(--bloom-shadow)]">
+              <div key={f.q} className="rounded-2xl bg-card border border-border">
                 <button
                   type="button"
                   onClick={() => setOpenFaq(open ? null : i)}
@@ -364,7 +363,7 @@ export function SignedOutHero() {
                   <span className="flex-1 font-semibold text-foreground"><T>{f.q}</T></span>
                   <ChevronDown className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
                 </button>
-                {open && <p className="px-4 pb-4 text-base leading-relaxed text-muted-foreground"><T>{f.a}</T></p>}
+                {open && <p className="max-w-3xl px-4 pb-4 text-base leading-relaxed text-muted-foreground"><T>{f.a}</T></p>}
               </div>
             );
           })}
@@ -373,7 +372,7 @@ export function SignedOutHero() {
 
       {/* Final call to action */}
       <section className="px-4 py-14">
-        <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[2rem] bg-primary px-6 py-10 text-center text-primary-foreground">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-primary px-6 py-10 text-center text-primary-foreground">
           <Botanical variant="corner" className="pointer-events-none absolute -right-8 -top-4 h-48 w-40 opacity-30" />
           <PansyPose pose="encouraging" width={120} className="mx-auto" />
           <h2 className="mt-3 text-3xl leading-tight md:text-4xl"><T>Your first small step takes five minutes</T></h2>
@@ -382,9 +381,9 @@ export function SignedOutHero() {
           </p>
           <Link
             href="/onboarding"
-            className="mt-6 inline-flex h-14 items-center gap-2 rounded-full bg-card px-8 text-lg font-semibold text-foreground"
+            className="bloom-cta mt-6 inline-flex h-14 items-center rounded-xl px-8 text-lg font-bold"
           >
-            <T>Start My Free Journey</T> <ArrowRight className="h-5 w-5" />
+            <T>Start My Free Journey</T>
           </Link>
           <p className="mt-3 text-sm opacity-80"><T>100% Free • No Credit Card Required • Beginner Friendly</T></p>
         </div>

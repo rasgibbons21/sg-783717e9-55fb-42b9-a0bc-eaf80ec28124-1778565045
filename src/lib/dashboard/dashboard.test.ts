@@ -10,6 +10,7 @@ import {
   ordinal,
   overviewCards,
   recommendedLessons,
+  spendingByCategory,
   todaysTask,
 } from "./dashboard";
 
@@ -120,5 +121,30 @@ describe("bell", () => {
     });
     expect(items.map((i) => i.id)).toEqual(["next-b", "checkin"]);
     expect(inboxItems({ today, hasAnswers: true, bills: [], next: null, challengeDone: true })).toEqual([]);
+  });
+});
+
+describe("spendingByCategory", () => {
+  it("adds up each category, biggest first, and skips nothing-today markers", () => {
+    const out = spendingByCategory([
+      { category: "transport", amountCents: 500 },
+      { category: "groceries", amountCents: 2000 },
+      { category: "transport", amountCents: 700 },
+      { category: "none", amountCents: 0 },
+      { category: "Pets", amountCents: 300 },
+    ]);
+    expect(out).toEqual([
+      { key: "groceries", label: "Groceries", amountCents: 2000 },
+      { key: "transport", label: "Transport", amountCents: 1200 },
+      { key: "Pets", label: "Pets", amountCents: 300 },
+    ]);
+  });
+
+  it("groups the long tail so the total still matches", () => {
+    const rows = [6, 5, 4, 3, 2, 1].map((n) => ({ category: `c${n}`, amountCents: n * 100 }));
+    const out = spendingByCategory(rows);
+    expect(out).toHaveLength(5);
+    expect(out[4]).toEqual({ key: "rest", label: "Everything else", amountCents: 300 });
+    expect(out.reduce((s, c) => s + c.amountCents, 0)).toBe(2100);
   });
 });
