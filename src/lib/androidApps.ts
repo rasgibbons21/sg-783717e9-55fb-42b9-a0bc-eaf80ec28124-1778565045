@@ -15,18 +15,22 @@ export interface AndroidApp {
 }
 
 export const ANDROID_APPS: Record<BloomAppId, AndroidApp> = {
-  // A new Play listing. Fill in after the app is created in Play Console.
+  // A new Play listing: Play's app signing key, then the PWABuilder upload key.
   income: {
     packageId: "app.shebloomswealth.income",
-    fingerprints: [],
+    fingerprints: [
+      "AF:BA:37:42:28:58:58:59:2A:FE:73:E8:CB:05:F3:1C:3D:1B:BC:E1:E0:3E:27:B0:84:65:48:B5:69:2C:09:DE",
+      "FB:15:EA:35:11:9A:CF:1C:03:B7:ED:E3:C4:AA:5D:BF:1B:57:38:71:B3:52:24:12:79:31:91:CB:43:60:77:DB",
+    ],
   },
   // Takes over the existing She Blooms listing, so it keeps that package and its Play signing key.
-  // Add the new upload key's fingerprint once Google accepts the upload key reset.
+  // The last fingerprint is the new PWABuilder upload key (Dec 27 upload key reset).
   money: {
     packageId: "app.shebloomswealth.mobile",
     fingerprints: [
       "9A:D1:71:E5:C7:B3:FE:B6:D0:9D:42:C5:43:98:D9:12:62:7E:81:9E:B6:14:2A:67:08:DD:B5:A8:4D:5B:75:8A",
       "C5:56:12:9B:CE:19:29:BC:6C:CD:95:9C:82:2D:E6:FD:C3:93:03:D9:45:5B:4B:1C:CC:B3:BB:E2:A2:07:88:A5",
+      "65:15:C3:DC:E4:95:4F:F4:C4:A7:25:EE:8A:D3:DA:BA:CC:AE:D9:43:96:2C:D4:55:58:A0:28:33:80:68:BD:18",
     ],
   },
 };
