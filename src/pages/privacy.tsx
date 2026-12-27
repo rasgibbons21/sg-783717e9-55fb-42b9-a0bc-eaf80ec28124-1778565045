@@ -13,7 +13,7 @@ export default function Privacy() {
         <div>
           <h1 className="mb-2 font-serif text-4xl font-bold text-primary">Privacy Policy</h1>
           <p className="text-muted-foreground">Cinder Vault Enterprise LLC</p>
-          <p className="text-sm text-muted-foreground">Last updated: May 2026</p>
+          <p className="text-sm text-muted-foreground">Last updated: December 2026</p>
         </div>
 
         <Card className="p-6">
@@ -23,6 +23,11 @@ export default function Privacy() {
               Bloom ("we", "our", "us") is operated by Cinder Vault Enterprise LLC. We are committed to protecting your personal information and your right to privacy.
             </p>
 
+            <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Which Apps This Covers</h2>
+            <p className="mb-6 text-foreground">
+              This policy covers every Bloom app from the She Blooms Wealth academy: She Blooms Wealth (shebloomswealth.app), Bloom Income (income.shebloomswealth.app) and Bloom Money (money.shebloomswealth.app), on the web and in their Google Play apps. One account works in every Bloom app, so the same information and the same rights apply in each.
+            </p>
+
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Information We Collect</h2>
             <ul className="mb-6 space-y-2 text-foreground">
               <li>Full name and email address at registration</li>
@@ -30,6 +35,9 @@ export default function Privacy() {
               <li>App usage data and browsing behavior within Bloom</li>
               <li>Device information and IP address</li>
               <li>Lesson progress, practice trades and leaderboard preferences</li>
+              <li>In Bloom Income: your side hustle finder answers, pathway progress and the plans you save</li>
+              <li>In Bloom Money: the budget, bill, debt, emergency fund and goal figures you type in</li>
+              <li>Questions you ask Pansy, so she can answer them</li>
             </ul>
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">How We Use Your Information</h2>
@@ -38,6 +46,7 @@ export default function Privacy() {
               <li>To send account confirmation and security emails from pansy@shebloomswealth.app</li>
               <li>To improve our AI analysis and recommendations</li>
               <li>To send educational content and market updates only if you opt in</li>
+              <li>To answer questions you ask Pansy: your question is sent to our AI provider to write her reply</li>
               <li>We never sell your personal data to third parties</li>
               <li>We never share your data with advertisers</li>
             </ul>
@@ -59,7 +68,7 @@ export default function Privacy() {
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Cookies</h2>
             <p className="mb-6 text-foreground">
-              We use essential cookies to keep you logged in and remember your preferences. We do not use advertising or tracking cookies.
+              We use essential cookies to keep you logged in and remember your preferences. We use Google Analytics, which sets its own cookies, to count visits and see which pages are used. We do not use advertising cookies.
             </p>
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Your Rights</h2>

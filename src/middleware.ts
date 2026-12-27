@@ -26,6 +26,16 @@ export function middleware(req: NextRequest) {
   const app = appForRequest(host, req.cookies.get(APP_COOKIE)?.value);
   if (app === "main") return NextResponse.next();
 
+  // Each app installs on its own: its own web manifest, and its own Android app link file on its subdomain.
+  if (path === "/manifest.json") {
+    url.pathname = `/apps/${app}/manifest.json`;
+    return NextResponse.rewrite(url);
+  }
+  if (path === "/.well-known/assetlinks.json" && bloomAppForHost(host)) {
+    url.pathname = "/api/assetlinks";
+    return NextResponse.rewrite(url);
+  }
+
   // Files, API routes and Next's own assets are shared by every app.
   if (path.startsWith("/api/") || path.startsWith("/_next/") || /\.[a-z0-9]+$/i.test(path)) return NextResponse.next();
 
