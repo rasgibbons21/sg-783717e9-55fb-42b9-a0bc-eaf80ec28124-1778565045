@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import { passwordResetUrl } from "@/lib/authRedirect";
 import { Mail, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { T } from "@/i18n";
 
@@ -25,7 +26,7 @@ export default function ForgotPassword() {
 
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: "https://shebloomswealth.app/reset-password",
+        redirectTo: passwordResetUrl(window.location.origin),
       });
 
       if (error) {

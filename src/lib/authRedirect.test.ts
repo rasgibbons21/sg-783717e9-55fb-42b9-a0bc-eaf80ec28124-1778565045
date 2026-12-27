@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { RETURN_TO_KEY, authCallbackUrl, rememberReturnTo, takeReturnTo } from "./authRedirect";
+import { RETURN_TO_KEY, authCallbackUrl, passwordResetUrl, rememberReturnTo, takeReturnTo } from "./authRedirect";
 
 describe("email confirmation link", () => {
   it("comes back to the app she signed up in", () => {
@@ -11,6 +11,20 @@ describe("email confirmation link", () => {
   it("uses the main site for anything else", () => {
     for (const o of [null, "http://localhost:3000", "https://sbw-playstore-abc.vercel.app", "https://shebloomswealth.app.evil.com", "http://shebloomswealth.app"]) {
       expect(authCallbackUrl(o)).toBe("https://shebloomswealth.app/auth/callback");
+    }
+  });
+});
+
+describe("password reset link", () => {
+  it("comes back to the app she asked from", () => {
+    expect(passwordResetUrl("https://shebloomswealth.app")).toBe("https://shebloomswealth.app/reset-password");
+    expect(passwordResetUrl("https://income.shebloomswealth.app")).toBe("https://income.shebloomswealth.app/reset-password");
+    expect(passwordResetUrl("https://money.shebloomswealth.app")).toBe("https://money.shebloomswealth.app/reset-password");
+  });
+
+  it("uses the main site for anything else", () => {
+    for (const o of [null, "http://localhost:3000", "https://shebloomswealth.app.evil.com", "http://money.shebloomswealth.app"]) {
+      expect(passwordResetUrl(o)).toBe("https://shebloomswealth.app/reset-password");
     }
   });
 });

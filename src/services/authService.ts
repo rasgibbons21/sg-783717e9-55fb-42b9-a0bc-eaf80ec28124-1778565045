@@ -327,7 +327,7 @@ export const authService = {
 
     try {
       const resetPromise = supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: "https://shebloomswealth.app/auth/callback?type=recovery",
+        redirectTo: `${authCallbackUrl(typeof window === 'undefined' ? null : window.location.origin)}?type=recovery`,
       });
 
       const { error } = await withTimeout(resetPromise, 10000);
