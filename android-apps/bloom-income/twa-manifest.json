@@ -1,0 +1,72 @@
+{
+  "packageId": "app.shebloomswealth.income",
+  "host": "income.shebloomswealth.app",
+  "name": "Bloom Income",
+  "launcherName": "Bloom Income",
+  "display": "standalone",
+  "themeColor": "#FF6B4A",
+  "themeColorDark": "#FF6B4A",
+  "navigationColor": "#FFFFFF",
+  "navigationColorDark": "#10211C",
+  "navigationDividerColor": "#FFFFFF",
+  "navigationDividerColorDark": "#10211C",
+  "backgroundColor": "#FFFFFF",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://income.shebloomswealth.app/apps/income/icon-512.png",
+  "maskableIconUrl": "https://income.shebloomswealth.app/apps/income/icon-maskable-512.png",
+  "shortcuts": [
+    {
+      "name": "Find my side hustle",
+      "shortName": "Finder",
+      "url": "/income-academy/finder",
+      "chosenIconUrl": "https://income.shebloomswealth.app/apps/income/icon-192.png"
+    },
+    {
+      "name": "Pathways",
+      "shortName": "Pathways",
+      "url": "/income-academy",
+      "chosenIconUrl": "https://income.shebloomswealth.app/apps/income/icon-192.png"
+    },
+    {
+      "name": "Ask Pansy",
+      "shortName": "Pansy",
+      "url": "/ask-pansy",
+      "chosenIconUrl": "https://income.shebloomswealth.app/apps/income/icon-192.png"
+    }
+  ],
+  "signingKey": {
+    "path": "./signing.keystore",
+    "alias": "upload"
+  },
+  "splashScreenFadeOutDuration": 300,
+  "appVersionCode": 1,
+  "appVersionName": "1.0.0",
+  "appVersion": "1.0.0",
+  "signingMode": "releaseKey",
+  "isChromeOSOnly": false,
+  "fallbackType": "customtabs",
+  "enableSiteSettingsShortcut": true,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [
+    "shebloomswealth.app"
+  ],
+  "retainedBundles": [],
+  "playBilling": {
+    "enabled": false
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "features": {
+    "locationDelegation": {
+      "enabled": false
+    },
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://income.shebloomswealth.app/manifest.json"
+}

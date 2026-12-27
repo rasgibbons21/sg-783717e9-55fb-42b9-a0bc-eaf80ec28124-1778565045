@@ -55,3 +55,20 @@ describe("Bloom Income", () => {
     expect(response.headers.get("location")).toBeNull();
   });
 });
+
+describe("Google Play apps", () => {
+  it("gives each subdomain its own web manifest", () => {
+    expect(middleware(request("income.shebloomswealth.app", "/manifest.json")).headers.get("x-middleware-rewrite")).toContain("/apps/income/manifest.json");
+    expect(middleware(request("money.shebloomswealth.app", "/manifest.json")).headers.get("x-middleware-rewrite")).toContain("/apps/money/manifest.json");
+  });
+
+  it("serves each subdomain's Android app links from the asset links route", () => {
+    const response = middleware(request("money.shebloomswealth.app", "/.well-known/assetlinks.json"));
+    expect(response.headers.get("x-middleware-rewrite")).toContain("/api/assetlinks");
+  });
+
+  it("leaves the main site's manifest and app links file alone", () => {
+    expect(middleware(request("shebloomswealth.app", "/manifest.json")).headers.get("x-middleware-rewrite")).toBeNull();
+    expect(middleware(request("shebloomswealth.app", "/.well-known/assetlinks.json")).headers.get("x-middleware-rewrite")).toBeNull();
+  });
+});

@@ -1,0 +1,23 @@
+{
+  "name": "Bloom Money",
+  "short_name": "Bloom Money",
+  "description": "Simple planners for your budget, bills, debt, emergency fund and savings goals, with Pansy beside you. No bank login. Part of the She Blooms Wealth academy.",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0E5A4A",
+  "categories": ["finance", "education"],
+  "icons": [
+    { "src": "/apps/money/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/apps/money/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apps/money/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Budget", "url": "/budget", "icons": [{ "src": "/apps/money/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Bills", "url": "/tools/bills", "icons": [{ "src": "/apps/money/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ask Pansy", "url": "/ask-pansy", "icons": [{ "src": "/apps/money/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

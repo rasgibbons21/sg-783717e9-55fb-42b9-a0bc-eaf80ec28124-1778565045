@@ -1,0 +1,72 @@
+{
+  "packageId": "app.shebloomswealth.mobile",
+  "host": "money.shebloomswealth.app",
+  "name": "Bloom Money",
+  "launcherName": "Bloom Money",
+  "display": "standalone",
+  "themeColor": "#0E5A4A",
+  "themeColorDark": "#0E5A4A",
+  "navigationColor": "#FFFFFF",
+  "navigationColorDark": "#10211C",
+  "navigationDividerColor": "#FFFFFF",
+  "navigationDividerColorDark": "#10211C",
+  "backgroundColor": "#FFFFFF",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://money.shebloomswealth.app/apps/money/icon-512.png",
+  "maskableIconUrl": "https://money.shebloomswealth.app/apps/money/icon-maskable-512.png",
+  "shortcuts": [
+    {
+      "name": "Budget",
+      "shortName": "Budget",
+      "url": "/budget",
+      "chosenIconUrl": "https://money.shebloomswealth.app/apps/money/icon-192.png"
+    },
+    {
+      "name": "Bills",
+      "shortName": "Bills",
+      "url": "/tools/bills",
+      "chosenIconUrl": "https://money.shebloomswealth.app/apps/money/icon-192.png"
+    },
+    {
+      "name": "Ask Pansy",
+      "shortName": "Pansy",
+      "url": "/ask-pansy",
+      "chosenIconUrl": "https://money.shebloomswealth.app/apps/money/icon-192.png"
+    }
+  ],
+  "signingKey": {
+    "path": "./signing.keystore",
+    "alias": "upload"
+  },
+  "splashScreenFadeOutDuration": 300,
+  "appVersionCode": 35,
+  "appVersionName": "2.0.0",
+  "appVersion": "2.0.0",
+  "signingMode": "releaseKey",
+  "isChromeOSOnly": false,
+  "fallbackType": "customtabs",
+  "enableSiteSettingsShortcut": true,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [
+    "shebloomswealth.app"
+  ],
+  "retainedBundles": [],
+  "playBilling": {
+    "enabled": false
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "features": {
+    "locationDelegation": {
+      "enabled": false
+    },
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://money.shebloomswealth.app/manifest.json"
+}
