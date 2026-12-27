@@ -8,7 +8,9 @@ describe("assetLinksFor", () => {
     expect(statement.target.sha256_cert_fingerprints[0]).toMatch(/^9A:D1/);
   });
 
-  it("leaves out an app that has no fingerprints yet", () => {
-    expect(assetLinksFor("income")).toEqual([]);
+  it("lists Bloom Income with its own package", () => {
+    const [statement] = assetLinksFor("income");
+    expect(statement.target.package_name).toBe("app.shebloomswealth.income");
+    expect(statement.target.sha256_cert_fingerprints).toHaveLength(2);
   });
 });
