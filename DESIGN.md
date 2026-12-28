@@ -63,7 +63,7 @@ No gradients, no glass. Dark mode: not offered yet.
 ## Imagery and icons
 
 - Icons: lucide, 1.75 stroke, 20px, ink or plum. No emoji as icons.
-- Pansy's photo is the only person image, used small beside her words. No stock photos.
+- Pansy is the pansy-flower mascot (Dec 2026 art), always through `PansyPose` or `PansyAvatar`: she breathes and blinks when idle, bobs while she answers (`mood="talking"`), hops when tapped, and the waving pose plays a short wave the first time she is seen. Only person-like image on the site. No stock photos.
 
 ## Home screens (fintech pattern, Dec 25 2026)
 

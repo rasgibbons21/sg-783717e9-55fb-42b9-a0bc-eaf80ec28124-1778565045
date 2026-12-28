@@ -1,17 +1,51 @@
-/** Ras's illustrated Pansy poses, cut from his pose sheets into transparent images under public/pansy. */
+/**
+ * Pansy, the pansy-flower mascot (Dec 2026 art). Each piece of art is a transparent image plus two
+ * blink overlays of the same size (eyes half shut, eyes shut) that PansyPose fades in to make her blink.
+ * The blinks were made from the closed-eye frames of Ras's animation clip.
+ * `eyes` are the eye centres as fractions of the image, used to frame her face in round avatars.
+ */
+export const PANSY_ART = {
+  wave: { width: 486, height: 538, eyes: [[0.3477, 0.2974], [0.4856, 0.2918]] },
+  think: { width: 348, height: 531, eyes: [[0.3362, 0.3126], [0.5287, 0.2938]] },
+  present: { width: 368, height: 536, eyes: [[0.3505, 0.3302], [0.5217, 0.2836]] },
+  cheer: { width: 506, height: 720, eyes: [[0.4211, 0.2909], [0.5879, 0.3162]] },
+  front: { width: 393, height: 720, eyes: [[0.3702, 0.2958], [0.5982, 0.2994]] },
+  pot: { width: 376, height: 720, eyes: [[0.2537, 0.2782], [0.4458, 0.2965]] },
+} as const;
+
+export type PansyArtName = keyof typeof PANSY_ART;
+
+/** The wave art also has a short intro clip (waves and winks, then settles on the still). */
+export const PANSY_WAVE_INTRO = "/pansy/pansy-wave-intro.webm";
+
+function art(name: PansyArtName, alt: string) {
+  const a = PANSY_ART[name];
+  return {
+    art: name,
+    src: `/pansy/pansy-${name}.webp`,
+    blinkHalf: `/pansy/pansy-${name}-blink-half.webp`,
+    blink: `/pansy/pansy-${name}-blink.webp`,
+    width: a.width,
+    height: a.height,
+    eyes: a.eyes,
+    alt,
+  };
+}
+
+/** The poses the apps ask for, each mapped to the art that fits it best. */
 export const PANSY_POSES = {
-  welcome: { src: "/pansy/pansy-welcome.png", width: 385, height: 465, alt: "Pansy waving hello" },
-  presenting: { src: "/pansy/pansy-presenting.png", width: 453, height: 464, alt: "Pansy holding a book and presenting" },
-  thinking: { src: "/pansy/pansy-thinking.png", width: 343, height: 456, alt: "Pansy thinking, chin on hand" },
-  explaining: { src: "/pansy/pansy-explaining.png", width: 386, height: 474, alt: "Pansy pointing as she explains" },
-  encouraging: { src: "/pansy/pansy-encouraging.png", width: 364, height: 477, alt: "Pansy with a hand on her heart, encouraging you" },
-  celebrating: { src: "/pansy/pansy-celebrating.png", width: 389, height: 463, alt: "Pansy celebrating" },
-  savings: { src: "/pansy/pansy-savings.png", width: 351, height: 520, alt: "Pansy holding a savings jar" },
-  calculator: { src: "/pansy/pansy-calculator.png", width: 348, height: 520, alt: "Pansy working out a budget on a calculator" },
-  laptop: { src: "/pansy/pansy-laptop.png", width: 455, height: 520, alt: "Pansy learning on her laptop" },
-  chart: { src: "/pansy/pansy-chart.png", width: 435, height: 520, alt: "Pansy pointing to a growth chart" },
-  garden: { src: "/pansy/pansy-garden.png", width: 409, height: 520, alt: "Pansy watering her pansy flower" },
-  certificate: { src: "/pansy/pansy-certificate.png", width: 400, height: 520, alt: "Pansy holding her certificate" },
+  welcome: art("wave", "Pansy waving hello"),
+  presenting: art("present", "Pansy showing you the way"),
+  thinking: art("think", "Pansy thinking it through"),
+  explaining: art("present", "Pansy explaining with an open hand"),
+  encouraging: art("front", "Pansy smiling, cheering you on"),
+  celebrating: art("cheer", "Pansy celebrating with both arms up"),
+  savings: art("pot", "Pansy holding a potted pansy, watching it grow"),
+  calculator: art("present", "Pansy, your guide, ready to help with the numbers"),
+  laptop: art("present", "Pansy, your guide, ready to help you learn"),
+  chart: art("present", "Pansy pointing you to your progress"),
+  garden: art("pot", "Pansy holding her potted pansy"),
+  certificate: art("cheer", "Pansy celebrating your certificate"),
 } as const;
 
 export type PansyPoseName = keyof typeof PANSY_POSES;

@@ -1,16 +1,17 @@
-import Image from "next/image";
-import { PANSY_POSES, type PansyPoseName } from "@/config/pansyPoses";
+import { PansyFace, type PansyMood } from "@/components/brand/PansyPose";
+import type { PansyPoseName } from "@/config/pansyPoses";
 import { T } from "@/i18n";
 
-/** Pansy's round portrait, drawn from one of her illustrated poses (head and shoulders). */
-export function PansyAvatar({ size = 56, className = "", pose = "welcome" }: { size?: number; className?: string; pose?: PansyPoseName }) {
-  const p = PANSY_POSES[pose];
+/** Pansy's round portrait: her face, framed from one of her poses, blinking. */
+export function PansyAvatar({ size = 56, className = "", pose = "welcome", mood = "idle" }: { size?: number; className?: string; pose?: PansyPoseName; mood?: PansyMood }) {
   return (
     <span
+      role="img"
+      aria-label="Pansy"
       className={`relative block shrink-0 overflow-hidden rounded-full border-2 border-white bg-[var(--tile-lavender)] shadow-sm ${className}`}
       style={{ width: size, height: size }}
     >
-      <Image src={p.src} alt="Pansy" fill sizes={`${size * 2}px`} className="object-cover object-[50%_8%] scale-[1.35] origin-top" />
+      <PansyFace pose={pose} size={size} mood={mood} />
     </span>
   );
 }

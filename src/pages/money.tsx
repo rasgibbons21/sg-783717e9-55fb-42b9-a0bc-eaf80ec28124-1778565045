@@ -1,5 +1,5 @@
+import { PansyPose } from "@/components/brand/PansyPose";
 import Link from "next/link";
-import Image from "next/image";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 
@@ -86,7 +86,7 @@ export default function BloomMoneyHome() {
 
         <section aria-labelledby="pansy-title" className="mx-auto mt-16 max-w-[1120px] px-4 sm:px-6 lg:mt-24">
           <div className="grid items-center gap-6 rounded-[24px] border border-[var(--bloom-line)] bg-white p-6 sm:grid-cols-[160px_1fr] sm:p-8">
-            <Image src="/pansy/pansy-calculator.png" alt="Pansy, your guide in Bloom Money, with a calculator" width={160} height={183} className="h-auto w-[120px] sm:w-[160px]" />
+            <PansyPose pose="welcome" width={150} className="mx-auto sm:mx-0" />
             <div>
               <h2 id="pansy-title" className="text-[28px] leading-[34px]">Not sure where to start? Ask Pansy.</h2>
               <p className="mt-2 max-w-[560px] text-[var(--bloom-quiet)]">

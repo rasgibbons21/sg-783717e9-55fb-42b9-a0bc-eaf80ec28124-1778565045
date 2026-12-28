@@ -1,6 +1,6 @@
+import { PansyPose } from "@/components/brand/PansyPose";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/router";
 import { Check } from "lucide-react";
 import { Layout } from "@/components/Layout";
@@ -255,7 +255,7 @@ export default function BloomIncomeHome() {
         {/* Pansy, the guide. */}
         <section aria-labelledby="pansy-title" className="mx-auto max-w-[1120px] px-4 sm:px-6">
           <div className="grid items-center gap-6 rounded-[24px] border border-[var(--bloom-line)] bg-white p-6 sm:grid-cols-[160px_1fr] sm:p-8">
-            <Image src="/pansy/pansy-laptop.png" alt="Pansy, your guide in Bloom Income, working on a laptop" width={160} height={183} className="h-auto w-[120px] sm:w-[160px]" />
+            <PansyPose pose="presenting" width={150} className="mx-auto sm:mx-0" />
             <div>
               <h2 id="pansy-title" className="text-[28px] leading-[34px]">Stuck on a step? Ask Pansy.</h2>
               <p className="mt-2 max-w-[560px] text-[var(--bloom-quiet)]">
