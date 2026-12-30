@@ -25,7 +25,7 @@ export default function Privacy() {
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Which Apps This Covers</h2>
             <p className="mb-6 text-foreground">
-              This policy covers every Bloom app from the She Blooms Wealth academy: She Blooms Wealth (shebloomswealth.app), Bloom Income (income.shebloomswealth.app) and Bloom Money (money.shebloomswealth.app), on the web and in their Google Play apps. One account works in every Bloom app, so the same information and the same rights apply in each.
+              This policy covers every Bloom app from the She Blooms Wealth academy: She Blooms Wealth (shebloomswealth.app), Bloom Income (income.shebloomswealth.app), Bloom Money (money.shebloomswealth.app) and Bloom Invest (invest.shebloomswealth.app), on the web and in their Google Play apps. One account works in every Bloom app, so the same information and the same rights apply in each.
             </p>
 
             <h2 className="mb-4 font-serif text-2xl font-semibold text-primary">Information We Collect</h2>
@@ -37,6 +37,7 @@ export default function Privacy() {
               <li>Lesson progress, practice trades and leaderboard preferences</li>
               <li>In Bloom Income: your side hustle finder answers, pathway progress and the plans you save</li>
               <li>In Bloom Money: the budget, bill, debt, emergency fund and goal figures you type in</li>
+              <li>In Bloom Invest: your lesson progress, quiz results and practice trades</li>
               <li>Questions you ask Pansy, so she can answer them</li>
             </ul>
 
