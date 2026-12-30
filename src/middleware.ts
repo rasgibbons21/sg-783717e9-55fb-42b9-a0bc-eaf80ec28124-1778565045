@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { APP_COOKIE, BLOOM_APPS, MAIN_ORIGIN, appAllows, appForRequest, bloomAppForHost } from "@/lib/apps";
 
+/** Tab, home-screen and notification icons: each app has its own at the same address. */
+const APP_ICONS = /^\/(favicon\.ico|favicon\.png|apple-touch-icon\.png|icon-192\.png|icon-512\.png)$/;
+
 export function middleware(req: NextRequest) {
   const host = req.headers.get("host") ?? "";
 
@@ -26,9 +29,9 @@ export function middleware(req: NextRequest) {
   const app = appForRequest(host, req.cookies.get(APP_COOKIE)?.value);
   if (app === "main") return NextResponse.next();
 
-  // Each app installs on its own: its own web manifest, and its own Android app link file on its subdomain.
-  if (path === "/manifest.json") {
-    url.pathname = `/apps/${app}/manifest.json`;
+  // Each app installs on its own: its own web manifest and icons, and its own Android app link file on its subdomain.
+  if (path === "/manifest.json" || APP_ICONS.test(path)) {
+    url.pathname = `/apps/${app}${path}`;
     return NextResponse.rewrite(url);
   }
   if (path === "/.well-known/assetlinks.json" && bloomAppForHost(host)) {
@@ -55,5 +58,5 @@ export function middleware(req: NextRequest) {
 
 // The root is listed on its own: with language routing on, the catch-all pattern can miss "/".
 export const config = {
-  matcher: ["/", "/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/", "/((?!_next/static|_next/image).*)"],
 };

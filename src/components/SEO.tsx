@@ -23,7 +23,16 @@ const defaultSEO = {
   url: SITE_URL,
 };
 
-export function SEOElements() {
+/** The site-wide tags for every page. `basicsOnly` leaves out the title and link preview, for pages that use <SEO>. */
+export function SEOElements({ basicsOnly = false }: { basicsOnly?: boolean }) {
+  if (basicsOnly) {
+    return (
+      <>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </>
+    );
+  }
   return (
     <>
       <meta charSet="utf-8" />

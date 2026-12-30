@@ -62,6 +62,13 @@ describe("Google Play apps", () => {
     expect(middleware(request("money.shebloomswealth.app", "/manifest.json")).headers.get("x-middleware-rewrite")).toContain("/apps/money/manifest.json");
   });
 
+  it("gives each subdomain its own tab and home-screen icons", () => {
+    for (const icon of ["/favicon.ico", "/apple-touch-icon.png", "/icon-192.png"]) {
+      expect(middleware(request("money.shebloomswealth.app", icon)).headers.get("x-middleware-rewrite")).toContain(`/apps/money${icon}`);
+      expect(middleware(request("shebloomswealth.app", icon)).headers.get("x-middleware-rewrite")).toBeNull();
+    }
+  });
+
   it("serves each subdomain's Android app links from the asset links route", () => {
     const response = middleware(request("money.shebloomswealth.app", "/.well-known/assetlinks.json"));
     expect(response.headers.get("x-middleware-rewrite")).toContain("/api/assetlinks");

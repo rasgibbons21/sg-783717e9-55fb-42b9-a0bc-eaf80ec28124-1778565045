@@ -1,4 +1,5 @@
-// Renders the Bloom Income and Bloom Money app icons and Play Store art.
+// Renders the Play Store art now on Google Play for Bloom Income and Bloom Money (the first blossom logo).
+// The web icons and the pansy logos come from scripts/build-icons.mjs.
 // Usage: node scripts/build-bloom-app-icons.mjs
 import fs from "fs";
 import sharp from "sharp";
@@ -52,10 +53,6 @@ const write = (path, data) => {
 };
 
 for (const app of Object.keys(APPS)) {
-  write(`public/apps/${app}/icon-192.png`, await png(iconSvg(192, app, { scale: 0.8, radius: 42 })));
-  write(`public/apps/${app}/icon-512.png`, await png(iconSvg(512, app, { scale: 0.8, radius: 112 })));
-  // Maskable: the blossom stays inside the centre circle that every launcher keeps.
-  write(`public/apps/${app}/icon-maskable-512.png`, await png(iconSvg(512, app, { scale: 0.62 })));
   // Play Store: a full-bleed 512 icon (Play rounds the corners) and the 1024x500 feature graphic.
   write(`play-store/bloom-${app}/icon-512.png`, await png(iconSvg(512, app, { scale: 0.72 })));
   write(`play-store/bloom-${app}/feature-graphic.png`, await png(featureSvg(app)));

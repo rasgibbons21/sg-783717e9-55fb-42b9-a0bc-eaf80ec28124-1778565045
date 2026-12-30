@@ -1,15 +1,17 @@
-// Renders every app icon, favicon and splash from public/blossom-emblem.svg.
+// Renders every app icon, favicon and splash from the logos in public/brand/.
+// Each logo comes as <name>-icon.svg (on its colour) and <name>-mark.svg (for light backgrounds).
 // Usage: node scripts/build-icons.mjs
 import fs from "fs";
 import sharp from "sharp";
 
-const CREAM = "#F6F1E8";
-const emblem = fs.readFileSync("public/blossom-emblem.svg");
+const VIOLET = "#4A2C86";
+const GROUND = { "she-blooms-wealth": VIOLET, "bloom-money": "#0E5A4A", "bloom-income": "#FF6B4A" };
+const art = (name, kind) => fs.readFileSync(`public/brand/${name}-${kind}.svg`);
 
-/** The emblem centred on a square, at `scale` of its width, on cream or on transparent. */
-async function render(size, { scale = 0.86, background = CREAM, rounded = false } = {}) {
+/** A logo centred on a square, at `scale` of its width, on its own colour or (with `background: null`) as the bare mark. */
+async function render(size, { name = "she-blooms-wealth", scale = 1, background = GROUND[name], rounded = false } = {}) {
   const inner = Math.round(size * scale);
-  const flower = await sharp(emblem, { density: 600 }).resize(inner, inner).png().toBuffer();
+  const flower = await sharp(art(name, background ? "icon" : "mark"), { density: 600 }).resize(inner, inner).png().toBuffer();
   const base = sharp({ create: { width: size, height: size, channels: 4, background: background ?? { r: 0, g: 0, b: 0, alpha: 0 } } });
   let out = base.composite([{ input: flower, gravity: "center" }]);
   if (rounded) {
@@ -21,7 +23,7 @@ async function render(size, { scale = 0.86, background = CREAM, rounded = false 
 
 /** A white, single-colour silhouette for Android's status-bar notification icon. */
 async function silhouette(size) {
-  const flower = await sharp(emblem, { density: 600 }).resize(size, size).ensureAlpha().extractChannel("alpha").toBuffer();
+  const flower = await sharp(art("she-blooms-wealth", "mark"), { density: 600 }).resize(size, size).ensureAlpha().extractChannel("alpha").toBuffer();
   return sharp({ create: { width: size, height: size, channels: 3, background: "#FFFFFF" } }).joinChannel(flower).png().toBuffer();
 }
 
@@ -52,24 +54,36 @@ const write = (path, data) => {
   console.log("wrote", path);
 };
 
-// Web: manifest icons are "any maskable", so the flower stays inside the safe circle.
-write("public/icon-192.png", await render(192, { scale: 0.74 }));
-write("public/icon-512.png", await render(512, { scale: 0.74 }));
-write("public/apple-touch-icon.png", await render(180, { scale: 0.8 }));
-write("public/favicon.png", await render(32, { scale: 0.96, background: null }));
-write("public/bloom-logo-mark.png", await render(512, { scale: 0.9, background: null }));
-write(
-  "public/favicon.ico",
-  ico(await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await render(size, { scale: 0.96, background: null }) })))),
-);
+const favicon = async (name) =>
+  ico(await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await render(size, { name, rounded: true }) }))));
+
+// Web, She Blooms Wealth: its manifest icons are "any maskable", so the flower stays inside the safe circle.
+write("public/icon-192.png", await render(192, { scale: 0.86 }));
+write("public/icon-512.png", await render(512, { scale: 0.86 }));
+write("public/apple-touch-icon.png", await render(180));
+write("public/favicon.png", await render(32, { rounded: true }));
+write("public/favicon.ico", await favicon("she-blooms-wealth"));
+write("public/bloom-logo-mark.png", await render(512, { background: null }));
+
+// Web, Bloom Money and Bloom Income: src/middleware.ts serves these at the same addresses on their subdomains.
+for (const app of ["money", "income"]) {
+  const name = `bloom-${app}`;
+  const dir = `public/apps/${app}`;
+  write(`${dir}/icon-192.png`, await render(192, { name, rounded: true }));
+  write(`${dir}/icon-512.png`, await render(512, { name, rounded: true }));
+  write(`${dir}/icon-maskable-512.png`, await render(512, { name, scale: 0.8 }));
+  write(`${dir}/apple-touch-icon.png`, await render(180, { name }));
+  write(`${dir}/favicon.png`, await render(32, { name, rounded: true }));
+  write(`${dir}/favicon.ico`, await favicon(name));
+}
 
 // Trusted Web Activity (app/): launcher, maskable, splash and notification icons.
 const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 for (const [name, factor] of Object.entries(densities)) {
   const dir = `app/src/main/res`;
   if (!fs.existsSync(`${dir}/mipmap-${name}`)) continue;
-  write(`${dir}/mipmap-${name}/ic_launcher.png`, await render(Math.round(48 * factor), { scale: 0.82, rounded: true }));
-  write(`${dir}/mipmap-${name}/ic_maskable.png`, await render(Math.round(82 * factor), { scale: 0.7 }));
+  write(`${dir}/mipmap-${name}/ic_launcher.png`, await render(Math.round(48 * factor), { rounded: true }));
+  write(`${dir}/mipmap-${name}/ic_maskable.png`, await render(Math.round(82 * factor), { scale: 0.8 }));
   if (fs.existsSync(`${dir}/drawable-${name}/splash.png`)) write(`${dir}/drawable-${name}/splash.png`, await render(Math.round(300 * factor), { scale: 0.6, background: null }));
   if (fs.existsSync(`${dir}/drawable-${name}/ic_notification_icon.png`)) write(`${dir}/drawable-${name}/ic_notification_icon.png`, await silhouette(Math.round(24 * factor)));
 }
@@ -77,23 +91,5 @@ for (const [name, factor] of Object.entries(densities)) {
 // Capacitor (android/): launcher icons.
 for (const name of Object.keys(densities)) {
   const path = `android/app/src/main/res/mipmap-${name}/ic_launcher.png`;
-  if (fs.existsSync(path)) write(path, await render(192, { scale: 0.82, rounded: true }));
-}
-
-// Social share image: the emblem with the name on cream.
-{
-  const flower = await sharp(emblem, { density: 600 }).resize(300, 300).png().toBuffer();
-  const text = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-    <text x="600" y="455" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="96" fill="#2E2B28">Bloom</text>
-    <text x="600" y="510" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="8" fill="#6F6860">SHE BLOOMS WEALTH</text>
-    <text x="600" y="565" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#6F6860">Learn stock analysis and grow your savings. Free.</text>
-  </svg>`);
-  const og = await sharp({ create: { width: 1200, height: 630, channels: 4, background: CREAM } })
-    .composite([
-      { input: flower, top: 50, left: 450 },
-      { input: text, top: 0, left: 0 },
-    ])
-    .png()
-    .toBuffer();
-  write("public/og-image.png", og);
+  if (fs.existsSync(path)) write(path, await render(192, { rounded: true }));
 }

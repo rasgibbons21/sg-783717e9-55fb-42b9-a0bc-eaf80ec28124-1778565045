@@ -32,11 +32,13 @@ export default class MyDocument extends Document<Props> {
   }
 
   render() {
-    const { locale, payload } = this.props;
+    const { locale, payload, head } = this.props;
+    // Link previews read the first tag they find, so the site-wide defaults step aside for a page that sets its own.
+    const pageHasSeo = (head ?? []).some((tag) => tag?.props?.property === "og:title");
     return (
       <Html lang={locale}>
         <Head>
-          <SEOElements />
+          <SEOElements basicsOnly={pageHasSeo} />
           {locale !== "en" && <script dangerouslySetInnerHTML={{ __html: `window.__I18N__=${scriptJson(payload)}` }} />}
 
           {/* PWA Meta Tags */}

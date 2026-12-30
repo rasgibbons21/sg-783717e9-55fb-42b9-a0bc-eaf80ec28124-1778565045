@@ -46,7 +46,7 @@ describe("copy sweep", () => {
     const offenders = files.flatMap((file) =>
       readableText(fs.readFileSync(file, "utf8"))
         // "Bloom" the brand is fine; "blooms" as a points unit isn't.
-        .map((text) => text.replace(/She Blooms( Wealth)?/gi, ""))
+        .map((text) => text.replace(/She[ -]Blooms([ -]Wealth)?/gi, ""))
         .filter((text) => /\b[Bb]looms\b|\b(a|new|your) bloom\b/.test(text))
         .map((text) => `${file}: ${text.slice(0, 80)}`),
     );
@@ -73,11 +73,11 @@ describe("copy sweep", () => {
     expect(hero).toContain('from "@/components/brand/Botanical"');
   });
 
-  it("uses the cream blossom icon, not the old navy bull", async () => {
+  it("uses the violet pansy icon", async () => {
     const sharp = (await import("sharp")).default;
     for (const file of ["public/icon-192.png", "public/icon-512.png", "public/apple-touch-icon.png"]) {
       const { data } = await sharp(file).extract({ left: 2, top: 2, width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
-      expect([data[0], data[1], data[2]], file).toEqual([246, 241, 232]);
+      expect([data[0], data[1], data[2]], file).toEqual([74, 44, 134]);
     }
   });
 });
@@ -115,6 +115,6 @@ describe("theme", () => {
     const manifest = JSON.parse(fs.readFileSync("public/manifest.json", "utf8"));
     expect(manifest.theme_color).toBe("#F7F8F6");
     expect(manifest.background_color).toBe("#F7F8F6");
-    expect(fs.readFileSync("public/sw.js", "utf8")).toContain("bloom-v6");
+    expect(fs.readFileSync("public/sw.js", "utf8")).toContain("bloom-v7");
   });
 });

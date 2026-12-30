@@ -3,6 +3,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useSubscription } from "@/contexts/SubscriptionContext";
+import { BloomMark } from "@/components/brand/BloomMark";
 import { BLOOM_APPS, MAIN_ORIGIN, signInHref, signUpHref, type BloomAppId } from "@/lib/apps";
 import { cn } from "@/lib/utils";
 
@@ -17,19 +18,11 @@ function isActive(path: string, href: string, all: string[]) {
   return owners.length > 0 && owners.sort((a, b) => b.length - a.length)[0] === href;
 }
 
-/** Each Bloom app's mark: a jade tile with its own line, then the name. */
-const GLYPHS: Record<BloomAppId, string> = {
-  income: "M7 19h5v-4h4v-4h5",
-  money: "M7 9h14M7 14h10M7 19h6",
-};
-
+/** The app's logo mark, then its name. */
 export function BloomWordmark({ app }: { app: BloomAppId }) {
   return (
-    <span className="flex items-center gap-2">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-        <rect width="28" height="28" rx="8" fill="var(--bloom-plum)" />
-        <path d={GLYPHS[app]} fill="none" stroke="#fff" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+    <span className="flex items-center gap-1.5">
+      <BloomMark size={36} app={app} decorative />
       <span className="whitespace-nowrap font-serif text-[19px] leading-none text-[var(--bloom-ink)]">{BLOOM_APPS[app].name}</span>
     </span>
   );

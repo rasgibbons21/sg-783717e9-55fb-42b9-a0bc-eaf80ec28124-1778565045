@@ -36,6 +36,7 @@ export default function BloomMoneyHome() {
         title="Bloom Money: get your bills, debt and savings in order"
         description="Simple planners for your budget, bills, debt and emergency fund, with Pansy beside you. No bank login. Free."
         url="https://money.shebloomswealth.app"
+        image="https://money.shebloomswealth.app/apps/money/og-image.jpg"
       />
       <Layout>
         <section aria-labelledby="hero-title" className="mx-auto grid max-w-[1120px] gap-10 px-4 pb-16 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1fr_minmax(0,500px)] lg:items-start lg:gap-14 lg:pb-24">

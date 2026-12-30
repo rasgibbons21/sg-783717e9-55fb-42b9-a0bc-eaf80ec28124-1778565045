@@ -62,6 +62,7 @@ export default function BloomIncomeHome() {
         title="Bloom Income: find your side hustle and make your first sale"
         description="Answer a few questions, get the side hustle pathways that fit your skills, time and budget, and follow step-by-step lessons to your first sale. Free."
         url="https://income.shebloomswealth.app"
+        image="https://income.shebloomswealth.app/apps/income/og-image.jpg"
       />
       <Layout>
         {/* Hero: the finder's first question, ready to answer. */}
