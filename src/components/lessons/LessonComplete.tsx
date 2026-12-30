@@ -11,6 +11,7 @@ import { RiskNote } from "@/components/RiskNote";
 import { useBrokerNotice } from "@/hooks/useBrokerNotice";
 import { POINTS } from "@/lib/engagement/engine";
 import { T } from "@/i18n";
+import { cheerPansy } from "@/lib/mascot/engine";
 
 interface Props {
   lesson: Lesson;
@@ -29,6 +30,7 @@ export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props)
   const finishedModule = moduleLessons[moduleLessons.length - 1]?.slug === lesson.slug;
 
   useEffect(() => {
+    cheerPansy();
     try {
       navigator?.vibrate?.([12, 40, 18]);
     } catch {

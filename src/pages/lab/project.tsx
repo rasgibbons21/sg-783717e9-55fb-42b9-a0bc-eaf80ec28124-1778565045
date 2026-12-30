@@ -1,3 +1,4 @@
+import { cheerPansy } from "@/lib/mascot/engine";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
@@ -584,7 +585,10 @@ function LaunchTab({ project, update }: TabProps) {
         </ul>
       </div>
       <label className={`flex items-start gap-2 rounded-2xl p-4 text-sm ${allDone ? "bg-secondary" : "bg-secondary opacity-60"}`}>
-        <input type="checkbox" className="mt-1" disabled={!allDone} checked={project.launched} onChange={(e) => update((p) => ({ ...p, launched: e.target.checked }))} />
+        <input type="checkbox" className="mt-1" disabled={!allDone} checked={project.launched} onChange={(e) => {
+            update((p) => ({ ...p, launched: e.target.checked }));
+            if (e.target.checked) cheerPansy();
+          }} />
         <span><span className="font-semibold">My product is live.</span> {allDone ? "Tick this once people can buy it." : "Finish the launch checks first."}</span>
       </label>
       {project.launched ? (

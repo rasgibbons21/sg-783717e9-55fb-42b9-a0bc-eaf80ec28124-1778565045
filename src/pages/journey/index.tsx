@@ -36,6 +36,7 @@ import {
 } from "@/lib/journey/logic";
 import { STAGES, findStep, getStage, type InvestPath, type JourneyStage, type JourneyStep, type StageId } from "@/lib/journey/stages";
 import { useJourney } from "@/lib/journey/useJourney";
+import { cheerPansy } from "@/lib/mascot/engine";
 import { STAGE_POSE, checklistWindow, stageLearning, stageSegments, stagesComplete } from "@/lib/journey/view";
 import { T } from "@/i18n";
 
@@ -76,6 +77,7 @@ export default function JourneyPage() {
     const next = completeStep(state, id);
     update((s) => completeStep(s, id));
     const after = nextStep(next);
+    cheerPansy();
     setCheer(
       stageProgress(next, hit.stage).complete
         ? stageCompleteMessage(hit.stage)

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { PANSY_POSES } from "./pansyPoses";
 
 describe("Pansy poses", () => {
-  it("has the twelve poses from the pose sheets", () => {
+  it("has all twelve poses the pages ask for", () => {
     expect(Object.keys(PANSY_POSES).sort()).toEqual([
       "calculator",
       "celebrating",

@@ -255,6 +255,20 @@
   transform-origin: center;
 }
 
+/* Pansy the mascot. In the base layer, so page classes such as "hidden sm:block" still win. */
+@layer base {
+  .pansy-box { position: relative; display: block; max-width: 100%; }
+  /* Her petals fly a little past her box. This keeps them from widening the page. */
+  html { overflow-x: clip; }
+}
+@keyframes pansy-popup {
+  0% { transform: translateY(105%); }
+  12% { transform: translateY(-3%); }
+  17%, 86% { transform: translateY(0); }
+  100% { transform: translateY(110%); }
+}
+.pansy-popup { animation: pansy-popup 3.6s ease-in-out both; }
+
 @keyframes bloom-pop {
   from { opacity: 0; transform: scale(0.3); }
   to { opacity: 1; transform: scale(1); }

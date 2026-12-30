@@ -58,7 +58,7 @@ export function PansyStory() {
         whileTap={{ scale: 0.98 }}
       >
         <Image
-          src="/pansy/pansy-welcome.png"
+          src="/pansy/pansy-wave.webp"
           alt="Pansy"
           width={52}
           height={52}

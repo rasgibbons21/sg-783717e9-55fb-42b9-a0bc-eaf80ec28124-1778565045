@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { useEffect } from "react";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { ReviewPrompt } from "@/components/ReviewPrompt";
+import { PansyCheer } from "@/components/brand/PansyCheer";
 import { SubscriptionProvider } from "@/contexts/SubscriptionContext";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Analytics } from "@vercel/analytics/react";
@@ -25,6 +26,7 @@ export default function App({ Component, pageProps, i18n }: AppProps & { i18n?: 
           <Component {...pageProps} />
         </SubscriptionProvider>
         <Toaster />
+        <PansyCheer />
         <InstallPrompt />
         <ReviewPrompt />
       </I18nProvider>
