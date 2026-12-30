@@ -33,10 +33,13 @@ export const ANDROID_APPS: Record<BloomAppId, AndroidApp> = {
       "65:15:C3:DC:E4:95:4F:F4:C4:A7:25:EE:8A:D3:DA:BA:CC:AE:D9:43:96:2C:D4:55:58:A0:28:33:80:68:BD:18",
     ],
   },
-  // No Play listing yet: the file stays empty until one is made and its fingerprints are added here.
+  // A new Play listing: Play's app signing key, then the PWABuilder upload key.
   invest: {
     packageId: "app.shebloomswealth.invest",
-    fingerprints: [],
+    fingerprints: [
+      "08:E3:42:52:AF:1D:3F:1A:DE:13:C2:87:1F:42:C9:E4:C9:3D:FF:FD:98:A7:38:F8:DE:86:E8:A8:F6:C1:1F:F4",
+      "BC:38:8C:9C:CE:56:EA:60:4B:1A:E6:C2:B1:03:7F:DC:FF:7B:54:CA:C6:2D:0D:4E:D0:10:B1:5D:F6:2E:A2:A5",
+    ],
   },
 };
 

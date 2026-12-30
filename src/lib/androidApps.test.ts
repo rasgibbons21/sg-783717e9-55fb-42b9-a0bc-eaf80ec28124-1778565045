@@ -13,4 +13,11 @@ describe("assetLinksFor", () => {
     expect(statement.target.package_name).toBe("app.shebloomswealth.income");
     expect(statement.target.sha256_cert_fingerprints).toHaveLength(2);
   });
+
+  it("lists Bloom Invest with its Play signing key and upload key", () => {
+    const [statement] = assetLinksFor("invest");
+    expect(statement.target.package_name).toBe("app.shebloomswealth.invest");
+    expect(statement.target.sha256_cert_fingerprints[0]).toMatch(/^08:E3/);
+    expect(statement.target.sha256_cert_fingerprints).toHaveLength(2);
+  });
 });

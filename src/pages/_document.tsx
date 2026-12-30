@@ -2,6 +2,7 @@ import Document, { Html, Head, Main, NextScript, type DocumentContext, type Docu
 import type { AppType } from "next/app";
 import { SEOElements } from "@/components/SEO";
 import { toLocale, type I18nPayload, type Locale } from "@/i18n";
+import { BLOOM_INTRO_SCRIPT } from "@/lib/bloomIntro";
 import { LESSON_MESSAGES, UI_MESSAGES } from "@/i18n/dictionaries";
 
 interface Props extends DocumentInitialProps {
@@ -55,6 +56,8 @@ export default class MyDocument extends Document<Props> {
           <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
         </Head>
         <body>
+          {/* The flower that opens when an installed app starts. Inline and first, so it covers the page before it paints. */}
+          <script dangerouslySetInnerHTML={{ __html: BLOOM_INTRO_SCRIPT }} />
           <Main />
           <NextScript />
         </body>
