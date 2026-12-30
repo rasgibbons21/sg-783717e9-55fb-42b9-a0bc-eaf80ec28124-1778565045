@@ -1,3 +1,4 @@
+import { cheerPansy } from "@/lib/mascot/engine";
 import { useEffect, useMemo, useState } from "react";
 import { BloomMark } from "@/components/brand/BloomMark";
 import { singleFlight } from "@/lib/budget/actions";
@@ -61,6 +62,7 @@ export function NudgeCard({
 
   useEffect(() => {
     if (nudge.kind !== "milestone") return;
+    cheerPansy();
     try {
       navigator.vibrate?.(15);
     } catch {

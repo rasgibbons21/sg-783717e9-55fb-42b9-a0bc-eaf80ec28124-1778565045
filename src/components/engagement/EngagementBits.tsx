@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Award, BookOpen, Briefcase, CalendarCheck, CreditCard, Flower2, LineChart, Sprout, Star, Target, Trophy, Wallet, PiggyBank } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -6,6 +6,7 @@ import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { PansyPose } from "@/components/brand/PansyPose";
 import type { PansyPoseName } from "@/config/pansyPoses";
+import { cheerPansy } from "@/lib/mascot/engine";
 import { levelFor, type BadgeIcon, type FlowerKind } from "@/lib/engagement/engine";
 import { cn } from "@/lib/utils";
 
@@ -210,6 +211,7 @@ export function Sparkles() {
 
 /** Pansy's word after something is finished, with a little celebration. */
 export function Celebration({ children, pose = "celebrating" }: { children: ReactNode; pose?: PansyPoseName }) {
+  useEffect(() => cheerPansy(), []);
   return (
     <div role="status" className="relative flex items-center gap-3 overflow-hidden rounded-3xl bg-[var(--tile-mint)] p-4">
       <Sparkles />

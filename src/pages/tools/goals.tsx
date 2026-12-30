@@ -5,6 +5,7 @@ import { Card, Field, ToolPage, newId, num, useDeviceState } from "@/components/
 import { useCurrency } from "@/components/tools/useCurrency";
 import { addToGoal, describeMonths, goalStatus, isoDay, type Goal } from "@/lib/moneyTools";
 import { cn } from "@/lib/utils";
+import { cheerPansy } from "@/lib/mascot/engine";
 
 const IDEAS = ["Emergency fund", "Pay off a card", "Trip", "New laptop", "School fees", "Start investing"];
 
@@ -29,6 +30,7 @@ function GoalCard({
     const v = num(amount);
     if (v <= 0) return;
     onChange((g) => addToGoal([g], g.id, sign * v)[0]);
+    if (goalStatus(addToGoal([goal], goal.id, sign * v)[0], today).done) cheerPansy();
     setAmount("");
   };
   return (

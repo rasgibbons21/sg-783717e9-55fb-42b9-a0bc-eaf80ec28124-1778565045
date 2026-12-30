@@ -5,7 +5,7 @@ import { PANSY_POSES, PANSY_WAVE_INTRO } from "./pansyPoses";
 import { blinkRhythm } from "@/lib/pansyRhythm";
 
 describe("Pansy poses", () => {
-  it("has the twelve poses from the pose sheets", () => {
+  it("has all twelve poses the pages ask for", () => {
     expect(Object.keys(PANSY_POSES).sort()).toEqual([
       "calculator",
       "celebrating",
