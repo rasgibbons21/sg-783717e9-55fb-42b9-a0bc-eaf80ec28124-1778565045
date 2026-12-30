@@ -1,15 +1,26 @@
+import { PansyFace, type PansyMood } from "@/components/brand/PansyPose";
 import type { PansyPoseName } from "@/config/pansyPoses";
-import { PansyFace } from "@/components/brand/PansyPose";
 import { T } from "@/i18n";
 
-/** Pansy's round portrait. */
-export { PansyFace as PansyAvatar };
+/** Pansy's round portrait: her face, framed from one of her poses, blinking. */
+export function PansyAvatar({ size = 56, className = "", pose = "welcome", mood = "idle" }: { size?: number; className?: string; pose?: PansyPoseName; mood?: PansyMood }) {
+  return (
+    <span
+      role="img"
+      aria-label="Pansy"
+      className={`relative block shrink-0 overflow-hidden rounded-full border-2 border-white bg-[var(--tile-lavender)] shadow-sm ${className}`}
+      style={{ width: size, height: size }}
+    >
+      <PansyFace pose={pose} size={size} mood={mood} />
+    </span>
+  );
+}
 
 /** Pansy with a speech bubble. */
 export function PansySays({ children, size = 52, pose = "welcome" }: { children: React.ReactNode; size?: number; pose?: PansyPoseName }) {
   return (
     <div className="flex items-start gap-3">
-      <PansyFace size={size} pose={pose} />
+      <PansyAvatar size={size} pose={pose} />
       <p className="relative min-w-0 flex-1 rounded-2xl rounded-tl-md bg-card px-4 py-3 text-base leading-snug text-foreground shadow-[var(--bloom-shadow)]">
         {children}
       </p>

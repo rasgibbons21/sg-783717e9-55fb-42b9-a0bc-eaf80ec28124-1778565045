@@ -255,12 +255,7 @@
   transform-origin: center;
 }
 
-/* Pansy the mascot. In the base layer, so page classes such as "hidden sm:block" still win. */
-@layer base {
-  .pansy-box { position: relative; display: block; max-width: 100%; }
-  /* Her petals fly a little past her box. This keeps them from widening the page. */
-  html { overflow-x: clip; }
-}
+/* Pansy's celebration pop-up (PansyCheer). */
 @keyframes pansy-popup {
   0% { transform: translateY(105%); }
   12% { transform: translateY(-3%); }
@@ -357,4 +352,31 @@
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Pansy, the mascot: breathes and blinks when left alone, bobs while she talks, hops when tapped. */
+.pansy-mascot { position: relative; display: inline-block; flex-shrink: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pansy-body { position: absolute; inset: 0; transform-origin: 50% 100%; animation: pansy-breathe 3.9s ease-in-out infinite; }
+.pansy-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.pansy-lid { opacity: 0; animation: pansy-blink-half var(--blink-period, 5s) step-end var(--blink-delay, 0s) infinite; }
+.pansy-lid-closed { animation-name: pansy-blink-closed; }
+.pansy-video { opacity: 0; }
+.pansy-intro .pansy-video { opacity: 1; }
+.pansy-intro .pansy-base, .pansy-intro .pansy-lid { visibility: hidden; }
+.pansy-talking .pansy-body { animation: pansy-talk 0.95s ease-in-out infinite; }
+.pansy-talking .pansy-lid { animation-duration: 2.6s; }
+.pansy-cheer .pansy-body { animation: pansy-cheer 4.2s ease-in-out infinite; }
+.pansy-hop .pansy-body { animation: pansy-hop 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) 1; }
+.pansy-in-avatar { cursor: inherit; }
+.pansy-in-avatar.pansy-idle .pansy-body { animation: none; }
+.pansy-still .pansy-body { animation: none; }
+@keyframes pansy-breathe { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-1.2%) rotate(-0.8deg); } }
+@keyframes pansy-talk { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-1.6%) rotate(1.6deg); } 75% { transform: translateY(-0.6%) rotate(-1.6deg); } }
+@keyframes pansy-cheer { 0%, 70%, 100% { transform: translateY(0) scale(1, 1); } 76% { transform: translateY(0) scale(1.04, 0.95); } 84% { transform: translateY(-9%) scale(0.97, 1.04); } 92% { transform: translateY(0) scale(1.03, 0.97); } }
+@keyframes pansy-hop { 0% { transform: translateY(0) scale(1, 1); } 18% { transform: translateY(0) scale(1.05, 0.94); } 45% { transform: translateY(-10%) scale(0.96, 1.05) rotate(-3deg); } 72% { transform: translateY(0) scale(1.04, 0.96); } 100% { transform: translateY(0) scale(1, 1); } }
+/* One blink per cycle: half shut 50 ms, shut 130 ms, half shut 40 ms (on a 5 s cycle). */
+@keyframes pansy-blink-half { 0% { opacity: 0; } 90% { opacity: 1; } 91% { opacity: 0; } 93.6% { opacity: 1; } 94.4% { opacity: 0; } }
+@keyframes pansy-blink-closed { 0% { opacity: 0; } 91% { opacity: 1; } 93.6% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pansy-body, .pansy-talking .pansy-body, .pansy-cheer .pansy-body, .pansy-hop .pansy-body { animation: none; }
 }

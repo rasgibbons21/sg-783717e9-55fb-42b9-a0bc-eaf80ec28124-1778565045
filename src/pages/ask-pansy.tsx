@@ -6,6 +6,8 @@ import { Loader2, Send } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { BloomMark } from "@/components/brand/BloomMark";
+import { PansyPose } from "@/components/brand/PansyPose";
+import { PansyAvatar } from "@/components/journey/JourneyBits";
 import { useSubscription } from "@/contexts/SubscriptionContext";
 import { trackPansyChat } from "@/lib/analytics";
 import { practiceFetch } from "@/lib/practice/api";
@@ -103,10 +105,11 @@ export default function AskPansyPage() {
               <div className="mt-5 space-y-3" aria-live="polite">
                 {messages.length === 0 && (
                   <div className="rounded-3xl bg-accent/60 p-5">
+                    <PansyPose pose="welcome" width={110} decorative priority className="float-right -mt-2 ml-3" />
                     <p className="text-base leading-relaxed text-foreground">
                       <T>Hello, I&apos;m Pansy. Ask me about reading stock charts, fair value gaps, structure, your lessons or what to learn next. I&apos;ll explain things in plain language. I don&apos;t give trade calls, but I&apos;ll happily teach you how to think things through.</T>
                     </p>
-                    <div className="mt-4 flex flex-col gap-2">
+                    <div className="clear-both mt-4 flex flex-col gap-2">
                       {suggestedQuestions(journeyLoaded ? pansyContextFromJourney(journey, userName) : null, SUGGESTED).map((suggestion) => (
                         <motion.button
                           key={suggestion}
@@ -134,8 +137,11 @@ export default function AskPansyPage() {
                 ))}
 
                 {sending && (
-                  <div className="flex w-fit items-center gap-2 rounded-3xl bg-card p-4 text-sm text-muted-foreground shadow-[var(--bloom-shadow)]">
-                    <Loader2 className="h-4 w-4 animate-spin" /> <T>Pansy is thinking...</T>
+                  <div className="flex items-center gap-3">
+                    <PansyAvatar size={44} pose="thinking" mood="talking" />
+                    <div className="flex w-fit items-center gap-2 rounded-3xl bg-card p-4 text-sm text-muted-foreground shadow-[var(--bloom-shadow)]">
+                      <Loader2 className="h-4 w-4 animate-spin" /> <T>Pansy is thinking...</T>
+                    </div>
                   </div>
                 )}
                 <div ref={endRef} />

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Image from "next/image";
+import { PansyAvatar } from "@/components/journey/JourneyBits";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { fadeUp } from "@/lib/motion";
@@ -57,14 +57,7 @@ export function PansyStory() {
         onClick={() => { setExpanded(e => !e); haptic(); }}
         whileTap={{ scale: 0.98 }}
       >
-        <Image
-          src="/pansy/pansy-wave.webp"
-          alt="Pansy"
-          width={52}
-          height={52}
-          className="rounded-full object-cover object-top flex-shrink-0 bg-[var(--tile-lavender)]"
-          style={{ width: 52, height: 52 }}
-        />
+        <PansyAvatar size={52} pose="welcome" />
         <div className="flex-1 min-w-0">
           <h3 className="text-base font-bold text-foreground">Pansy&apos;s Story</h3>
           <p className="text-xs text-muted-foreground mt-0.5">

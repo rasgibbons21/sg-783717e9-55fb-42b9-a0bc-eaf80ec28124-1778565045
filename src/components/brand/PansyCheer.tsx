@@ -23,7 +23,7 @@ export function PansyCheer() {
   return (
     <div key={run} aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-center">
       <div className="pansy-popup">
-        <PansyPose pose="celebrating" width={210} decorative priority />
+        <PansyPose pose="celebrating" width={210} decorative priority mood="cheer" />
       </div>
     </div>
   );

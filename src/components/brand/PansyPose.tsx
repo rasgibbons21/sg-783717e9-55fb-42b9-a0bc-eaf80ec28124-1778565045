@@ -1,72 +1,147 @@
-import { useEffect, useRef } from "react";
-import { PANSY_FIGURES, PANSY_POSES, type PansyPoseName } from "@/config/pansyPoses";
-import { animatePansy } from "@/lib/mascot/engine";
-import { BOX_RATIO, placeFace, placeFigure, type Placement } from "@/lib/mascot/layout";
+import Image from "next/image";
+import { useEffect, useId, useRef, useState } from "react";
+import { PANSY_POSES, PANSY_WAVE_INTRO, type PansyPoseName } from "@/config/pansyPoses";
+import { blinkRhythm } from "@/lib/pansyRhythm";
 
-const pct = (n: number) => `${+(n * 100).toFixed(3)}%`;
+/**
+ * idle: breathes and blinks on her own. talking: bobs along while she answers. cheer: hops now and then.
+ * Tapping or hovering her makes her hop; the waving pose replays her wave.
+ */
+export type PansyMood = "idle" | "talking" | "cheer";
 
-/** Her still picture, with a canvas on top that takes over once she can move. */
-function Figure({ pose, place, round, alt, priority }: { pose: PansyPoseName; place: Placement; round?: boolean; alt: string; priority?: boolean }) {
-  const { figure } = PANSY_POSES[pose];
-  const f = PANSY_FIGURES[figure];
-  const img = useRef<HTMLImageElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const box = img.current?.parentElement;
-    if (!box || !img.current || !canvas.current) return;
-    return animatePansy({ box, img: img.current, canvas: canvas.current, figure, round, cheer: pose === "celebrating" });
-  }, [figure, pose, round]);
-  // The box is 100 units wide here, so these come out as percentages at any size.
-  const height = round ? 100 : 100 * BOX_RATIO;
-  return (
-    <>
-      {/* Already a small WebP, and the animation reads the same file. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        ref={img}
-        src={f.src}
-        alt={alt}
-        width={f.width}
-        height={f.height}
-        {...(priority ? { fetchpriority: "high" } : {})}
-        draggable={false}
-        style={{ position: "absolute", maxWidth: "none", left: pct(place.x / 100), top: pct(place.y / height), width: pct((f.width * place.scale) / 100), height: "auto" }}
-      />
-      <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute" style={{ opacity: 0, maxWidth: "none", width: 0, height: 0 }} />
-    </>
-  );
+/** Transparent WebM plays in Chrome, Edge, Firefox and the Android apps; Safari can't show its transparency, so it keeps the still. */
+function canPlayIntro() {
+  if (typeof window === "undefined" || typeof document === "undefined") return false;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+  const ua = navigator.userAgent;
+  const safari = /Safari\//.test(ua) && !/(Chrome|Chromium|CriOS|Android|Edg|Firefox|FxiOS)\//.test(ua);
+  if (safari || /iPhone|iPad|iPod/.test(ua)) return false;
+  return document.createElement("video").canPlayType('video/webm; codecs="vp9"') !== "";
 }
 
-/** Pansy, head to toe. She breathes, blinks, watches a finger or mouse, and cheers. Width sets the size. */
+/** Pansy in one of her poses, alive: she breathes, blinks, and reacts when tapped. Width sets the size. */
 export function PansyPose({
   pose,
   width = 160,
   className = "",
   priority = false,
   decorative = false,
+  mood = "idle",
+  still = false,
+  intro = true,
 }: {
   pose: PansyPoseName;
   width?: number;
   className?: string;
   priority?: boolean;
   decorative?: boolean;
+  mood?: PansyMood;
+  /** No movement at all. */
+  still?: boolean;
+  /** Let the waving pose play her wave the first time she comes into view. */
+  intro?: boolean;
 }) {
   const p = PANSY_POSES[pose];
+  const id = useId();
+  const { period, delay } = blinkRhythm(id);
+  const [hop, setHop] = useState(false);
+  const [clip, setClip] = useState<"off" | "loading" | "playing">("off");
+  const ref = useRef<HTMLSpanElement>(null);
+  const hasIntro = p.art === "wave" && !still;
+
+  useEffect(() => {
+    if (!hasIntro || !intro || !canPlayIntro() || !ref.current || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setClip("loading");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [hasIntro, intro]);
+
+  function react() {
+    if (still) return;
+    if (hasIntro && clip === "off" && canPlayIntro()) {
+      setClip("loading");
+      return;
+    }
+    setHop(true);
+    window.setTimeout(() => setHop(false), 750);
+  }
+
+  const classes = ["pansy-mascot", `pansy-${mood}`, hop && "pansy-hop", still && "pansy-still", clip === "playing" && "pansy-intro", className]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <span className={`pansy-box ${className}`} style={{ width, aspectRatio: `1 / ${BOX_RATIO}` }}>
-      <Figure key={p.figure} pose={pose} place={placeFigure(p.figure, 100)} alt={decorative ? "" : p.alt} priority={priority} />
+    <span
+      ref={ref}
+      className={classes}
+      style={{
+        width,
+        aspectRatio: `${p.width} / ${p.height}`,
+        ["--blink-period" as string]: `${period.toFixed(2)}s`,
+        ["--blink-delay" as string]: `${delay.toFixed(2)}s`,
+      }}
+      onPointerEnter={(e) => e.pointerType === "mouse" && react()}
+      onClick={react}
+    >
+      <span className="pansy-body">
+        <Image
+          src={p.src}
+          alt={decorative ? "" : p.alt}
+          fill
+          priority={priority}
+          loading={priority ? undefined : "eager"}
+          sizes={`${Math.ceil(width)}px`}
+          className="pansy-layer pansy-base"
+          draggable={false}
+        />
+        {!still && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.blinkHalf} alt="" aria-hidden className="pansy-layer pansy-lid pansy-lid-half" draggable={false} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.blink} alt="" aria-hidden className="pansy-layer pansy-lid pansy-lid-closed" draggable={false} />
+          </>
+        )}
+        {clip !== "off" && (
+          <video
+            src={PANSY_WAVE_INTRO}
+            muted
+            playsInline
+            autoPlay
+            preload="auto"
+            aria-hidden
+            className="pansy-layer pansy-video"
+            onPlaying={() => setClip("playing")}
+            onEnded={() => setClip("off")}
+            onError={() => setClip("off")}
+          />
+        )}
+      </span>
     </span>
   );
 }
 
-/** Pansy's round portrait: her face, still watching and blinking. */
-export function PansyFace({ size = 56, className = "", pose = "welcome" }: { size?: number; className?: string; pose?: PansyPoseName }) {
+/** Pansy's round portrait: her face framed from the pose, still blinking. */
+export function PansyFace({ pose = "welcome", size = 56, mood = "idle" }: { pose?: PansyPoseName; size?: number; mood?: PansyMood }) {
   const p = PANSY_POSES[pose];
+  const [[lx, ly], [rx, ry]] = p.eyes;
+  const eyeGap = Math.hypot((rx - lx) * p.width, (ry - ly) * p.height);
+  const radius = eyeGap * 1.55;
+  const scale = size / (2 * radius);
+  const w = p.width * scale;
+  const cx = ((lx + rx) / 2) * p.width * scale;
+  const cy = (((ly + ry) / 2) * p.height + eyeGap * 0.38) * scale;
   return (
-    <span className={`relative block shrink-0 overflow-hidden rounded-full border-2 border-white bg-[var(--tile-lavender)] shadow-sm ${className}`} style={{ width: size, height: size }}>
-      <span className="absolute inset-0">
-        <Figure key={p.figure} pose={pose} place={placeFace(p.figure, 100)} round alt="Pansy" />
-      </span>
+    <span className="pointer-events-none absolute" style={{ left: size / 2 - cx, top: size / 2 - cy }}>
+      <PansyPose pose={pose} width={w} decorative mood={mood} intro={false} className="pansy-in-avatar" />
     </span>
   );
 }
