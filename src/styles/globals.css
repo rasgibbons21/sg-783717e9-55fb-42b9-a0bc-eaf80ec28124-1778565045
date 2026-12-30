@@ -331,9 +331,13 @@
   font-weight: 800;
   letter-spacing: -0.025em;
 }
-/* Bloom Income leans coral, Bloom Money leans jade. */
+/* Bloom Income leans coral, Bloom Money leans jade, Bloom Invest leans sunshine. */
 .theme-bloom.app-income {
   --bloom-lilac: #FFE3DB;
+}
+/* Bloom Invest leans sunshine. */
+.theme-bloom.app-invest {
+  --bloom-lilac: #FFF2C2;
 }
 /* The loud call to action: coral with dark ink text (5.6:1). */
 .bloom-cta {

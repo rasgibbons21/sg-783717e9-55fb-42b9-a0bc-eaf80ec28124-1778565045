@@ -33,6 +33,11 @@ export const ANDROID_APPS: Record<BloomAppId, AndroidApp> = {
       "65:15:C3:DC:E4:95:4F:F4:C4:A7:25:EE:8A:D3:DA:BA:CC:AE:D9:43:96:2C:D4:55:58:A0:28:33:80:68:BD:18",
     ],
   },
+  // No Play listing yet: the file stays empty until one is made and its fingerprints are added here.
+  invest: {
+    packageId: "app.shebloomswealth.invest",
+    fingerprints: [],
+  },
 };
 
 /** The Digital Asset Links statements for one app's subdomain. */

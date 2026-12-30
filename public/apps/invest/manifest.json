@@ -1,0 +1,23 @@
+{
+  "name": "Bloom Invest",
+  "short_name": "Bloom Invest",
+  "description": "Twelve short, free lessons on how investing works, practice with pretend money and a certificate at the end. Part of the She Blooms Wealth academy.",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0E5A4A",
+  "categories": ["finance", "education"],
+  "icons": [
+    { "src": "/apps/invest/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/apps/invest/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apps/invest/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Lessons", "url": "/invest/lessons", "icons": [{ "src": "/apps/invest/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Practice", "url": "/practice", "icons": [{ "src": "/apps/invest/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ask Pansy", "url": "/ask-pansy", "icons": [{ "src": "/apps/invest/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

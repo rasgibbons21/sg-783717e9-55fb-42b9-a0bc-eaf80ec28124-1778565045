@@ -5,7 +5,7 @@ import fs from "fs";
 import sharp from "sharp";
 
 const VIOLET = "#4A2C86";
-const GROUND = { "she-blooms-wealth": VIOLET, "bloom-money": "#0E5A4A", "bloom-income": "#FF6B4A" };
+const GROUND = { "she-blooms-wealth": VIOLET, "bloom-money": "#0E5A4A", "bloom-income": "#FF6B4A", "bloom-invest": "#FFD24D" };
 const art = (name, kind) => fs.readFileSync(`public/brand/${name}-${kind}.svg`);
 
 /** A logo centred on a square, at `scale` of its width, on its own colour or (with `background: null`) as the bare mark. */
@@ -66,7 +66,7 @@ write("public/favicon.ico", await favicon("she-blooms-wealth"));
 write("public/bloom-logo-mark.png", await render(512, { background: null }));
 
 // Web, Bloom Money and Bloom Income: src/middleware.ts serves these at the same addresses on their subdomains.
-for (const app of ["money", "income"]) {
+for (const app of ["money", "income", "invest"]) {
   const name = `bloom-${app}`;
   const dir = `public/apps/${app}`;
   write(`${dir}/icon-192.png`, await render(192, { name, rounded: true }));

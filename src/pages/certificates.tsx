@@ -9,6 +9,10 @@ import { supabase as typedClient } from "@/integrations/supabase/client";
 import { CERTIFICATES, certificateProgress, type CertificateType } from "@/lib/certificates/catalog";
 import { formatIssued } from "@/lib/certificates/artwork";
 import { useJourney } from "@/lib/journey/useJourney";
+import { useAppId } from "@/lib/useAppId";
+
+/** Bloom Invest has one certificate: the long-term investing path. */
+const INVEST_CERTIFICATE = "investment-fundamentals";
 
 const db = typedClient as unknown as SupabaseClient;
 
@@ -19,7 +23,8 @@ interface Issued {
 }
 
 /** Where to go to keep working towards a certificate. */
-function workHref(cert: CertificateType): string {
+function workHref(cert: CertificateType, inInvest: boolean): string {
+  if (inInvest) return "/invest/lessons";
   switch (cert.rule.kind) {
     case "path":
       return `/lessons?path=${cert.rule.path}`;
@@ -34,6 +39,8 @@ export default function CertificatesPage() {
   const { userId, isLoggedIn, isLoading } = useSubscription();
   const { completed, loading } = useLearningProgress();
   const { state, loaded } = useJourney(userId);
+  const inInvest = useAppId() === "invest";
+  const shown = inInvest ? CERTIFICATES.filter((cert) => cert.id === INVEST_CERTIFICATE) : CERTIFICATES;
   const [issued, setIssued] = useState<Issued[]>([]);
 
   useEffect(() => {
@@ -55,12 +62,16 @@ export default function CertificatesPage() {
 
   return (
     <EngagementPage
-      title="My certificates"
-      intro="Educational certificates of completion, earned from the lessons and journey stages you finish. Each one is free."
+      title={inInvest ? "My certificate" : "My certificates"}
+      intro={
+        inInvest
+          ? "A free educational certificate of completion, earned when you finish all 12 investing lessons."
+          : "Educational certificates of completion, earned from the lessons and journey stages you finish. Each one is free."
+      }
       seo="Earn free educational certificates of completion for the She Blooms Wealth journey stages and learning paths."
       tint="lavender"
       pose="certificate"
-      back={{ href: "/lessons", label: "Academy" }}
+      back={inInvest ? { href: "/invest/lessons", label: "Lessons" } : { href: "/lessons", label: "Academy" }}
     >
       {!ready ? (
         <div className="flex min-h-[30vh] items-center justify-center">
@@ -75,7 +86,7 @@ export default function CertificatesPage() {
         </div>
       ) : (
         <div className="mt-6 space-y-3">
-          {CERTIFICATES.map((cert) => {
+          {shown.map((cert) => {
             const mine = issued.find((row) => row.course_id === cert.id);
             const progress = certificateProgress(cert, records);
             const claimHref = `/app/certificate?course=${cert.id}`;
@@ -122,7 +133,7 @@ export default function CertificatesPage() {
                       Claim my certificate
                     </Link>
                   ) : (
-                    <Link href={workHref(cert)} className="inline-flex h-10 items-center rounded-full border border-primary px-5 text-sm font-semibold text-foreground">
+                    <Link href={workHref(cert, inInvest)} className="inline-flex h-10 items-center rounded-full border border-primary px-5 text-sm font-semibold text-foreground">
                       Keep going
                     </Link>
                   )}

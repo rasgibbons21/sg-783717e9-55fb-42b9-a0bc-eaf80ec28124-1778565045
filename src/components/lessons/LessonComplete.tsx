@@ -12,6 +12,7 @@ import { useBrokerNotice } from "@/hooks/useBrokerNotice";
 import { POINTS } from "@/lib/engagement/engine";
 import { T } from "@/i18n";
 import { cheerPansy } from "@/lib/mascot/engine";
+import { useAppId } from "@/lib/useAppId";
 
 interface Props {
   lesson: Lesson;
@@ -23,7 +24,10 @@ interface Props {
 export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props) {
   const notice = useBrokerNotice();
   const router = useRouter();
-  const pathId = typeof router.query.path === "string" ? router.query.path : undefined;
+  const appId = useAppId();
+  // Bloom Invest has no points or leaderboard, and its lessons always follow the investing path.
+  const inInvest = appId === "invest";
+  const pathId = typeof router.query.path === "string" ? router.query.path : inInvest ? "investing" : undefined;
   const next = nextLesson(lesson.slug, pathId);
   const practiceHref = lesson.practiceHref ?? "/practice";
   const moduleLessons = lessonsInModule(lesson.moduleId);
@@ -49,14 +53,14 @@ export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props)
   return (
     <div className="mx-auto max-w-xl px-4 py-8 text-center">
       <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 160, damping: 14 }}>
-        <div className="mx-auto w-fit"><BloomMark size={56} /></div>
+        <div className="mx-auto w-fit"><BloomMark size={56} app={appId} /></div>
       </motion.div>
       <h1 className="mt-2 text-3xl font-semibold text-foreground"><T>Well done</T></h1>
       <p className="mt-2 text-base text-muted-foreground">
         <T>You finished</T> <strong className="text-foreground"><T>{lesson.title}</T></strong>
       </p>
 
-      {saveState === "saved" && isNew && (
+      {saveState === "saved" && isNew && !inInvest && (
         <p className="mt-3 inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-foreground">
           +<T>{POINTS.lesson}</T> <T>Bloom Points</T>
         </p>
@@ -94,10 +98,19 @@ export function LessonComplete({ lesson, saveState, isNew, onRetrySave }: Props)
           <span className="mt-1 block text-base text-muted-foreground"><T>{lesson.practiceHint}</T></span>
         </Link>
 
-        <Link href="/leaderboard" className="block rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)] transition-transform active:scale-[0.98]">
-          <span className="block font-serif text-lg font-semibold text-foreground"><T>See your place</T></span>
-          <span className="mt-1 block text-base text-muted-foreground"><T>Every lesson moves you up the learning leaderboard.</T></span>
-        </Link>
+        {inInvest ? (
+          <Link href="/invest/lessons" className="block rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)] transition-transform active:scale-[0.98]">
+            <span className="block font-serif text-lg font-semibold text-foreground"><T>{next ? "See all your lessons" : "You finished all 12 lessons"}</T></span>
+            <span className="mt-1 block text-base text-muted-foreground">
+              <T>{next ? "Your progress and your certificate are on the lessons page." : "Your certificate is ready on the lessons page."}</T>
+            </span>
+          </Link>
+        ) : (
+          <Link href="/leaderboard" className="block rounded-3xl bg-card p-5 shadow-[var(--bloom-shadow)] transition-transform active:scale-[0.98]">
+            <span className="block font-serif text-lg font-semibold text-foreground"><T>See your place</T></span>
+            <span className="mt-1 block text-base text-muted-foreground"><T>Every lesson moves you up the learning leaderboard.</T></span>
+          </Link>
+        )}
 
         {finishedModule && notice === "general" && (
           <Link href="/brokers" className="block rounded-3xl border border-[var(--bloom-rule)] p-5 transition-transform active:scale-[0.98]">

@@ -56,6 +56,33 @@ describe("Bloom Income", () => {
   });
 });
 
+describe("Bloom Invest", () => {
+  it("shows the Bloom Invest front page at invest.shebloomswealth.app", () => {
+    const response = middleware(request("invest.shebloomswealth.app", "/"));
+    expect(response.headers.get("x-middleware-rewrite")).toContain("/invest");
+  });
+
+  it("keeps the investing lessons, practice and certificate on the subdomain", () => {
+    for (const path of ["/invest/lessons", "/lessons/what-is-investing", "/lessons/simulated-portfolios", "/practice", "/certificates", "/app/certificate", "/brokers"]) {
+      expect(middleware(request("invest.shebloomswealth.app", path)).headers.get("location")).toBeNull();
+    }
+  });
+
+  it("sends trading lessons and the budget back to the main site", () => {
+    expect(middleware(request("invest.shebloomswealth.app", "/lessons/candles-and-volume")).headers.get("location")).toBe("https://shebloomswealth.app/lessons/candles-and-volume");
+    expect(middleware(request("invest.shebloomswealth.app", "/budget")).headers.get("location")).toBe("https://shebloomswealth.app/budget");
+  });
+
+  it("lets a preview browser opt in with ?app=invest", () => {
+    const response = middleware(request("sbw-preview.vercel.app", "/?app=invest"));
+    expect(response.headers.get("set-cookie")).toContain("sbw_app=invest");
+  });
+
+  it("gives Bloom Invest its own web manifest", () => {
+    expect(middleware(request("invest.shebloomswealth.app", "/manifest.json")).headers.get("x-middleware-rewrite")).toContain("/apps/invest/manifest.json");
+  });
+});
+
 describe("Google Play apps", () => {
   it("gives each subdomain its own web manifest", () => {
     expect(middleware(request("income.shebloomswealth.app", "/manifest.json")).headers.get("x-middleware-rewrite")).toContain("/apps/income/manifest.json");

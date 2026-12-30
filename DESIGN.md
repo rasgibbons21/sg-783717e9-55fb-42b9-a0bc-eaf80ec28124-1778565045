@@ -14,7 +14,7 @@ is earned. Plain grotesk type, no serif display, no cream. The hero of each app 
 
 ## Color ("Bold Bloom", Dec 25 2026)
 
-The whole She Blooms Wealth family (main site, Bloom Money, Bloom Income) now shares one bold look:
+The whole She Blooms Wealth family (main site, Bloom Money, Bloom Income, Bloom Invest) now shares one bold look:
 white page, deep jade for structure, coral for the loud call to action, sunshine for wins.
 Token names are kept from the older plum look so pages did not need rewriting: `--bloom-plum` holds jade.
 
@@ -26,7 +26,7 @@ Token names are kept from the older plum look so pages did not need rewriting: `
 | `--bloom-quiet` | #4A5752 | Secondary text |
 | `--bloom-line` | #E1E6E3 | Borders and dividers |
 | `--bloom-plum` | #0E5A4A | Jade. Buttons, links, selected states (white text 8:1) |
-| `--bloom-lilac` | #D6F5E3 | The tinted block (mint in Bloom Money, #FFE3DB coral tint in Bloom Income) |
+| `--bloom-lilac` | #D6F5E3 | The tinted block (mint in Bloom Money, #FFE3DB coral tint in Bloom Income, #FFF2C2 sunshine tint in Bloom Invest) |
 | `--bloom-coral` | #FF6B4A | `.bloom-cta`: the main call to action, always with ink text (5.6:1) |
 | `--bloom-sun` | #FFD24D | Wins, streaks, highlights, with ink text |
 | `--bloom-earned` | #1F7A4D | Money earned, done ticks, success |
@@ -62,7 +62,7 @@ No gradients, no glass. Dark mode: not offered yet.
 
 ## Imagery and icons
 
-- Logos (Dec 30 2026): one pansy family in `public/brand/`, always through `BloomMark`. She Blooms Wealth is the violet pansy, Bloom Money the jade pansy with a coin, Bloom Income the coral pansy on rising stems. After changing one, run `node scripts/build-icons.mjs`.
+- Logos (Dec 30 2026): one pansy family in `public/brand/`, always through `BloomMark`. She Blooms Wealth is the violet pansy, Bloom Money the jade pansy with a coin, Bloom Income the coral pansy on rising stems, Bloom Invest the jade and coral pansy with a rising line, on sunshine. After changing one, run `node scripts/build-icons.mjs`.
 - Icons: lucide, 1.75 stroke, 20px, ink or plum. No emoji as icons.
 - Pansy is the pansy-flower mascot (Dec 2026 art), always through `PansyPose` or `PansyAvatar`: she breathes and blinks when idle, bobs while she answers (`mood="talking"`), hops when tapped, and the waving pose plays a short wave the first time she is seen. Call `cheerPansy()` when someone reaches a goal and she pops up to celebrate. Only person-like image on the site. No stock photos.
 
