@@ -228,12 +228,12 @@ export function SignedOutHero() {
       <section className="px-4 py-12">
         <motion.div
           {...fade}
-          className="mx-auto grid max-w-5xl items-center gap-6 rounded-[2rem] bg-card border border-border p-6 md:grid-cols-[1fr_1.2fr] md:p-8"
+          className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-6 rounded-[2rem] bg-card border border-border p-5 sm:p-6 md:grid-cols-[1fr_1.2fr] md:p-8"
         >
-          <div className="flex justify-center rounded-3xl bg-[var(--tile-lavender)] px-4 pt-6">
-            <PansyPose pose="presenting" width={280} className="max-w-full" />
+          <div className="flex min-w-0 justify-center overflow-hidden rounded-3xl bg-[var(--tile-lavender)] px-4 pt-6">
+            <PansyPose pose="presenting" width={240} className="max-w-full" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h2 className="text-3xl leading-tight text-foreground"><T>Your AI money companion</T></h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
               <T>Pansy explains money in plain words, suggests your next small step and cheers you on. Ask her anything, from &quot;how do I start a budget?&quot; to &quot;what is an ETF?&quot;</T>

@@ -68,10 +68,10 @@ export default function BloomIncomeHome() {
         {/* Hero: the finder's first question, ready to answer. */}
         <section aria-labelledby="hero-title" className="mx-auto grid max-w-[1120px] gap-10 px-4 pb-16 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1fr_minmax(0,500px)] lg:items-start lg:gap-14 lg:pb-24">
           <div className="max-w-[560px]">
-            <h1 id="hero-title" className="text-[44px] leading-[48px] text-[var(--bloom-ink)] lg:text-[60px] lg:leading-[62px]">
+            <h1 id="hero-title" className="text-[34px] leading-[38px] sm:text-[44px] sm:leading-[48px] text-[var(--bloom-ink)] lg:text-[60px] lg:leading-[62px]">
               Find a side hustle that fits your week, then make your first sale.
             </h1>
-            <p className="mt-5 text-[20px] leading-[30px] text-[var(--bloom-quiet)]">
+            <p className="mt-5 text-[17px] leading-[26px] sm:text-[20px] sm:leading-[30px] text-[var(--bloom-quiet)]">
               Eighteen step-by-step pathways, a two-minute finder, and Pansy to answer your questions along the way. Free to join.
             </p>
             <p className="mt-6">
@@ -90,7 +90,7 @@ export default function BloomIncomeHome() {
           >
             <fieldset>
               <legend className="text-[15px] font-semibold text-[var(--bloom-quiet)]">Question 1 of {FINDER_QUESTIONS.length}</legend>
-              <p className="mt-1 font-serif text-[26px] leading-[32px] text-[var(--bloom-ink)]">{FIRST_QUESTION.title}</p>
+              <p className="mt-1 font-serif text-[22px] leading-[28px] text-[var(--bloom-ink)] sm:text-[26px] sm:leading-[32px]">{FIRST_QUESTION.title}</p>
               <p className="mt-1 text-[15px] text-[var(--bloom-quiet)]">Pick any that fit.</p>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {FIRST_QUESTION.options.map((o) => {
@@ -133,22 +133,22 @@ export default function BloomIncomeHome() {
         <section aria-labelledby="flagship-title" className="border-y border-[var(--bloom-line)] bg-white">
           <div className="mx-auto grid max-w-[1120px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-16 lg:py-24">
             <div>
-              <h2 id="flagship-title" className="text-[32px] leading-[38px]">
+              <h2 id="flagship-title" className="text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px]">
                 New here? Start with “{flagship.title}”.
               </h2>
               <p className="mt-4 text-[var(--bloom-quiet)]">{flagship.description}</p>
-              <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-[var(--bloom-line)] pt-5">
+              <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-[var(--bloom-line)] pt-5">
                 <div>
                   <dt className="text-[13px] text-[var(--bloom-quiet)]">Lessons</dt>
-                  <dd className="font-serif text-[24px]">{flagship.lessons.length}</dd>
+                  <dd className="font-serif text-[19px] leading-[24px] sm:text-[24px] sm:leading-[30px]">{flagship.lessons.length}</dd>
                 </div>
                 <div>
                   <dt className="text-[13px] text-[var(--bloom-quiet)]">Time</dt>
-                  <dd className="font-serif text-[24px]">About {flagship.hours} h</dd>
+                  <dd className="font-serif text-[19px] leading-[24px] sm:text-[24px] sm:leading-[30px]">About {flagship.hours} h</dd>
                 </div>
                 <div>
                   <dt className="text-[13px] text-[var(--bloom-quiet)]">Startup cost</dt>
-                  <dd className="font-serif text-[24px]">{formatCost(flagship)}</dd>
+                  <dd className="font-serif text-[19px] leading-[24px] sm:text-[24px] sm:leading-[30px]">{formatCost(flagship)}</dd>
                 </div>
               </dl>
               <Link
@@ -175,7 +175,7 @@ export default function BloomIncomeHome() {
 
         {/* All pathways as rows: what you'll make, how hard, what it costs to start. */}
         <section id="pathways" aria-labelledby="pathways-title" className="mx-auto max-w-[1120px] scroll-mt-24 px-4 py-16 sm:px-6 lg:py-24">
-          <h2 id="pathways-title" className="max-w-[640px] text-[32px] leading-[38px]">
+          <h2 id="pathways-title" className="max-w-[640px] text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px]">
             Eighteen ways to earn. Each one ends with something real you have made.
           </h2>
           <div role="group" aria-label="Show pathways" className="mt-6 flex flex-wrap gap-2">
@@ -236,7 +236,7 @@ export default function BloomIncomeHome() {
         {/* How it works: three real steps, in order. */}
         <section aria-labelledby="how-title" className="border-t border-[var(--bloom-line)]">
           <div className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 lg:py-24">
-            <h2 id="how-title" className="text-[32px] leading-[38px]">From idea to first sale</h2>
+            <h2 id="how-title" className="text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px]">From idea to first sale</h2>
             <ol className="mt-8 grid gap-8 md:grid-cols-3">
               {[
                 { t: "Answer the finder", d: `${FINDER_QUESTIONS.length} short questions about your skills, time and budget. You get the pathways that fit, with the reasons.` },
@@ -258,7 +258,7 @@ export default function BloomIncomeHome() {
           <div className="grid items-center gap-6 rounded-[24px] border border-[var(--bloom-line)] bg-white p-6 sm:grid-cols-[160px_1fr] sm:p-8">
             <PansyPose pose="presenting" width={150} className="mx-auto sm:mx-0" />
             <div>
-              <h2 id="pansy-title" className="text-[28px] leading-[34px]">Stuck on a step? Ask Pansy.</h2>
+              <h2 id="pansy-title" className="text-[23px] leading-[29px] sm:text-[28px] sm:leading-[34px]">Stuck on a step? Ask Pansy.</h2>
               <p className="mt-2 max-w-[560px] text-[var(--bloom-quiet)]">
                 Ask how to price your first product, where to sell it, or what to post the week you launch. She answers in plain words, any time.
               </p>
@@ -274,7 +274,7 @@ export default function BloomIncomeHome() {
 
         {/* Questions. */}
         <section aria-labelledby="faq-title" className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 lg:py-24">
-          <h2 id="faq-title" className="text-[32px] leading-[38px]">Questions</h2>
+          <h2 id="faq-title" className="text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px]">Questions</h2>
           <div className="mt-6 max-w-[720px] divide-y divide-[var(--bloom-line)] border-y border-[var(--bloom-line)]">
             {FAQ.map((f) => (
               <details key={f.q} className="group py-4">

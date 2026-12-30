@@ -331,6 +331,13 @@
   font-weight: 800;
   letter-spacing: -0.025em;
 }
+/* A row that scrolls sideways on a phone, without a scrollbar showing. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 /* Bloom Income leans coral, Bloom Money leans jade, Bloom Invest leans sunshine. */
 .theme-bloom.app-income {
   --bloom-lilac: #FFE3DB;

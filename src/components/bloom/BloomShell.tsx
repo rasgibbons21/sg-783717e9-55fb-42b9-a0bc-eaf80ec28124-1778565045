@@ -22,8 +22,10 @@ function isActive(path: string, href: string, all: string[]) {
 export function BloomWordmark({ app }: { app: BloomAppId }) {
   return (
     <span className="flex items-center gap-1.5">
-      <BloomMark size={36} app={app} decorative />
-      <span className="whitespace-nowrap font-serif text-[19px] leading-none text-[var(--bloom-ink)]">{BLOOM_APPS[app].name}</span>
+      <BloomMark size={30} app={app} decorative />
+      <span className="hidden whitespace-nowrap font-serif text-[16px] leading-none text-[var(--bloom-ink)] min-[340px]:inline sm:text-[19px]">
+        {BLOOM_APPS[app].name}
+      </span>
     </span>
   );
 }
@@ -38,7 +40,7 @@ export function BloomShell({ app, children }: { app: BloomAppId; children: React
   const { isLoggedIn, isLoading } = useSubscription();
 
   return (
-    <div className={cn("theme-bloom flex min-h-screen flex-col", `app-${app}`)}>
+    <div className={cn("theme-bloom flex min-h-screen flex-col overflow-x-clip", `app-${app}`)}>
       <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -50,7 +52,7 @@ export function BloomShell({ app, children }: { app: BloomAppId; children: React
       </a>
 
       <header className="sticky top-0 z-50 border-b border-[var(--bloom-line)] bg-[var(--bloom-page)]/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-6 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
           <Link href={config.home} aria-label={`${config.name} home`}>
             <BloomWordmark app={app} />
           </Link>
@@ -72,15 +74,15 @@ export function BloomShell({ app, children }: { app: BloomAppId; children: React
               ))}
             </ul>
           </nav>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
             {!isLoading && !isLoggedIn && (
               <>
-                <Link href={signInHref(app)} className="whitespace-nowrap rounded-lg px-2 py-2 text-[15px] font-semibold text-[var(--bloom-ink)] sm:px-3">
+                <Link href={signInHref(app)} className="whitespace-nowrap rounded-lg px-2 py-2 text-[14px] font-semibold text-[var(--bloom-ink)] sm:px-3 sm:text-[15px]">
                   Sign in
                 </Link>
                 <Link
                   href={signUpHref(app)}
-                  className="inline-flex h-10 items-center whitespace-nowrap rounded-full bloom-cta px-5 text-[15px] font-bold"
+                  className="inline-flex h-10 items-center whitespace-nowrap rounded-full bloom-cta px-4 text-[14px] font-bold sm:px-5 sm:text-[15px]"
                 >
                   Join free
                 </Link>
@@ -94,14 +96,14 @@ export function BloomShell({ app, children }: { app: BloomAppId; children: React
           </div>
         </div>
         <nav aria-label="Main" className="border-t border-[var(--bloom-line)] lg:hidden">
-          <ul className="flex gap-1 overflow-x-auto px-3 py-2">
+          <ul className="no-scrollbar flex gap-1 overflow-x-auto px-3 py-2">
             {NAV.map((item) => (
               <li key={item.href} className="shrink-0">
                 <Link
                   href={item.href}
                   aria-current={isActive(path, item.href, hrefs) ? "page" : undefined}
                   className={cn(
-                    "block whitespace-nowrap rounded-lg px-3 py-1.5 text-[15px] font-semibold text-[var(--bloom-quiet)]",
+                    "block whitespace-nowrap rounded-lg px-3 py-1.5 text-[14px] font-semibold text-[var(--bloom-quiet)]",
                     isActive(path, item.href, hrefs) && "bg-[var(--bloom-lilac)] text-[var(--bloom-plum)]",
                   )}
                 >

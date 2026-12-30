@@ -13,7 +13,7 @@ export default function BloomInvestLessons() {
       />
       <Layout>
         <section aria-labelledby="lessons-title" className="mx-auto max-w-[880px] px-4 py-10 sm:px-6 md:py-16">
-          <h1 id="lessons-title" className="text-[40px] leading-[44px] lg:text-[52px] lg:leading-[56px]">
+          <h1 id="lessons-title" className="text-[32px] leading-[36px] sm:text-[40px] sm:leading-[44px] lg:text-[52px] lg:leading-[56px]">
             Your {INVEST_LESSONS.length} investing lessons
           </h1>
           <p className="mt-4 max-w-[620px] text-[18px] leading-[28px] text-[var(--bloom-quiet)]">

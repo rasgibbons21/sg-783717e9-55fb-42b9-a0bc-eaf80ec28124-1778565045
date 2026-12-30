@@ -134,7 +134,7 @@ export function InstallPrompt() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-start gap-4 pr-8">
+            <div className="flex items-start gap-3 pr-6 sm:gap-4 sm:pr-8">
               <div className="flex-shrink-0">
                 <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center animate-pulse">
                   <img
@@ -153,10 +153,10 @@ export function InstallPrompt() {
                   <T>Quick access to your lessons, practice and budget</T>
                 </p>
 
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button
                     onClick={handleInstallClick}
-                    className="flex-1 bg-primary hover:bg-primary/90 text-white font-semibold h-12 rounded-xl cursor-pointer transition-all hover:scale-105 active:scale-95"
+                    className="flex-1 whitespace-nowrap bg-primary hover:bg-primary/90 text-white font-semibold h-12 rounded-xl cursor-pointer transition-all hover:scale-105 active:scale-95"
                     style={{ minHeight: '48px' }}
                   >
                     <T>Add to Home Screen</T>

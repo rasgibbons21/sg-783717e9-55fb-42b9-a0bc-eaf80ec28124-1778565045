@@ -69,16 +69,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-background">
       <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-5xl items-center gap-2 px-3 sm:px-4">
           <Link href="/" className="flex items-center gap-2">
-            <BloomMark size={32} />
-            <span className="hidden whitespace-nowrap font-serif text-base font-semibold text-foreground min-[340px]:inline sm:text-xl">
+            <BloomMark size={28} />
+            <span className="hidden whitespace-nowrap font-serif text-[15px] font-semibold text-foreground min-[340px]:inline sm:text-xl">
               <T>She Blooms Wealth</T>
             </span>
           </Link>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex shrink-0 items-center gap-1">
             <LanguagePicker compact className="hidden sm:inline-flex" />
             {!isLoading && !isLoggedIn && (
               <Link

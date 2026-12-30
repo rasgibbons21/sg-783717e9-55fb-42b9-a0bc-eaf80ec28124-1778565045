@@ -42,10 +42,10 @@ export default function BloomInvestHome() {
       <Layout>
         <section aria-labelledby="hero-title" className="mx-auto grid max-w-[1120px] gap-10 px-4 pb-16 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1fr_minmax(0,500px)] lg:items-start lg:gap-14 lg:pb-24">
           <div className="max-w-[560px]">
-            <h1 id="hero-title" className="text-[44px] leading-[48px] lg:text-[60px] lg:leading-[62px]">
+            <h1 id="hero-title" className="text-[34px] leading-[38px] sm:text-[44px] sm:leading-[48px] lg:text-[60px] lg:leading-[62px]">
               Learn to invest before you put in a single dollar.
             </h1>
-            <p className="mt-5 text-[20px] leading-[30px] text-[var(--bloom-quiet)]">
+            <p className="mt-5 text-[17px] leading-[26px] sm:text-[20px] sm:leading-[30px] text-[var(--bloom-quiet)]">
               {INVEST_LESSONS.length} short lessons, about {INVEST_MINUTES} minutes in all, then practice with pretend money. Free to join, with
               nothing to buy.
             </p>
@@ -55,13 +55,13 @@ export default function BloomInvestHome() {
           </div>
 
           <nav aria-labelledby="first-worry" className="rounded-[24px] bg-[var(--bloom-lilac)] p-5 sm:p-7">
-            <h2 id="first-worry" className="text-[26px] leading-[32px]">What holds you back from investing?</h2>
+            <h2 id="first-worry" className="text-[22px] leading-[28px] sm:text-[26px] sm:leading-[32px]">What holds you back from investing?</h2>
             <ul className="mt-5 grid gap-2">
               {FIRST_WORRY.map((w) => (
                 <li key={w.slug}>
                   <Link
                     href={lessonHref(w.slug)}
-                    className="flex min-h-[52px] items-center justify-between gap-3 rounded-lg border border-[var(--bloom-line)] bg-white px-4 text-[16px] font-semibold hover:border-[var(--bloom-plum)] hover:text-[var(--bloom-plum)]"
+                    className="flex min-h-[52px] items-center justify-between gap-3 rounded-lg border border-[var(--bloom-line)] bg-white px-4 py-2 text-[15px] leading-[21px] sm:text-[16px] font-semibold hover:border-[var(--bloom-plum)] hover:text-[var(--bloom-plum)]"
                   >
                     {w.label}
                     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
@@ -76,7 +76,7 @@ export default function BloomInvestHome() {
 
         <section aria-labelledby="lessons-title" className="border-y border-[var(--bloom-line)] bg-white">
           <div className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 lg:py-24">
-            <h2 id="lessons-title" className="max-w-[640px] text-[32px] leading-[38px]">The {INVEST_LESSONS.length} lessons</h2>
+            <h2 id="lessons-title" className="max-w-[640px] text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px]">The {INVEST_LESSONS.length} lessons</h2>
             <p className="mt-3 max-w-[640px] text-[var(--bloom-quiet)]">
               From what investing is to fees, risk and retirement. Each lesson ends with a short quiz, and finishing all of them earns you a free
               certificate of completion.
@@ -88,7 +88,7 @@ export default function BloomInvestHome() {
         </section>
 
         <section aria-labelledby="extras-title" className="mx-auto max-w-[1120px] px-4 pt-16 sm:px-6 lg:pt-24">
-          <h2 id="extras-title" className="max-w-[640px] text-[32px] leading-[38px]">Try it safely</h2>
+          <h2 id="extras-title" className="max-w-[640px] text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px]">Try it safely</h2>
           <ul className="mt-8 grid gap-x-10 md:grid-cols-2">
             {EXTRAS.map((t) => (
               <li key={t.href} className="border-b border-[var(--bloom-line)]">
@@ -105,7 +105,7 @@ export default function BloomInvestHome() {
           <div className="grid items-center gap-6 rounded-[24px] border border-[var(--bloom-line)] bg-white p-6 sm:grid-cols-[160px_1fr] sm:p-8">
             <PansyPose pose="explaining" width={150} className="mx-auto sm:mx-0" />
             <div>
-              <h2 id="pansy-title" className="text-[28px] leading-[34px]">Stuck on a word? Ask Pansy.</h2>
+              <h2 id="pansy-title" className="text-[23px] leading-[29px] sm:text-[28px] sm:leading-[34px]">Stuck on a word? Ask Pansy.</h2>
               <p className="mt-2 max-w-[560px] text-[var(--bloom-quiet)]">
                 Ask what an ETF is, why fees matter or how a bond works. She explains in plain words, any time, and never tells you what to buy.
               </p>
@@ -120,7 +120,7 @@ export default function BloomInvestHome() {
         </section>
 
         <section aria-labelledby="faq-title" className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 lg:py-24">
-          <h2 id="faq-title" className="text-[32px] leading-[38px]">Questions</h2>
+          <h2 id="faq-title" className="text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px]">Questions</h2>
           <div className="mt-6 max-w-[720px] divide-y divide-[var(--bloom-line)] border-y border-[var(--bloom-line)]">
             {FAQ.map((f) => (
               <details key={f.q} className="group py-4">
